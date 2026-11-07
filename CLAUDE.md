@@ -16,6 +16,9 @@ Langkah seterusnya: `NEXT.md`.
   pautan luar = kad tradisi, disenaraikan dalam config `tradisi` (gerbang membenarkan tepat senarai itu, D-29).
 - `vite.config.ts` `base: './'` (zip itch + laluan token pementasan). `dist/` paling besar `had_dist_bait` dalam config (1.5 MB).
 - Imej dalam repo hanya keluaran `pnpm shots` dalam `docs/media/`. Seni ialah kod.
+- Audio: fail dalam `public/audio/` hanya CC0 (Kenney/OpenGameArt) yang tersenarai dalam `CREDITS.md` (pek, URL, fail asal); nama →
+  fail dalam config `audio.sfx`. Kokok ayam dan gelung muzik dijana kod (`src/audio/gelung.ts` tulen). `AudioContext` dibuka hanya
+  dalam isyarat pengguna (`buka`); bunyi diputuskan `bunyiPeralihan` tulen, bukan dalam DOM.
 - Komit kecil (paling banyak 1,500 baris tambah, lockfile dikecualikan); jangan squash (sejarah = bukti jam).
 
 ## Larangan (PRD + arahan projek)

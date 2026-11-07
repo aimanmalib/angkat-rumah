@@ -37,7 +37,7 @@ describe('bunyiPeralihan (PRD §4.5)', () => {
     expect(bunyi).toEqual(['langkah', 'kokok', 'kibar']);
     [a, bunyi] = langkah(a, bawah);
     expect(bunyi).toEqual(['langkah']);
-    [a, bunyi] = langkah(a, bawah);
+    [, bunyi] = langkah(a, bawah);
     expect(bunyi).toEqual(['langkah', 'pagar']);
   });
 

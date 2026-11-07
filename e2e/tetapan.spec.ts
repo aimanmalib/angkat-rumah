@@ -1,5 +1,8 @@
-import { readFileSync } from 'node:fs';
+import { mkdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { expect, test, type Page } from '@playwright/test';
+
+const folder = process.env.AUTOPILOT_BUKTI_DIR ?? 'test-results/tetapan';
 
 // PRD §3.2 settings: from the pause menu; sound, language and reduced motion toggle and show their state; the card
 // fits at 320 px without horizontal scroll; every toggle is at least a 44 px target (config `sentuhan`).
@@ -22,6 +25,8 @@ test('tetapan: bunyi, bahasa dan kurangkan gerakan bertukar dan kembali ke jeda'
   const ralat: string[] = [];
   page.on('pageerror', (e) => ralat.push(e.message));
   await bukaTetapan(page);
+  mkdirSync(folder, { recursive: true });
+  await page.screenshot({ path: join(folder, `p5-tetapan-${test.info().project.name}.png`), caret: 'initial' });
   const butang = page.locator('#lapisan-butang button');
   await expect(butang.first()).toHaveText(en['tetapan.bunyi_hidup']!);
   await expect(butang.first()).toHaveAttribute('aria-pressed', 'true');
@@ -53,6 +58,8 @@ test('tetapan: bunyi, bahasa dan kurangkan gerakan bertukar dan kembali ke jeda'
 test('tetapan muat pada 320 px: tiada tatal mendatar, sasaran 44 px', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 568 });
   await bukaTetapan(page);
+  mkdirSync(folder, { recursive: true });
+  await page.screenshot({ path: join(folder, `p5-tetapan-320-${test.info().project.name}.png`), caret: 'initial' });
   const halaman = await page.evaluate(() => ({ s: document.documentElement.scrollWidth, c: document.documentElement.clientWidth }));
   expect(halaman.s).toBeLessThanOrEqual(halaman.c);
   const kad = await page.locator('#lapisan-kad').boundingBox();

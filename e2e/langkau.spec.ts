@@ -1,7 +1,9 @@
-import { mkdirSync } from 'node:fs';
+import { mkdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { expect, test } from '@playwright/test';
 import { bacaLevel, kunciPar } from './jalan';
+
+const en = JSON.parse(readFileSync(new URL('../src/i18n/en.json', import.meta.url), 'utf8')) as Record<string, string>;
 
 // P4b: the skip (PRD D7) appears after two restarts and moves on to the next level; progress survives a reload (D14);
 // a replay keeps the best step count; the level select and the pause menu fit a 320 px screen.
@@ -50,7 +52,7 @@ test('Langkau selepas 2 mula semula, kemajuan kekal selepas muat semula', async 
   await expect(page.locator('#lapisan')).toBeVisible();
   const h = await page.evaluate(() => ({ s: document.documentElement.scrollWidth, c: document.documentElement.clientWidth }));
   expect(h.s).toBeLessThanOrEqual(h.c);
-  await page.locator('#lapisan-butang button').last().click();
+  await page.locator('#lapisan-butang button', { hasText: en['jeda.pilih'] }).click();
   await expect(page.locator('#pilih')).toBeVisible();
   expect(ralat).toEqual([]);
 });

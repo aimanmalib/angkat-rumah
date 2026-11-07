@@ -25,15 +25,18 @@ semasa runtime, tiada imej AI, tiada lebih 10 level, tiada muat naik itch atau r
   dalam `src/render/seni/` + skrin tajuk. Butiran: sejarah git dan `docs/02-DECISIONS.md` D-1 hingga D-23. **S2 dijawab pemilik 7 Nov
   ("ok, teruskan rupa ini")**: arah visual kekal.
 - **P4a ✅ (7 Nov).** L4 hingga L10 dalam `levels/`, par ditulis `pnpm levels:par` (jumlah 128), syarat §4.6 hijau (`pnpm test`); corak D-24.
-- **P4b ✅ (7 Nov, sesi cloud).** Pilih level (10 kad berturutan), Langkau D7 (HUD + jeda, ambang config), simpanan localStorage
-  D14 (kemajuan + bahasa + senyap, try/catch), kad kenduri di atas adegan kenduri baharu (`seni/kenduri.ts`) dan kad tradisi dengan
-  3 sumber + pautan repo dari config `tradisi` (D-26 hingga D-30). **Baikan penyemak 7 Nov (D-31):** adegan kenduri disusun ikut
-  kawasan yang kelihatan + tinggi kad (`susunKenduri`: potret = rumah di atas, satu tikar panjang 20 tetamu di atas kad), kad
-  lapisan padat ≤ 520 px, `#lapisan` flex supaya kad tradisi tidak melimpah; 221 ujian vitest, 12/12 e2e hijau di sesi cloud
-  (WebKit 27.2 iPhone 13 dipasang sendiri + Chromium 1440×900), tangkapan WebKit potret/320/landskap dalam bukti.
+- **P4b ✅ (7 Nov, sesi cloud).** Pilih level, Langkau D7, simpanan D14, kad kenduri + adegan kenduri, kad tradisi 3 sumber
+  (D-26 hingga D-31; baikan penyemak: susun atur kenduri ikut kawasan kelihatan).
+- **P5 ✅ (7 Nov, sesi cloud).** Audio (D-32, D-33): 12 SFX CC0 Kenney (MP3 mono, 46 KB) dalam `public/audio/`, dipetakan config
+  `audio.sfx`; kokok ayam + gelung pentatonik 19.2 s dijana kod (`src/audio/gelung.ts`); enjin Web Audio dibuka pada isyarat
+  pertama, senyap kekal (D14), `<html data-audio>` untuk e2e H7; `CREDITS.md` setiap fail. Tetapan (D-34) dari menu jeda: bunyi,
+  skrin penuh (bila pelayar ada), EN/BM, kurangkan gerakan (tri-state, disimpan). Ujian grep H5 (`tests/i18n-literal.test.ts`).
+  247 ujian vitest; 9/9 e2e WebKit iPhone 13 (27.2, dipasang sendiri + `playwright install-deps webkit`) dan 9/9 Chromium di sesi
+  cloud; tangkapan kad tetapan iPhone 13 + 320 px dalam `.autopilot/gambar/`.
   **Pementasan masih bundel P3 lama**: potongan hos seterusnya mesti `deploy/deploy.sh`, `ujian-pelayar.sh pnpm e2e` (WebKit hos:
-  sahkan kad tradisi tidak melimpah pada clientHeight 644), dan **menyemak 3 sumber config `tradisi` terhadap FAKTA §8** (D-29;
-  nota penyemak: Bugis = artikel detik d-6877553, bayanihan = Wikipedia bukan Lakbayan). Kemudian **P5** (audio, tetapan, pariti).
+  `kadMuat` kad tradisi pada clientHeight 644; `audio.spec.ts` `data-audio=running`), **menyemak 3 sumber config `tradisi`
+  terhadap FAKTA §8** (D-29; nota penyemak: Bugis = artikel detik d-6877553, bayanihan = Wikipedia bukan Lakbayan), dan mendengar
+  bunyi di iPhone sebenar (volum `audio.volum_*` dalam config). Kemudian **P6** (juice, prestasi, e2e penuh H4).
 
 ## Peraturan setiap potongan
 
@@ -64,7 +67,7 @@ semasa runtime, tiada imej AI, tiada lebih 10 level, tiada muat naik itch atau r
 | P3 | [hos] Arah seni penuh §4.4 dalam `src/render/seni/` (palet + masa hari dari config, rumah, 12 pengusung, objek, bayang, lantai alpha 0.72), skrin tajuk (20 pengusung, baris kamus, Main, bahasa, bunyi), L3 cantik; `docs/REKA.md` (arah + sebab); skil `frontend-design`; deploy pementasan | §4.4, D6, H6 | agen | 11 Nov | tangkapan WebKit iPhone 13 + desktop 1440×900 (tajuk + L3) dalam `gambar`; tiada `filter`/`backdrop-filter` beranimasi. Pelari berhenti selepas ini untuk kad rupa pemilik (S2) | ✅ |
 | P4a | L4 hingga L10 (`levels/*.json`), par oleh `pnpm levels:par`, semua syarat §4.6 + jarak kembali ≤ 3 + jumlah par ≤ 180 dalam `pnpm test` | §4.6, D10 | agen | 14 Nov | `pnpm test` hijau dengan 10/10 level dan syarat setiap level | ✅ |
 | P4b | Pilih level (10 kad berturutan), Langkau (90 s atau 2 mula semula, ambang dalam config), menang level, kad penamat kenduri, kad tradisi dengan 3 sumber FAKTA §8 + pautan repo, simpan kemajuan localStorage (try/catch) | §3.2, §4.3, §4.4, D7, D14, D17 | agen | 15 Nov | vitest Langkau/simpan; teks hanya dalam i18n; tiada nama game lain | ✅ |
-| P5 | Audio: SFX CC0 buatan manusia (Kenney/OpenGameArt, muat turun tanpa akaun) atau sintesis Web Audio sebagai sandaran, gelung muzik ≤ 20 s, buka kunci AudioContext pada gerakan pertama, senyap kekal; `CREDITS.md` setiap fail; pariti i18n penuh + ujian grep literal UI; tetapan (bunyi, skrin penuh, bahasa, kurangkan gerakan) | §4.5, H5, H7, D8, D13 | agen | 15 Nov | ujian pariti + grep hijau; ≥ 6 SFX + 1 gelung; `CREDITS.md` lesen + URL setiap fail audio | ⬜ |
+| P5 | Audio: SFX CC0 buatan manusia (Kenney/OpenGameArt, muat turun tanpa akaun) atau sintesis Web Audio sebagai sandaran, gelung muzik ≤ 20 s, buka kunci AudioContext pada gerakan pertama, senyap kekal; `CREDITS.md` setiap fail; pariti i18n penuh + ujian grep literal UI; tetapan (bunyi, skrin penuh, bahasa, kurangkan gerakan) | §4.5, H5, H7, D8, D13 | agen | 15 Nov | ujian pariti + grep hijau; ≥ 6 SFX + 1 gelung; `CREDITS.md` lesen + URL setiap fail audio | ✅ |
 | P6 | [hos] Juice §4.4 (gerak 120 ms, pusing 180 ms + goyang 3°, debu, menang), kurangkan gerakan, prestasi (rAF ≥ 50 fps iPhone 13), e2e penuh H4 (papan kekunci + sentuhan, tiada ralat konsol, skrin penuh/senyap/jeda/bahasa, tiada tatal mendatar, `AudioContext.state === 'running'`) | §4.4, H1, H4, H7, D19 | agen | 16 Nov | 5/5 e2e berturut melalui `ujian-pelayar.sh` (log dalam `ringkasan`); fps diukur; tajuk ≤ 2 s Fast 3G | ⬜ |
 | P7 | [hos] **Gerbang seronok (S3):** deploy versi penuh ke pementasan; SATU `~/bin/notify.sh "<5 baris>" warn` kepada pemilik: URL pementasan, main L1 hingga L5, "balas `batal <nombor kerja ini>` untuk tarik diri; diam hingga 17 Nov = teruskan"; tangkapan dalam `gambar` | §9 P7, S3, §7 | agen | 17 Nov | URL hidup versi penuh (gerbang); notify dihantar (`NOTIFY_KOD_KELUAR=1`, rc 0); baris S3 dalam `docs/02-DECISIONS.md` dengan tarikh | ⬜ |
 | P8 | [hos] Pembetulan dari maklum balas pemilik (nota FILE DROP / jawapan flag), penalaan level (penyelesai kekal hijau); suara pemilik jika ada di FILE DROP sebelum 20 Nov (normalisasi -16 LUFS, OGG + MP3; S4: tiada = sintesis/CC0) | §4.5, S4, D16 | agen | 22 Nov | `pnpm test` + e2e hijau semula; D-n S4 direkod (ada/tiada suara, tahap borang AI most/all) | ⬜ |
