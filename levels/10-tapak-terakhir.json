@@ -1,0 +1,28 @@
+{
+  "id": 10,
+  "nama_kunci": "level.10.nama",
+  "baris": [
+    "PT..PPHHP..P",
+    "P....=......",
+    "P.G..=......",
+    "PT..P~PPP..P",
+    "P....=......",
+    "P....=......",
+    "P.ff.~PPP..P",
+    "PS...~PPHHTP",
+    "P....~PPHHPP"
+  ],
+  "mula": {
+    "x": 1,
+    "y": 7,
+    "orientasi": "mendatar"
+  },
+  "sasaran": {
+    "x": 2,
+    "y": 2,
+    "orientasi": "menegak"
+  },
+  "par": 25,
+  "konsep": "gabung",
+  "masa_hari": 1
+}

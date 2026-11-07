@@ -1,7 +1,8 @@
 # NEXT
 
-Langkah seterusnya: **[hos] deploy semula pementasan** (`deploy/deploy.sh`, pembaikan penyemak D-22/D-23 belum hidup) dan tangkap semula
-L3 iPhone (`~/ops/autopilot/bin/ujian-pelayar.sh pnpm e2e rupa`), kemudian **P4a** dalam `docs/PELAN-game-off-2026.md`: L4 hingga L10 dalam
-`levels/*.json` (konsep PRD §4.6), par oleh `pnpm levels:par`, semua syarat §4.6 + jarak kembali ≤ 3 + jumlah par ≤ 180 dalam `pnpm test`.
-Rupa P3 menunggu kad pemilik (S2); maklum balas rupa = baiki dalam `src/render/seni/` sebelum atau bersama P4a.
+Langkah seterusnya: **[hos] deploy semula pementasan** (`deploy/deploy.sh`; bundel hidup masih P3 lama, kini 10 level) dan
+`~/ops/autopilot/bin/ujian-pelayar.sh pnpm e2e` (WebKit iPhone 13: `level.spec.ts` menangkap L4 hingga L10 ke folder bukti), kemudian
+**P4b** dalam `docs/PELAN-game-off-2026.md`: pilih level (10 kad), Langkau (ambang `langkau` dalam config), kad kenduri + kad tradisi
+(3 sumber FAKTA §8, pautan repo), simpan kemajuan localStorage (try/catch). Kad habis sementara ("Kesemua sepuluh level selesai") diganti
+kad kenduri (D-25). Corak susun atur level dalam D-24; reka semula level, jangan longgarkan syarat.
 Ingat D-20: zip P10 mesti membawa teks lesen OFL fon.

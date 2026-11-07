@@ -1,0 +1,28 @@
+{
+  "id": 9,
+  "nama_kunci": "level.9.nama",
+  "baris": [
+    "PP~~~~~~PTPP",
+    "P~S.~~~~..~P",
+    "P..........P",
+    "P..........P",
+    "P~..HHPP..~~",
+    "PPPPHHTP..~~",
+    "PG.........P",
+    "P..........P",
+    "PPPP~~~~..PP"
+  ],
+  "mula": {
+    "x": 2,
+    "y": 1,
+    "orientasi": "menegak"
+  },
+  "sasaran": {
+    "x": 1,
+    "y": 6,
+    "orientasi": "mendatar"
+  },
+  "par": 19,
+  "konsep": "pusing",
+  "masa_hari": 0.88
+}

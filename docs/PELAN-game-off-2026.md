@@ -21,16 +21,14 @@ semasa runtime, tiada imej AI, tiada lebih 10 level, tiada muat naik itch atau r
 
 (Pembina: GANTI blok ini setiap potongan; jangan tambah blok bertarikh.)
 
-- **P0 hingga P2b ✅ (7 Nov).** Rangka, enjin peraturan + penyelesai (L1 hingga L3), pemapar + input + aliran, pementasan nginx
-  + e2e asap. Butiran: sejarah git dan `docs/02-DECISIONS.md` D-1 hingga D-16.
-- **P3 ✅ (7 Nov) + pembaikan penyemak (7 Nov, `d1d8923` dan seterusnya).** Seni §4.4 dalam `src/render/seni/`: palet masa hari dari
-  config, sawah, air beriak, titi, kelapa, tiang + wayar, rumah jiran beratap dua cerun + silang gunting (D-23), pagar buluh, semak,
-  ayam, batu alas emas, rumah panggung (atap silang gunting pada `lantai_alpha`, kaki terbuka, serambi berlampu, 12 pengusung).
-  Skrin tajuk: senja 20 pengusung + lampion, Young Serif (OFL) dibundel, Main, togol EN/BM, bunyi. Pembaikan: butang tajuk
-  tersembunyi semasa main pada potret telefon + papan berpusat, diukur e2e `rupa.spec` (D-22). e2e hijau di sesi cloud: WebKit
-  iPhone 13 4/4, Chromium desktop 4/4; gerbang LULUS. **Pementasan masih bundel lama** — potongan hos seterusnya mesti
-  `deploy/deploy.sh` dahulu dan menangkap semula L3 iPhone. **Menunggu kad rupa pemilik (S2)**; potongan seterusnya **P4a**
-  (L4 hingga L10). P10 zip wajib menambah teks OFL (D-20).
+- **P0 hingga P3 ✅ (7 Nov).** Rangka, enjin peraturan + penyelesai, pemapar + input + aliran, pementasan nginx + e2e asap, seni §4.4
+  dalam `src/render/seni/` + skrin tajuk. Butiran: sejarah git dan `docs/02-DECISIONS.md` D-1 hingga D-23. **S2 dijawab pemilik 7 Nov
+  ("ok, teruskan rupa ini")**: arah visual kekal.
+- **P4a ✅ (7 Nov).** L4 hingga L10 dalam `levels/`, par ditulis `pnpm levels:par` (jumlah 128), setiap syarat §4.6 + jarak kembali ≤ 3
+  hijau dalam `pnpm test` (190 ujian); e2e `level.spec.ts` memainkan 10 level pada par di Chromium (D-25); corak susun atur D-24.
+  **Pementasan masih bundel P3 lama** — potongan hos seterusnya mesti `deploy/deploy.sh` dahulu dan menjalankan
+  `ujian-pelayar.sh pnpm e2e` (WebKit iPhone 13 tiada di sesi cloud). Potongan seterusnya **P4b** (pilih level, Langkau, kad kenduri +
+  tradisi, simpan kemajuan). P10 zip wajib menambah teks OFL (D-20).
 
 ## Peraturan setiap potongan
 
@@ -59,7 +57,7 @@ semasa runtime, tiada imej AI, tiada lebih 10 level, tiada muat naik itch atau r
 | P2a | Pemapar kelabu Canvas 2D (960×540, letterbox, DPR) di `src/render/` (BUKAN `seni/`), input papan kekunci + sentuhan + tetikus (§4.3, Shift tidak diikat), HUD, jeda, aliran level L1 hingga L3, pratonton pusing merah/putus, `touch-action: none`, petunjuk L1/L2 melalui i18n | §3.2–3.3, §4.3, D4 | agen | 10 Nov | vitest input/aliran hijau; `pnpm build` dalam had | ✅ |
 | P2b | [hos] Pementasan D12: DNS `angkatrumah.cdcd.my` (token CF portal akaun utama), `dig +short` dahulu, kontena nginx kecil + router traefik, laluan token 24 aksara (`~/ops/angkat-rumah/pementasan.env` 0600 baris `PEMENTASAN_URL=https://angkatrumah.cdcd.my/<token>/`, TIDAK dalam repo; akar `/` bukan 200; mount FOLDER, bukan fail tunggal), `X-Robots-Tag: noindex`, `Cache-Control: no-store` pada `index.html`; `deploy/deploy.sh`; Playwright `e2e/` asap WebKit iPhone 13 + Chromium (tajuk, L1 menang dengan anak panah ≤ 10 s) | D12, H3, H4 | agen | 10 Nov | URL pementasan 200 + noindex (gerbang); 2 tangkapan (WebKit iPhone 13, desktop) dalam `gambar`; e2e asap lulus | ✅ |
 | P3 | [hos] Arah seni penuh §4.4 dalam `src/render/seni/` (palet + masa hari dari config, rumah, 12 pengusung, objek, bayang, lantai alpha 0.72), skrin tajuk (20 pengusung, baris kamus, Main, bahasa, bunyi), L3 cantik; `docs/REKA.md` (arah + sebab); skil `frontend-design`; deploy pementasan | §4.4, D6, H6 | agen | 11 Nov | tangkapan WebKit iPhone 13 + desktop 1440×900 (tajuk + L3) dalam `gambar`; tiada `filter`/`backdrop-filter` beranimasi. Pelari berhenti selepas ini untuk kad rupa pemilik (S2) | ✅ |
-| P4a | L4 hingga L10 (`levels/*.json`), par oleh `pnpm levels:par`, semua syarat §4.6 + jarak kembali ≤ 3 + jumlah par ≤ 180 dalam `pnpm test` | §4.6, D10 | agen | 14 Nov | `pnpm test` hijau dengan 10/10 level dan syarat setiap level | ⬜ |
+| P4a | L4 hingga L10 (`levels/*.json`), par oleh `pnpm levels:par`, semua syarat §4.6 + jarak kembali ≤ 3 + jumlah par ≤ 180 dalam `pnpm test` | §4.6, D10 | agen | 14 Nov | `pnpm test` hijau dengan 10/10 level dan syarat setiap level | ✅ |
 | P4b | Pilih level (10 kad berturutan), Langkau (90 s atau 2 mula semula, ambang dalam config), menang level, kad penamat kenduri, kad tradisi dengan 3 sumber FAKTA §8 + pautan repo, simpan kemajuan localStorage (try/catch) | §3.2, §4.3, §4.4, D7, D14, D17 | agen | 15 Nov | vitest Langkau/simpan; teks hanya dalam i18n; tiada nama game lain | ⬜ |
 | P5 | Audio: SFX CC0 buatan manusia (Kenney/OpenGameArt, muat turun tanpa akaun) atau sintesis Web Audio sebagai sandaran, gelung muzik ≤ 20 s, buka kunci AudioContext pada gerakan pertama, senyap kekal; `CREDITS.md` setiap fail; pariti i18n penuh + ujian grep literal UI; tetapan (bunyi, skrin penuh, bahasa, kurangkan gerakan) | §4.5, H5, H7, D8, D13 | agen | 15 Nov | ujian pariti + grep hijau; ≥ 6 SFX + 1 gelung; `CREDITS.md` lesen + URL setiap fail audio | ⬜ |
 | P6 | [hos] Juice §4.4 (gerak 120 ms, pusing 180 ms + goyang 3°, debu, menang), kurangkan gerakan, prestasi (rAF ≥ 50 fps iPhone 13), e2e penuh H4 (papan kekunci + sentuhan, tiada ralat konsol, skrin penuh/senyap/jeda/bahasa, tiada tatal mendatar, `AudioContext.state === 'running'`) | §4.4, H1, H4, H7, D19 | agen | 16 Nov | 5/5 e2e berturut melalui `ujian-pelayar.sh` (log dalam `ringkasan`); fps diukur; tajuk ≤ 2 s Fast 3G | ⬜ |
@@ -76,7 +74,7 @@ semasa runtime, tiada imej AI, tiada lebih 10 level, tiada muat naik itch atau r
 | # | Perkara | Menyekat? | Saluran | Lalai bila diam |
 |---|---|---|---|---|
 | S1 | Tajuk | tidak | jawapan flag mana-mana / nota | **Angkat Rumah** |
-| S2 | Rupa (tangkapan tajuk + L3) | ya, oleh pelari | kad ⏸ rupa pelari selepas P3 (projek pameran) | rupa pembina diteruskan selepas `reka_pemilik_hari` pelari (3 hari; PRD menyebut 7, pelari memendekkannya, jadual lebih longgar) |
+| S2 | Rupa (tangkapan tajuk + L3) | ya, oleh pelari | kad ⏸ rupa pelari selepas P3 (projek pameran); **dijawab 7 Nov: "ok, teruskan rupa ini"** | rupa pembina diteruskan selepas `reka_pemilik_hari` pelari (3 hari; PRD menyebut 7, pelari memendekkannya, jadual lebih longgar) |
 | S3 | Seronok: teruskan atau tarik diri | tidak | notify P7 (Telegram); tarik diri = `batal <kerja>` | teruskan |
 | S4 | Suara pemilik (FILE DROP sebelum 20 Nov) | tidak | NEXT.md + notify P7 menyebutnya | tiada suara: sintesis/CC0; borang AI ikut D16 |
 | S5 | Repo awam | **ya** | baris P11 Siapa = pemilik → TERSEKAT → flag AP-T | tiada lalai; entri tidak sah tanpanya |
@@ -93,7 +91,6 @@ dan starter; scaffold `pnpm create vite --template vanilla-ts` (MIT) dibenarkan 
 
 ## Perlu pemilik (ringkas)
 
-- S2 jawab kad rupa selepas P3 (kira-kira 11 hingga 14 Nov).
 - S6 join jam di itch dengan log masuk GitHub sebelum 14 Nov (pemilik sendiri).
 - S5 putuskan repo awam sebelum 28 Nov (menyekat P11).
 - S6 muat naik dan hantar di itch 28 hingga 29 Nov (menyekat P12).

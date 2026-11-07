@@ -1,0 +1,28 @@
+{
+  "id": 8,
+  "nama_kunci": "level.8.nama",
+  "baris": [
+    "HHfTffPffTHH",
+    "f......S...f",
+    "f..........f",
+    "P.ff.Tff.fTP",
+    "f..........f",
+    "f..f..fG...f",
+    "f..f..f....f",
+    "f..........f",
+    "HHffTfPfTfHH"
+  ],
+  "mula": {
+    "x": 7,
+    "y": 1,
+    "orientasi": "mendatar"
+  },
+  "sasaran": {
+    "x": 7,
+    "y": 5,
+    "orientasi": "mendatar"
+  },
+  "par": 18,
+  "konsep": "straddle",
+  "masa_hari": 0.75
+}

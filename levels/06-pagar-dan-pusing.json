@@ -1,0 +1,28 @@
+{
+  "id": 6,
+  "nama_kunci": "level.6.nama",
+  "baris": [
+    "PPTP..PHHPTP",
+    "PS.....PHHPP",
+    "P......TPPPP",
+    "PHHP..PPPTPP",
+    "PHHP.....G.P",
+    "PPPP..f....P",
+    "PTPP..f....P",
+    "PPPP.......P",
+    "PPTPPHHPPPTP"
+  ],
+  "mula": {
+    "x": 1,
+    "y": 1,
+    "orientasi": "mendatar"
+  },
+  "sasaran": {
+    "x": 9,
+    "y": 4,
+    "orientasi": "menegak"
+  },
+  "par": 12,
+  "konsep": "gabung",
+  "masa_hari": 0.55
+}

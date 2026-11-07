@@ -10,9 +10,17 @@
     "PHH........T",
     "PHHP..PPTPPP"
   ],
-  "mula": { "x": 1, "y": 1, "orientasi": "mendatar" },
-  "sasaran": { "x": 7, "y": 4, "orientasi": "mendatar" },
-  "par": 0,
+  "mula": {
+    "x": 1,
+    "y": 1,
+    "orientasi": "mendatar"
+  },
+  "sasaran": {
+    "x": 7,
+    "y": 4,
+    "orientasi": "mendatar"
+  },
+  "par": 11,
   "konsep": "pusing",
   "masa_hari": 0.3
 }
