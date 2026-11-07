@@ -105,7 +105,65 @@ export function lukisWayar(k: Konteks, a: { x: number; y: number }, b: { x: numb
   }
 }
 
-/** Neighbour's house: a smaller stilt house without bearers, covering a block of `H` tiles. */
+/** Hip-gable roof seen from above (a small cousin of the main house's): two planes along a ridge, thatch lines, ridge cap,
+ *  crossed ridge ends (silang gunting) and dark eaves. Drawn centred on (cx, cy); `panjang` runs along the ridge. */
+function atapJiran(k: Konteks, cx: number, cy: number, panjang: number, lebar: number, mendatar: boolean): void {
+  const { g, s, p } = k;
+  const atap = campur(p.atap, p.kayu, 0.15);
+  g.save();
+  g.translate(cx, cy);
+  if (!mendatar) g.rotate(Math.PI / 2);
+  const x = -panjang / 2;
+  const y = -lebar / 2;
+  const masuk = Math.min(lebar * 0.3, s * 0.22);
+  // Far plane in shade, near plane lit (same light as the main house roof).
+  for (const [arah, tona] of [[-1, -0.22], [1, 0.18]] as const) {
+    g.fillStyle = teduh(atap, tona);
+    g.beginPath();
+    g.moveTo(x, 0);
+    g.lineTo(x + masuk, arah * (lebar / 2));
+    g.lineTo(x + panjang - masuk, arah * (lebar / 2));
+    g.lineTo(x + panjang, 0);
+    g.closePath();
+    g.fill();
+  }
+  // Thatch lines parallel to the ridge.
+  g.strokeStyle = alfa(teduh(atap, 0.4), 0.45);
+  g.lineWidth = 1;
+  for (let i = 1; i < 4; i++) {
+    for (const arah of [-1, 1]) {
+      const ly = arah * (i * lebar) / 8;
+      const m = masuk * (i / 4);
+      g.beginPath();
+      g.moveTo(x + m + 1, ly);
+      g.lineTo(x + panjang - m - 1, ly);
+      g.stroke();
+    }
+  }
+  // Ridge cap and crossed ridge ends.
+  g.fillStyle = teduh(atap, 0.42);
+  g.fillRect(x + 1, -Math.max(1, s * 0.03), panjang - 2, Math.max(2, s * 0.06));
+  g.strokeStyle = teduh(p.kayu, 0.5);
+  g.lineCap = 'round';
+  g.lineWidth = Math.max(1.5, s * 0.035);
+  for (const sisi of [-1, 1]) {
+    const ex = sisi < 0 ? x + s * 0.04 : x + panjang - s * 0.04;
+    g.beginPath();
+    g.moveTo(ex - sisi * s * 0.07, -s * 0.09);
+    g.lineTo(ex + sisi * s * 0.1, s * 0.1);
+    g.moveTo(ex - sisi * s * 0.07, s * 0.09);
+    g.lineTo(ex + sisi * s * 0.1, -s * 0.1);
+    g.stroke();
+  }
+  // Eave edge along both long sides.
+  g.fillStyle = teduh(atap, 0.45);
+  g.fillRect(x + masuk, y, panjang - masuk * 2, 1.5);
+  g.fillRect(x + masuk, y + lebar - 1.5, panjang - masuk * 2, 1.5);
+  g.restore();
+}
+
+/** Neighbour's house: a smaller stilt house without bearers, covering a block of `H` tiles. Same family as the main house
+ *  (PRD §4.4): posts on the ground, a wooden body lifted by the object height, a hip-gable roof with silang gunting. */
 export function lukisRumahJiran(k: Konteks, px: number, py: number, w: number, h: number): void {
   const { g, s, p, lampu, cfg } = k;
   const naik = s * cfg.seni.tinggi_objek;
@@ -119,28 +177,21 @@ export function lukisRumahJiran(k: Konteks, px: number, py: number, w: number, h
   }
   const atas = py - naik * 0.6;
   const mendatar = w >= h;
-  const dinding = teduh(p.kayu, 0.12);
-  g.fillStyle = dinding;
+  // Wooden body with a front wall band under the eave: window (lit at dusk) and a door.
+  g.fillStyle = teduh(p.kayu, 0.12);
   segiBulat(g, px + 5, atas + 5, w - 10, h - 6, 3);
   g.fill();
-  // Gable roof seen from above: two planes split along the ridge, the far one lit.
-  const atap = campur(p.atap, p.kayu, 0.15);
-  const rx = px + 2;
-  const ry = atas + 2;
-  const rw = w - 4;
-  const rh = h - 10;
-  g.fillStyle = teduh(atap, -0.22);
-  if (mendatar) g.fillRect(rx, ry, rw, rh / 2);
-  else g.fillRect(rx, ry, rw / 2, rh);
-  g.fillStyle = teduh(atap, 0.18);
-  if (mendatar) g.fillRect(rx, ry + rh / 2, rw, rh / 2);
-  else g.fillRect(rx + rw / 2, ry, rw / 2, rh);
-  g.fillStyle = teduh(atap, 0.4);
-  if (mendatar) g.fillRect(rx, ry + rh / 2 - 1.5, rw, 3);
-  else g.fillRect(rx + rw / 2 - 1.5, ry, 3, rh);
-  // Window on the front wall, lit at dusk.
+  const tinggiAtap = h - 10;
+  const dinding = atas + tinggiAtap + 3;
+  const tinggiDinding = Math.max(3, h - tinggiAtap - 10);
+  g.fillStyle = teduh(p.kayu, 0.3);
+  g.fillRect(px + w * 0.3, dinding, s * 0.14, tinggiDinding);
   g.fillStyle = lampu ? cfg.seni.isyarat.lampu : teduh(p.kayu, 0.55);
-  g.fillRect(px + w / 2 - s * 0.12, atas + rh + 3, s * 0.24, Math.max(3, h - rh - 10));
+  g.fillRect(px + w / 2 - s * 0.12, dinding, s * 0.24, tinggiDinding);
+  // Roof: ridge along the block's long axis, overhanging the body on every side.
+  const rw = w - 2;
+  const rh = tinggiAtap + 2;
+  atapJiran(k, px + w / 2, atas + 1 + rh / 2, mendatar ? rw : rh, mendatar ? rh : rw, mendatar);
 }
 
 /** Generic tall obstacle `#`: a stack of logs. */

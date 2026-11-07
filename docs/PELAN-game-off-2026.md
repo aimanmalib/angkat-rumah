@@ -23,13 +23,14 @@ semasa runtime, tiada imej AI, tiada lebih 10 level, tiada muat naik itch atau r
 
 - **P0 hingga P2b ✅ (7 Nov).** Rangka, enjin peraturan + penyelesai (L1 hingga L3), pemapar + input + aliran, pementasan nginx
   + e2e asap. Butiran: sejarah git dan `docs/02-DECISIONS.md` D-1 hingga D-16.
-- **P3 ✅ (7 Nov).** Seni §4.4 dalam `src/render/seni/` (folder baharu): palet masa hari dari config, sawah, air beriak, titi,
-  kelapa, tiang + wayar, rumah jiran, pagar buluh, semak, ayam berkibar, batu alas emas di kedudukan tiang, rumah panggung (atap
-  silang gunting pada `lantai_alpha`, lajur kaki terbuka, serambi berlampu, 12 pengusung pelbagai). Skrin tajuk: adegan senja
-  20 pengusung + lampion (mod cover), Young Serif (OFL) dibundel, Main, togol EN/BM, bunyi. Pemapar kelabu dibuang (D-17).
-  `docs/REKA.md` (arah + sebab). Dideploy ke pementasan; e2e 8/8 (asap + `rupa.spec`) pada `vite preview` dan salinan hidup.
-  Tangkapan bukti tajuk + L3 (WebKit iPhone 13, 1440×900, 320 px, landskap). **Menunggu kad rupa pemilik (S2)**; potongan
-  seterusnya **P4a** (L4 hingga L10). P10 zip wajib menambah teks OFL (D-20).
+- **P3 ✅ (7 Nov) + pembaikan penyemak (7 Nov, `d1d8923` dan seterusnya).** Seni §4.4 dalam `src/render/seni/`: palet masa hari dari
+  config, sawah, air beriak, titi, kelapa, tiang + wayar, rumah jiran beratap dua cerun + silang gunting (D-23), pagar buluh, semak,
+  ayam, batu alas emas, rumah panggung (atap silang gunting pada `lantai_alpha`, kaki terbuka, serambi berlampu, 12 pengusung).
+  Skrin tajuk: senja 20 pengusung + lampion, Young Serif (OFL) dibundel, Main, togol EN/BM, bunyi. Pembaikan: butang tajuk
+  tersembunyi semasa main pada potret telefon + papan berpusat, diukur e2e `rupa.spec` (D-22). e2e hijau di sesi cloud: WebKit
+  iPhone 13 4/4, Chromium desktop 4/4; gerbang LULUS. **Pementasan masih bundel lama** — potongan hos seterusnya mesti
+  `deploy/deploy.sh` dahulu dan menangkap semula L3 iPhone. **Menunggu kad rupa pemilik (S2)**; potongan seterusnya **P4a**
+  (L4 hingga L10). P10 zip wajib menambah teks OFL (D-20).
 
 ## Peraturan setiap potongan
 

@@ -1,0 +1,12 @@
+{
+  "status": "SIAP",
+  "potongan": "P3 pembaikan penyemak: butang tajuk tersembunyi semasa main + rumah jiran beratap",
+  "komit": ["d1d8923", "HEAD (komit yang membawa hasil.json ini)"],
+  "deploy": [],
+  "ringkasan": "Butang Main dan togol bahasa/bunyi tidak lagi muncul semasa bermain di telefon, dan papan permainan kini betul-betul di tengah (ujian automatik menangkapnya pada iPhone 13, 320 px dan landskap). Rumah-rumah jiran kini beratap dua cerun dengan silang gunting seperti rumah utama. Pementasan masih versi lama: potongan hos seterusnya perlu deploy semula dan tangkap semula skrin L3 iPhone.",
+  "sebab": "",
+  "gambar": [".autopilot/gambar/p3-l3-webkit-iphone13.png", ".autopilot/gambar/p3-main-320x568-webkit-iphone13.png", ".autopilot/gambar/p3-main-844x390-webkit-iphone13.png", ".autopilot/gambar/p3-l3-chromium-desktop.png"],
+  "pilihan": [],
+  "perlu_pemilik": "",
+  "lalai": ""
+}

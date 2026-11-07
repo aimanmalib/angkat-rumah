@@ -1,5 +1,4 @@
 # Kemajuan (sesi cloud 7 Nov, pembaikan P3)
-- Siap: CSS butang tajuk terhad ke .di-tajuk (potret ≤ 520 px), lajur sisi landskap sama lebar, ikon kosong (favicon 404).
-- Siap: e2e rupa: selepas Main butang tajuk tersembunyi + papan/kanvas berpusat (iPhone 13, 320 px, landskap); merah atas CSS lama, hijau kini.
-- Sedang: komit pembaikan; seterusnya rumah jiran beratap dua cerun (cadangan penyemak).
-- Halangan: tiada (deploy pementasan = potongan hos).
+- Siap: CSS butang tajuk terhad ke .di-tajuk, lajur sisi landskap sama lebar, ikon kosong; e2e rupa menyemak butang tajuk tersembunyi + papan berpusat (merah atas CSS lama, hijau kini).
+- Siap: rumah jiran beratap dua cerun + silang gunting (D-23); gerbang LULUS, WebKit iPhone 13 + Chromium desktop hijau.
+- Belum (hos sahaja): deploy semula pementasan + tangkap semula L3 iPhone di hos.
