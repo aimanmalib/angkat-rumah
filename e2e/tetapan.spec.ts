@@ -11,6 +11,7 @@ const ms = JSON.parse(readFileSync(new URL('../src/i18n/ms.json', import.meta.ur
 
 async function bukaTetapan(page: Page): Promise<void> {
   await page.goto('./');
+  await expect(page.locator('#b-main')).not.toBeEmpty(); // config loaded, handlers attached
   await expect(page.locator('#tajuk')).toBeVisible();
   await page.keyboard.press('Enter');
   await expect(page.locator('#pilih')).toBeVisible();

@@ -16,6 +16,7 @@ test('Langkau selepas 2 mula semula, kemajuan kekal selepas muat semula', async 
   page.on('console', (m) => m.type() === 'error' && ralat.push(m.text()));
   page.on('pageerror', (e) => ralat.push(e.message));
   await page.goto('./');
+  await expect(page.locator('#b-main')).not.toBeEmpty(); // config loaded, handlers attached
   await page.locator('#b-main').click();
   await expect(page.locator('#pilih')).toBeVisible();
   await expect(page.locator('.kad-level')).toHaveCount(10);

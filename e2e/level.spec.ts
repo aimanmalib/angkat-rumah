@@ -42,6 +42,7 @@ test('semua level selesai pada par, kemudian kenduri, kad tradisi dan pilih leve
   page.on('console', (m) => m.type() === 'error' && !dalamTangkapan && ralat.push(m.text()));
   page.on('pageerror', (e) => ralat.push(e.message));
   await page.goto('./');
+  await expect(page.locator('#b-main')).not.toBeEmpty(); // config loaded, handlers attached
   await page.evaluate(() => document.fonts.ready);
   await page.locator('#b-main').click();
   await page.locator('[data-perintah="mainLevel:0"]').click();

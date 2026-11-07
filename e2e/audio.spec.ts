@@ -10,6 +10,7 @@ test('AudioContext berjalan selepas gerakan pertama, tanpa ralat konsol', async 
   const permintaan: string[] = [];
   page.on('request', (r) => r.url().includes('/audio/') && permintaan.push(r.url()));
   await page.goto('./');
+  await expect(page.locator('#b-main')).not.toBeEmpty(); // config loaded, handlers attached
   await expect(page.locator('#tajuk')).toBeVisible();
   await expect(page.locator('html')).not.toHaveAttribute('data-audio', /./);
   await page.keyboard.press('Enter');

@@ -16,6 +16,7 @@ test('tajuk dimuat dan L1 menang dengan anak panah kanan', async ({ page }) => {
   const ralat = kumpulRalat(page);
   const mula = Date.now();
   await page.goto('./');
+  await expect(page.locator('#b-main')).not.toBeEmpty(); // config loaded, handlers attached
   await expect(page).toHaveTitle('Angkat Rumah');
   await expect(page.locator('#tajuk')).toBeVisible();
   await page.keyboard.press('Enter');
@@ -36,6 +37,7 @@ test('tajuk dimuat dan L1 menang dengan anak panah kanan', async ({ page }) => {
 test('L1 menang dengan butang D-pad skrin', async ({ page }) => {
   const ralat = kumpulRalat(page);
   await page.goto('./');
+  await expect(page.locator('#b-main')).not.toBeEmpty(); // config loaded, handlers attached
   await page.locator('#b-main').click();
   await page.locator('[data-perintah="mainLevel:0"]').click();
   await page.locator('#papan').click();
