@@ -1,0 +1,18 @@
+{
+  "id": 4,
+  "nama_kunci": "level.4.nama",
+  "baris": [
+    "PTPP..PPHHPP",
+    "PS.....THHPT",
+    "P......PPPTP",
+    "PTPP..PHHPPP",
+    "PPT....G...P",
+    "PHH........T",
+    "PHHP..PPTPPP"
+  ],
+  "mula": { "x": 1, "y": 1, "orientasi": "mendatar" },
+  "sasaran": { "x": 7, "y": 4, "orientasi": "mendatar" },
+  "par": 0,
+  "konsep": "pusing",
+  "masa_hari": 0.3
+}
