@@ -127,6 +127,8 @@ export function mulaPermainan(cfg: ConfigGame, levels: readonly Level[], bahasaM
   function kemasSkrin(): void {
     const kelas = KELAS_SKRIN[aliran.skrin];
     for (const k of new Set(Object.values(KELAS_SKRIN))) pentas.classList.toggle(k, k === kelas);
+    // Win: the low card would sit over the hint line, so the hint steps aside (layout kept, nothing jumps).
+    pentas.classList.toggle('di-menang', aliran.skrin === 'menang');
     hud.hidden = kelas !== undefined;
     aksi.hidden = kelas !== undefined;
     pilih.hidden = aliran.skrin !== 'pilih';

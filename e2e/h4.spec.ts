@@ -103,3 +103,45 @@ test('kurangkan gerakan: kad menang muncul serta-merta, tanpa tunda animasi', as
   await expect.poll(() => page.locator('#lapisan-kad').evaluate((el) => getComputedStyle(el).opacity)).toBe('1');
   expect(ralat).toEqual([]);
 });
+
+/** The win card must not cover the hint line where the hint is still showing (reviewer: desktop 1440 × 900 cut the L1 hint). */
+async function kadTidakTindihPetunjuk(page: Page): Promise<void> {
+  await expect(page.locator('#lapisan')).toHaveClass('menang');
+  await expect.poll(() => page.locator('#lapisan-kad').evaluate((el) => getComputedStyle(el).opacity)).toBe('1');
+  const tindih = await page.evaluate(() => {
+    const p = document.querySelector('#petunjuk') as HTMLElement;
+    const k = (document.querySelector('#lapisan-kad') as HTMLElement).getBoundingClientRect();
+    const r = p.getBoundingClientRect();
+    if (getComputedStyle(p).visibility === 'hidden' || r.width === 0 || r.height === 0 || !p.textContent?.trim()) return false;
+    return k.left < r.right && r.left < k.right && k.top < r.bottom && r.top < k.bottom;
+  });
+  expect(tindih).toBe(false);
+}
+
+async function menangL1(page: Page): Promise<void> {
+  await page.addInitScript(() => localStorage.setItem('angkat-rumah', JSON.stringify({ versi: 1, selesai: {}, dilangkau: [], kurangGerak: true })));
+  await page.goto('./');
+  await expect(page.locator('#b-main')).not.toBeEmpty();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#pilih')).toBeVisible();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#hud')).toBeVisible();
+  await expect(page.locator('#petunjuk')).not.toBeEmpty();
+  for (let i = 0; i < KANAN_L1; i++) await page.keyboard.press('ArrowRight');
+}
+
+test('kad menang tidak menindih petunjuk (saiz peranti projek)', async ({ page }) => {
+  await menangL1(page);
+  await kadTidakTindihPetunjuk(page);
+});
+
+test.describe('desktop 1440 × 900', () => {
+  test.use({ viewport: { width: 1440, height: 900 } });
+  test('kad menang tidak menindih petunjuk', async ({ page }, info) => {
+    await menangL1(page);
+    await kadTidakTindihPetunjuk(page);
+    // Evidence for the look review ($AUTOPILOT_BUKTI_DIR on the host, else test-results/h4).
+    const folder = process.env.AUTOPILOT_BUKTI_DIR ?? 'test-results/h4';
+    await page.screenshot({ path: `${folder}/menang-1440-${info.project.name}.png` });
+  });
+});

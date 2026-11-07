@@ -35,6 +35,8 @@ semasa runtime, tiada imej AI, tiada lebih 10 level, tiada muat naik itch atau r
   (D-37, `public/awal.js`). e2e H4 (`e2e/h4.spec.ts`: swipe, jeda, senyap, bahasa, skrin penuh, letterbox, tiada ralat konsol) +
   prestasi; 5/5 berturut WebKit iPhone 13 + Chromium melalui `ujian-pelayar.sh`. Kad tradisi dibanding FAKTA §8: Bugis ditukar ke
   artikel FAKTA, bayanihan kekal Wikipedia kerana D17 (D-38). Pementasan dideploy semula dengan versi ini.
+  Baikan penyemak P6: petunjuk disembunyikan (ruang kekal) semasa kad menang, supaya kad tidak memotongnya di desktop (D-39; e2e
+  `h4.spec.ts` menyemak kotak kad tidak bersilang petunjuk kelihatan, saiz peranti + 1440 × 900, kedua-dua enjin).
   **Seterusnya P7** (gerbang seronok S3: notify pemilik SEKALI; rupa fps sebenar di iPhone pemilik).
 
 ## Peraturan setiap potongan
