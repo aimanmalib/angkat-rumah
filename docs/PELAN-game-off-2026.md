@@ -27,16 +27,15 @@ semasa runtime, tiada imej AI, tiada lebih 10 level, tiada muat naik itch atau r
 - **P4a ✅ (7 Nov).** L4 hingga L10 dalam `levels/`, par ditulis `pnpm levels:par` (jumlah 128), syarat §4.6 hijau (`pnpm test`); corak D-24.
 - **P4b ✅ (7 Nov, sesi cloud).** Pilih level, Langkau D7, simpanan D14, kad kenduri + adegan kenduri, kad tradisi 3 sumber
   (D-26 hingga D-31; baikan penyemak: susun atur kenduri ikut kawasan kelihatan).
-- **P5 ✅ (7 Nov, sesi cloud).** Audio (D-32, D-33): 12 SFX CC0 Kenney (MP3 mono, 46 KB) dalam `public/audio/`, dipetakan config
-  `audio.sfx`; kokok ayam + gelung pentatonik 19.2 s dijana kod (`src/audio/gelung.ts`); enjin Web Audio dibuka pada isyarat
-  pertama, senyap kekal (D14), `<html data-audio>` untuk e2e H7; `CREDITS.md` setiap fail. Tetapan (D-34) dari menu jeda: bunyi,
-  skrin penuh (bila pelayar ada), EN/BM, kurangkan gerakan (tri-state, disimpan). Ujian grep H5 (`tests/i18n-literal.test.ts`).
-  247 ujian vitest; 9/9 e2e WebKit iPhone 13 (27.2, dipasang sendiri + `playwright install-deps webkit`) dan 9/9 Chromium di sesi
-  cloud; tangkapan kad tetapan iPhone 13 + 320 px dalam `.autopilot/gambar/`.
-  **Pementasan masih bundel P3 lama**: potongan hos seterusnya mesti `deploy/deploy.sh`, `ujian-pelayar.sh pnpm e2e` (WebKit hos:
-  `kadMuat` kad tradisi pada clientHeight 644; `audio.spec.ts` `data-audio=running`), **menyemak 3 sumber config `tradisi`
-  terhadap FAKTA §8** (D-29; nota penyemak: Bugis = artikel detik d-6877553, bayanihan = Wikipedia bukan Lakbayan), dan mendengar
-  bunyi di iPhone sebenar (volum `audio.volum_*` dalam config). Kemudian **P6** (juice, prestasi, e2e penuh H4).
+- **P5 ✅ (7 Nov, sesi cloud).** Audio CC0 Kenney + kokok/gelung dijana kod, tetapan dari jeda (D-32 hingga D-34).
+- **P6 ✅ (7 Nov, hos).** Juice §4.4 dalam `src/render/gerakan.ts` tulen (D-35): tween gerak 120 ms / pusing 180 ms + goyang 3°,
+  debu di kaki, menang (rumah diturunkan, pengusung berkumpul, lampion naik, konfeti daun), kad menang rendah muncul selepas tunda;
+  kurangkan gerakan = keadaan akhir tanpa zarah; semua nilai dalam config `juice`. Prestasi (D-36): DPR maks 2 + cache lapisan tetap
+  (WebKit hos 15.5 → 31 fps rAF), gerbang kos bingkai median ≤ 8 ms / p95 ≤ 16 ms, Chromium rAF ≥ 50; Fast 3G tajuk 1.8 hingga 2.0 s
+  (D-37, `public/awal.js`). e2e H4 (`e2e/h4.spec.ts`: swipe, jeda, senyap, bahasa, skrin penuh, letterbox, tiada ralat konsol) +
+  prestasi; 5/5 berturut WebKit iPhone 13 + Chromium melalui `ujian-pelayar.sh`. Kad tradisi dibanding FAKTA §8: Bugis ditukar ke
+  artikel FAKTA, bayanihan kekal Wikipedia kerana D17 (D-38). Pementasan dideploy semula dengan versi ini.
+  **Seterusnya P7** (gerbang seronok S3: notify pemilik SEKALI; rupa fps sebenar di iPhone pemilik).
 
 ## Peraturan setiap potongan
 
@@ -68,7 +67,7 @@ semasa runtime, tiada imej AI, tiada lebih 10 level, tiada muat naik itch atau r
 | P4a | L4 hingga L10 (`levels/*.json`), par oleh `pnpm levels:par`, semua syarat §4.6 + jarak kembali ≤ 3 + jumlah par ≤ 180 dalam `pnpm test` | §4.6, D10 | agen | 14 Nov | `pnpm test` hijau dengan 10/10 level dan syarat setiap level | ✅ |
 | P4b | Pilih level (10 kad berturutan), Langkau (90 s atau 2 mula semula, ambang dalam config), menang level, kad penamat kenduri, kad tradisi dengan 3 sumber FAKTA §8 + pautan repo, simpan kemajuan localStorage (try/catch) | §3.2, §4.3, §4.4, D7, D14, D17 | agen | 15 Nov | vitest Langkau/simpan; teks hanya dalam i18n; tiada nama game lain | ✅ |
 | P5 | Audio: SFX CC0 buatan manusia (Kenney/OpenGameArt, muat turun tanpa akaun) atau sintesis Web Audio sebagai sandaran, gelung muzik ≤ 20 s, buka kunci AudioContext pada gerakan pertama, senyap kekal; `CREDITS.md` setiap fail; pariti i18n penuh + ujian grep literal UI; tetapan (bunyi, skrin penuh, bahasa, kurangkan gerakan) | §4.5, H5, H7, D8, D13 | agen | 15 Nov | ujian pariti + grep hijau; ≥ 6 SFX + 1 gelung; `CREDITS.md` lesen + URL setiap fail audio | ✅ |
-| P6 | [hos] Juice §4.4 (gerak 120 ms, pusing 180 ms + goyang 3°, debu, menang), kurangkan gerakan, prestasi (rAF ≥ 50 fps iPhone 13), e2e penuh H4 (papan kekunci + sentuhan, tiada ralat konsol, skrin penuh/senyap/jeda/bahasa, tiada tatal mendatar, `AudioContext.state === 'running'`) | §4.4, H1, H4, H7, D19 | agen | 16 Nov | 5/5 e2e berturut melalui `ujian-pelayar.sh` (log dalam `ringkasan`); fps diukur; tajuk ≤ 2 s Fast 3G | ⬜ |
+| P6 | [hos] Juice §4.4 (gerak 120 ms, pusing 180 ms + goyang 3°, debu, menang), kurangkan gerakan, prestasi (rAF ≥ 50 fps iPhone 13), e2e penuh H4 (papan kekunci + sentuhan, tiada ralat konsol, skrin penuh/senyap/jeda/bahasa, tiada tatal mendatar, `AudioContext.state === 'running'`) | §4.4, H1, H4, H7, D19 | agen | 16 Nov | 5/5 e2e berturut melalui `ujian-pelayar.sh` (log dalam `ringkasan`); fps diukur; tajuk ≤ 2 s Fast 3G | ✅ |
 | P7 | [hos] **Gerbang seronok (S3):** deploy versi penuh ke pementasan; SATU `~/bin/notify.sh "<5 baris>" warn` kepada pemilik: URL pementasan, main L1 hingga L5, "balas `batal <nombor kerja ini>` untuk tarik diri; diam hingga 17 Nov = teruskan"; tangkapan dalam `gambar` | §9 P7, S3, §7 | agen | 17 Nov | URL hidup versi penuh (gerbang); notify dihantar (`NOTIFY_KOD_KELUAR=1`, rc 0); baris S3 dalam `docs/02-DECISIONS.md` dengan tarikh | ⬜ |
 | P8 | [hos] Pembetulan dari maklum balas pemilik (nota FILE DROP / jawapan flag), penalaan level (penyelesai kekal hijau); suara pemilik jika ada di FILE DROP sebelum 20 Nov (normalisasi -16 LUFS, OGG + MP3; S4: tiada = sintesis/CC0) | §4.5, S4, D16 | agen | 22 Nov | `pnpm test` + e2e hijau semula; D-n S4 direkod (ada/tiada suara, tahap borang AI most/all) | ⬜ |
 | P9 | [hos] Kit hantar §8: `pnpm shots` (kulit 630×500, 3 hingga 5 tangkapan 1280×720, GIF 10 s ≤ 3 MB), README penuh, `CREDITS.md`, `docs/HANTAR.md`, `docs/AWAM.md`, topik D21; teks lulus `~/gilap` gaya + `gilap topik`; `~/legasi/bin/legasi semak --kandidat <folder bahan>` keluar 0 | §8, H8, D16, D21 | agen | 25 Nov | fail wujud; gilap lulus; legasi rc 0 (keluar 1/2 = berhenti TERSEKAT); bahan di FILE DROP untuk pemilik baca | ⬜ |

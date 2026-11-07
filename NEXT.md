@@ -1,11 +1,10 @@
 # NEXT
 
-Langkah seterusnya: **[hos] deploy semula pementasan** (`deploy/deploy.sh`; bundel hidup masih P3 lama, kini 10 level + pilih level +
-kenduri + audio + tetapan) dan `~/ops/autopilot/bin/ujian-pelayar.sh pnpm e2e` (WebKit iPhone 13: `audio.spec.ts` mesti melihat
-`<html data-audio="running">`, `kadMuat` kad tradisi hijau pada clientHeight 644). Semak **3 sumber `public/config/game.json`
-`tradisi` terhadap `~/PASTE-GAME-OFF-2026-FAKTA.md` §8** dan tukar nilai config jika berbeza (D-29). Dengar bunyi di iPhone sebenar;
-volum dalam config `audio.volum_sfx` / `audio.volum_muzik`, tune lain = tukar `audio.muzik.benih`.
-Kemudian **P6** dalam `docs/PELAN-game-off-2026.md`: juice §4.4 (gerak 120 ms, pusing 180 ms + goyang, debu, menang), kurangkan
-gerakan dihormati dalam animasi, prestasi rAF ≥ 50 fps iPhone 13, e2e penuh H4 (sentuhan, skrin penuh/senyap/jeda/bahasa, tiada ralat
-konsol). Suara pemilik (S4, FILE DROP sebelum 20 Nov) jika hadir: "satu, dua, tiga, angkat" + "sampai", normalisasi, letak dalam
-`public/audio/` dan config `audio.sfx`. Ingat D-20: zip P10 mesti membawa teks lesen OFL fon.
+Langkah seterusnya: **P7 [hos] gerbang seronok (S3)** dalam `docs/PELAN-game-off-2026.md`. Pastikan pementasan memaparkan versi
+terkini (`deploy/deploy.sh --status`; deploy semula jika HEAD lebih baharu), kemudian SATU
+`NOTIFY_KOD_KELUAR=1 ~/bin/notify.sh "<≤ 5 baris BM>" warn` kepada pemilik: URL pementasan dari `~/ops/angkat-rumah/pementasan.env`,
+"main level 1 hingga 5", "balas `batal <nombor kerja>` untuk tarik diri; diam hingga 17 Nov = teruskan", dan suara pilihan
+"satu, dua, tiga, angkat" + "sampai" ke FILE DROP sebelum 20 Nov. Rekod S3 (tarikh dihantar) dalam `docs/02-DECISIONS.md`.
+
+Nota untuk P7/P8: fps sebenar iPhone hanya boleh dilihat di telefon pemilik (D-36: hos melukis WebKit dengan perisian). Volum bunyi
+dalam config `audio.volum_*`; rentak gerakan dalam config `masa_ms` + `juice`. Ingat D-20: zip P10 mesti membawa teks lesen OFL fon.
