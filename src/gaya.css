@@ -40,17 +40,6 @@ html, body {
     max(var(--jarak), env(safe-area-inset-bottom)) max(var(--jarak), env(safe-area-inset-left));
 }
 
-/* Short landscape phones: controls go to the sides so the board keeps its height. */
-@media (orientation: landscape) and (max-height: 520px) {
-  #pentas {
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    grid-template-rows: auto minmax(0, 1fr) auto;
-    grid-template-areas: 'hud hud hud' 'dpad papan aksi' 'dpad petunjuk aksi';
-  }
-  #aksi { grid-template-columns: repeat(2, var(--sasaran)); align-content: end; }
-  #dpad { align-content: end; }
-}
-
 #hud {
   grid-area: hud;
   display: flex;
@@ -144,6 +133,22 @@ html, body {
 #lapisan-kad h2 { margin: 0 0 0.5rem; font-size: 1.4rem; }
 #lapisan-kad p { margin: 0 0 1rem; }
 #lapisan-butang { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--jarak); }
+
+/* Short landscape phones: controls go to the sides so the board keeps its height. */
+@media (orientation: landscape) and (max-height: 520px) {
+  #pentas {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-areas: 'hud hud hud' 'dpad papan aksi' 'dpad petunjuk aksi';
+  }
+  #aksi { grid-template-columns: repeat(2, var(--sasaran)); align-content: end; }
+  #dpad { align-content: end; }
+}
+
+/* Very narrow phones (320 px): action buttons in two rows so nothing leaves the screen. */
+@media (max-width: 379px) {
+  #aksi { grid-template-columns: repeat(2, var(--sasaran)); }
+}
 
 #status {
   position: absolute;

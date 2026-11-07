@@ -1,5 +1,6 @@
 # NEXT
 
-Langkah seterusnya: **P2a** dalam `docs/PELAN-game-off-2026.md`: pemapar kelabu Canvas 2D di `src/render/` (BUKAN `seni/`), input papan
-kekunci + sentuhan + tetikus (Shift tidak diikat), HUD, jeda, aliran level L1 hingga L3, pratonton pusing merah/putus (`semakTapak`
-memberi `petakSalah`), `touch-action: none`, petunjuk L1/L2 melalui i18n. Level masuk bundel melalui `import.meta.glob('../levels/*.json')`.
+Langkah seterusnya: **P2b** [hos] dalam `docs/PELAN-game-off-2026.md`: pementasan D12 (DNS `angkatrumah`, nginx + traefik, laluan token
+di `~/ops/angkat-rumah/pementasan.env`, bukan repo), `deploy/deploy.sh` (+ `--rollback`), `playwright.config.ts` + `e2e/` asap WebKit
+iPhone 13 + Chromium: tajuk dimuat, L1 menang dengan 4 × anak panah kanan (`#lapisan` kelihatan) dalam ≤ 10 s. Butang skrin memakai
+`data-perintah` (cth `gerak:kanan`) untuk pemilih e2e.
