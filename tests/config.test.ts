@@ -21,3 +21,14 @@ describe('semakConfig', () => {
     expect(semakConfig(rosak).join()).toMatch(/palet\.pagi\.air/);
   });
 });
+
+describe('semakConfig P2a fields', () => {
+  it('flags a bad grey colour and a missing refusal time', () => {
+    const rosak = structuredClone(configFail) as { palet_kelabu: { salah: string }; masa_ms: { tolak?: number } };
+    rosak.palet_kelabu.salah = 'red';
+    delete rosak.masa_ms.tolak;
+    const s = semakConfig(rosak).join();
+    expect(s).toMatch(/palet_kelabu\.salah/);
+    expect(s).toMatch(/masa_ms\.tolak/);
+  });
+});

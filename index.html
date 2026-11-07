@@ -9,7 +9,32 @@
   </head>
   <body>
     <main id="pentas">
-      <canvas id="kanvas" width="960" height="540"></canvas>
+      <header id="hud" hidden>
+        <p id="hud-nama"></p>
+        <p id="hud-langkah"></p>
+        <button type="button" class="butang" id="b-jeda" data-perintah="jeda"></button>
+      </header>
+      <div id="papan"><canvas id="kanvas" width="960" height="540"></canvas></div>
+      <p id="petunjuk"></p>
+      <div id="dpad" class="kawalan" hidden>
+        <button type="button" class="butang" data-perintah="gerak:atas" data-kunci="atas"></button>
+        <button type="button" class="butang" data-perintah="gerak:kiri" data-kunci="kiri"></button>
+        <button type="button" class="butang" data-perintah="gerak:kanan" data-kunci="kanan"></button>
+        <button type="button" class="butang" data-perintah="gerak:bawah" data-kunci="bawah"></button>
+      </div>
+      <div id="aksi" class="kawalan" hidden>
+        <button type="button" class="butang pusing" data-perintah="pusing:lawan" data-kunci="pusing_lawan"></button>
+        <button type="button" class="butang pusing" data-perintah="pusing:jam" data-kunci="pusing_jam"></button>
+        <button type="button" class="butang" data-perintah="undo" data-kunci="undo"></button>
+        <button type="button" class="butang" data-perintah="mulaSemula" data-kunci="mula_semula"></button>
+      </div>
+      <div id="lapisan" role="dialog" aria-modal="true" aria-labelledby="lapisan-tajuk" hidden>
+        <div id="lapisan-kad">
+          <h2 id="lapisan-tajuk"></h2>
+          <p id="lapisan-teks"></p>
+          <div id="lapisan-butang"></div>
+        </div>
+      </div>
       <p id="status" role="status" aria-live="polite"></p>
     </main>
     <script type="module" src="./src/main.ts"></script>

@@ -2,6 +2,15 @@
   color-scheme: dark;
   --latar: #1b1712;
   --teks: #f3e9d2;
+  --butang: #2c2620;
+  --butang-tepi: #6b5e4c;
+  --butang-aktif: #4a3f33;
+  --lapisan: rgb(0 0 0 / 0.6);
+  --kad: #241f19;
+  --fokus: #f0b53c;
+  /* Overwritten at boot from config `sentuhan` (PRD §4.3: 44 px targets, 8 px gaps). */
+  --sasaran: 44px;
+  --jarak: 8px;
 }
 
 * { box-sizing: border-box; }
@@ -13,27 +22,134 @@ html, body {
   color: var(--teks);
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   overflow: hidden;
+  overscroll-behavior: none;
 }
 
+[hidden] { display: none !important; }
+
+/* Portrait and desktop: HUD on top, board, hint, controls below. */
 #pentas {
   position: fixed;
   inset: 0;
   display: grid;
-  place-items: center;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  grid-template-areas: 'hud hud' 'papan papan' 'petunjuk petunjuk' 'dpad aksi';
+  gap: var(--jarak);
+  padding: max(var(--jarak), env(safe-area-inset-top)) max(var(--jarak), env(safe-area-inset-right))
+    max(var(--jarak), env(safe-area-inset-bottom)) max(var(--jarak), env(safe-area-inset-left));
 }
 
-/* Letterboxed 16:9 board; JS sizes the backing store for DPR. */
-#kanvas {
-  width: min(100vw, calc(100dvh * 16 / 9));
-  height: auto;
-  aspect-ratio: 16 / 9;
-  touch-action: none;
-  display: block;
+/* Short landscape phones: controls go to the sides so the board keeps its height. */
+@media (orientation: landscape) and (max-height: 520px) {
+  #pentas {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-areas: 'hud hud hud' 'dpad papan aksi' 'dpad petunjuk aksi';
+  }
+  #aksi { grid-template-columns: repeat(2, var(--sasaran)); align-content: end; }
+  #dpad { align-content: end; }
 }
+
+#hud {
+  grid-area: hud;
+  display: flex;
+  align-items: center;
+  gap: var(--jarak);
+  min-width: 0;
+}
+
+#hud p { margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#hud-nama { flex: 1 1 auto; font-weight: 700; }
+#hud-langkah { flex: 0 0 auto; font-variant-numeric: tabular-nums; }
+
+#papan {
+  grid-area: papan;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* JS sizes the canvas (16:9 letterbox inside #papan) and its backing store for DPR. */
+#kanvas {
+  display: block;
+  touch-action: none;
+}
+
+#petunjuk {
+  grid-area: petunjuk;
+  margin: 0;
+  min-height: 1.3em;
+  text-align: center;
+  font-size: 0.95rem;
+}
+
+.kawalan { display: grid; gap: var(--jarak); }
+
+#dpad {
+  grid-area: dpad;
+  grid-template-columns: repeat(3, var(--sasaran));
+  grid-template-areas: '. atas .' 'kiri . kanan' '. bawah .';
+}
+#dpad [data-kunci='atas'] { grid-area: atas; }
+#dpad [data-kunci='kiri'] { grid-area: kiri; }
+#dpad [data-kunci='kanan'] { grid-area: kanan; }
+#dpad [data-kunci='bawah'] { grid-area: bawah; }
+
+#aksi {
+  grid-area: aksi;
+  grid-template-columns: repeat(4, var(--sasaran));
+  justify-content: end;
+  align-content: end;
+}
+
+.butang {
+  min-width: var(--sasaran);
+  min-height: var(--sasaran);
+  padding: 0 0.6rem;
+  border: 2px solid var(--butang-tepi);
+  border-radius: 999px;
+  background: var(--butang);
+  color: var(--teks);
+  font: inherit;
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.kawalan .butang { padding: 0; }
+.butang:active { background: var(--butang-aktif); }
+.butang:focus-visible { outline: 3px solid var(--fokus); outline-offset: 2px; }
+
+#lapisan {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: var(--jarak);
+  background: var(--lapisan);
+}
+
+#lapisan-kad {
+  max-width: min(26rem, 100%);
+  padding: 1.25rem;
+  border: 2px solid var(--butang-tepi);
+  border-radius: 12px;
+  background: var(--kad);
+  text-align: center;
+}
+#lapisan-kad h2 { margin: 0 0 0.5rem; font-size: 1.4rem; }
+#lapisan-kad p { margin: 0 0 1rem; }
+#lapisan-butang { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--jarak); }
 
 #status {
   position: absolute;
-  bottom: 1rem;
-  margin: 0;
-  font-size: 0.9rem;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }

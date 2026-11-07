@@ -1,0 +1,70 @@
+import { describe, expect, it } from 'vitest';
+import { arahSwipe, perintahDariData, perintahKekunci } from '../../src/ui/input';
+
+describe('perintahKekunci (PRD §3.3)', () => {
+  it('maps arrows and WASD to moves', () => {
+    expect(perintahKekunci({ key: 'ArrowUp' })).toEqual({ jenis: 'gerak', arah: 'atas' });
+    expect(perintahKekunci({ key: 'ArrowLeft' })).toEqual({ jenis: 'gerak', arah: 'kiri' });
+    expect(perintahKekunci({ key: 'd' })).toEqual({ jenis: 'gerak', arah: 'kanan' });
+    expect(perintahKekunci({ key: 'S' })).toEqual({ jenis: 'gerak', arah: 'bawah' });
+  });
+
+  it('maps Q/E rotate, Z undo, R restart, Esc pause, M mute, F fullscreen, Enter/Space confirm', () => {
+    expect(perintahKekunci({ key: 'q' })).toEqual({ jenis: 'pusing', arah: 'lawan' });
+    expect(perintahKekunci({ key: 'E' })).toEqual({ jenis: 'pusing', arah: 'jam' });
+    expect(perintahKekunci({ key: 'z' })?.jenis).toBe('undo');
+    expect(perintahKekunci({ key: 'r' })?.jenis).toBe('mulaSemula');
+    expect(perintahKekunci({ key: 'Escape' })?.jenis).toBe('jeda');
+    expect(perintahKekunci({ key: 'm' })?.jenis).toBe('senyap');
+    expect(perintahKekunci({ key: 'f' })?.jenis).toBe('skrinPenuh');
+    expect(perintahKekunci({ key: 'Enter' })?.jenis).toBe('sahkan');
+    expect(perintahKekunci({ key: ' ' })?.jenis).toBe('sahkan');
+  });
+
+  it('never binds Shift (D4: Sticky Keys)', () => {
+    expect(perintahKekunci({ key: 'Shift' })).toBeNull();
+  });
+
+  it('leaves browser shortcuts alone', () => {
+    expect(perintahKekunci({ key: 'r', ctrlKey: true })).toBeNull();
+    expect(perintahKekunci({ key: 'f', metaKey: true })).toBeNull();
+    expect(perintahKekunci({ key: 'q', altKey: true })).toBeNull();
+  });
+
+  it('ignores unbound keys', () => {
+    expect(perintahKekunci({ key: 'x' })).toBeNull();
+    expect(perintahKekunci({ key: 'Tab' })).toBeNull();
+  });
+});
+
+describe('arahSwipe (PRD §4.3)', () => {
+  it('needs the minimum distance', () => {
+    expect(arahSwipe(23, 0, 24)).toBeNull();
+    expect(arahSwipe(24, 0, 24)).toBe('kanan');
+  });
+
+  it('picks the dominant axis; screen y grows downwards', () => {
+    expect(arahSwipe(-40, 10, 24)).toBe('kiri');
+    expect(arahSwipe(5, 30, 24)).toBe('bawah');
+    expect(arahSwipe(-5, -30, 24)).toBe('atas');
+  });
+
+  it('refuses an exact diagonal', () => {
+    expect(arahSwipe(30, 30, 24)).toBeNull();
+  });
+});
+
+describe('perintahDariData', () => {
+  it('parses button commands', () => {
+    expect(perintahDariData('gerak:atas')).toEqual({ jenis: 'gerak', arah: 'atas' });
+    expect(perintahDariData('pusing:lawan')).toEqual({ jenis: 'pusing', arah: 'lawan' });
+    expect(perintahDariData('undo')).toEqual({ jenis: 'undo' });
+    expect(perintahDariData('jeda')).toEqual({ jenis: 'jeda' });
+  });
+
+  it('rejects malformed values', () => {
+    expect(perintahDariData('gerak:serong')).toBeNull();
+    expect(perintahDariData('undo:x')).toBeNull();
+    expect(perintahDariData('terbang')).toBeNull();
+  });
+});

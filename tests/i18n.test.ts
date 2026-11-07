@@ -37,3 +37,11 @@ describe('t()', () => {
     expect(t('ms', 'tiada.kunci.ini')).toBe('tiada.kunci.ini');
   });
 });
+
+describe('tf()', () => {
+  it('fills placeholders and keeps unknown ones visible', async () => {
+    const { tf } = await import('../src/i18n');
+    expect(tf('en', 'hud.langkah', { langkah: 3, par: 5 })).toBe('Steps 3 · par 5');
+    expect(tf('en', 'hud.langkah', { langkah: 3 })).toBe('Steps 3 · par {par}');
+  });
+});
