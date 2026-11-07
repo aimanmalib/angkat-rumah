@@ -1,0 +1,45 @@
+# Template for the staging nginx (PRD D12). deploy/deploy.sh replaces @TOKEN@ and writes the result to
+# ~/ops/angkat-rumah/nginx/default.conf (host only; the token is never committed). Only /@TOKEN@/ serves the game;
+# the root and every other path are 404. nginx drops inherited add_header as soon as a block declares its own, so
+# every location includes the shared header set (kepala.inc) explicitly.
+server_tokens off;
+absolute_redirect off;
+
+server {
+    listen 8080 default_server;
+    root /var/empty;
+
+    location / {
+        include /etc/nginx/conf.d/kepala.inc;
+        add_header Cache-Control "no-store" always;
+        return 404;
+    }
+
+    location = /@TOKEN@ {
+        include /etc/nginx/conf.d/kepala.inc;
+        add_header Cache-Control "no-store" always;
+        return 301 /@TOKEN@/;
+    }
+
+    # index.html, config/game.json and anything unhashed: always fresh (Cloudflare would otherwise hold it for hours).
+    # no-transform keeps Cloudflare from injecting its beacon; traefik compresses instead (compress middleware).
+    location /@TOKEN@/ {
+        alias /srv/keluaran/semasa/;
+        index index.html;
+        include /etc/nginx/conf.d/kepala.inc;
+        add_header Cache-Control "no-store, no-transform" always;
+    }
+
+    # Vite output names carry a content hash, so they may be cached for good.
+    location /@TOKEN@/assets/ {
+        alias /srv/keluaran/semasa/assets/;
+        include /etc/nginx/conf.d/kepala.inc;
+        add_header Cache-Control "public, max-age=31536000, immutable" always;
+    }
+}
+
+# Container health check only (not routed by traefik).
+server {
+    listen 127.0.0.1:8081;
+    location = / { access_log off; return 200; }
+}

@@ -1,0 +1,31 @@
+# angkatrumah.cdcd.my → angkat-rumah:8080 (PRD D12). Installed by deploy/deploy.sh (docker cp into coolify-proxy).
+# DNS orange (Cloudflare). HTML carries `no-transform`, so Cloudflare does not compress it; traefik does (`compress`).
+# `tls` on the router skips the http entrypoint, so a separate http router redirects to https.
+http:
+  routers:
+    angkatrumah:
+      entryPoints: [https]
+      service: angkatrumah-svc
+      rule: Host(`angkatrumah.cdcd.my`)
+      middlewares: [angkatrumah-compress]
+      tls:
+        certResolver: letsencrypt
+      priority: 100
+    angkatrumah-http:
+      entryPoints: [http]
+      service: angkatrumah-svc
+      rule: Host(`angkatrumah.cdcd.my`)
+      middlewares: [angkatrumah-https]
+      priority: 100
+  middlewares:
+    angkatrumah-compress:
+      compress: {}
+    angkatrumah-https:
+      redirectScheme:
+        scheme: https
+        permanent: true
+  services:
+    angkatrumah-svc:
+      loadBalancer:
+        servers:
+          - url: http://angkat-rumah:8080
