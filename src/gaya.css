@@ -155,7 +155,9 @@ html, body {
 /* Short landscape phones: controls go to the sides so the board keeps its height. */
 @media (orientation: landscape) and (max-height: 520px) {
   #pentas {
-    grid-template-columns: auto minmax(0, 1fr) auto;
+    /* Both side columns as wide as the D-pad so the board stays centred (the action column alone is one button narrower). */
+    --sisi: calc(var(--sasaran) * 3 + var(--jarak) * 2);
+    grid-template-columns: var(--sisi) minmax(0, 1fr) var(--sisi);
     grid-template-rows: auto minmax(0, 1fr) auto;
     grid-template-areas: 'hud hud hud' 'dpad papan aksi' 'dpad petunjuk aksi';
   }
@@ -243,11 +245,11 @@ html, body {
 .butang.kecil { font-size: 0.95rem; padding: 0 0.9rem; }
 .butang[aria-pressed='true'] { background: var(--butang-aktif); border-color: var(--emas); }
 
-/* Narrow portrait: Play on its own row, the two toggles side by side under it. */
+/* Narrow portrait: Play on its own row, the two toggles side by side under it. Scoped to the title screen only: an unscoped
+   rule here would override `#tajuk-butang { display: none }` above and leave the title buttons showing during play. */
 @media (max-width: 520px) and (orientation: portrait) {
-  #tajuk-butang { display: grid; grid-template-columns: auto auto; justify-content: center; }
-  .di-tajuk #tajuk-butang { display: grid; }
-  #tajuk-butang .butang.utama { grid-column: 1 / -1; justify-self: center; width: min(100%, 16rem); }
+  .di-tajuk #tajuk-butang { display: grid; grid-template-columns: auto auto; justify-content: center; }
+  .di-tajuk #tajuk-butang .butang.utama { grid-column: 1 / -1; justify-self: center; width: min(100%, 16rem); }
 }
 
 /* Short landscape phones: words and actions on the left, scene on the right. */

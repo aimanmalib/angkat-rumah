@@ -28,6 +28,22 @@ async function tiadaLimpahan(page: Page): Promise<void> {
   expect(h.s).toBeLessThanOrEqual(h.c);
 }
 
+// During play the title buttons must be gone (not merely off-screen) and the board column must sit centred: an unscoped
+// portrait rule once kept #tajuk-butang displayed, squeezing the board left on iPhone (reviewer, 7 Nov).
+async function papanBerpusatTanpaTajuk(page: Page): Promise<void> {
+  await expect(page.locator('#tajuk-butang')).toBeHidden();
+  await expect(page.locator('#b-main')).toBeHidden();
+  const lebar = page.viewportSize()?.width ?? 0;
+  expect(lebar).toBeGreaterThan(0);
+  for (const id of ['#papan', '#kanvas']) {
+    const kotak = await page.locator(id).boundingBox();
+    expect(kotak, id).not.toBeNull();
+    const kiri = kotak!.x;
+    const kanan = lebar - (kotak!.x + kotak!.width);
+    expect(Math.abs(kiri - kanan), `${id} kiri ${kiri} kanan ${kanan}`).toBeLessThanOrEqual(2);
+  }
+}
+
 test('tajuk dan L3 dalam arah seni', async ({ page }, info) => {
   const ralat: string[] = [];
   page.on('console', (m) => m.type() === 'error' && !dalamTangkapan && ralat.push(m.text()));
@@ -47,6 +63,7 @@ test('tajuk dan L3 dalam arah seni', async ({ page }, info) => {
 
   await page.locator('#b-main').click();
   await expect(page.locator('#hud')).toBeVisible();
+  await papanBerpusatTanpaTajuk(page);
   for (const id of [1, 2]) {
     for (const k of kunciPar(bacaLevel(id))) await page.keyboard.press(k);
     await expect(page.locator('#lapisan')).toBeVisible();
@@ -70,5 +87,11 @@ test('tajuk pada 320 px dan landskap telefon tidak melimpah', async ({ page }, i
     const kotak = await page.locator('#b-main').boundingBox();
     expect(kotak && kotak.y + kotak.height).toBeLessThanOrEqual(vp.height);
     await tangkap(page, `tajuk-${vp.width}x${vp.height}`, info.project.name);
+    // Into play at the same size: title buttons gone, board centred (320 px portrait is the narrow-portrait CSS branch).
+    await page.locator('#b-main').click();
+    await expect(page.locator('#hud')).toBeVisible();
+    await tiadaLimpahan(page);
+    await papanBerpusatTanpaTajuk(page);
+    await tangkap(page, `main-${vp.width}x${vp.height}`, info.project.name);
   }
 });
