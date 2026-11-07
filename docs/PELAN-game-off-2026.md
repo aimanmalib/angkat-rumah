@@ -27,10 +27,13 @@ semasa runtime, tiada imej AI, tiada lebih 10 level, tiada muat naik itch atau r
 - **P4a ✅ (7 Nov).** L4 hingga L10 dalam `levels/`, par ditulis `pnpm levels:par` (jumlah 128), syarat §4.6 hijau (`pnpm test`); corak D-24.
 - **P4b ✅ (7 Nov, sesi cloud).** Pilih level (10 kad berturutan), Langkau D7 (HUD + jeda, ambang config), simpanan localStorage
   D14 (kemajuan + bahasa + senyap, try/catch), kad kenduri di atas adegan kenduri baharu (`seni/kenduri.ts`) dan kad tradisi dengan
-  3 sumber + pautan repo dari config `tradisi` (D-26 hingga D-30; 213 ujian vitest, 6 e2e Chromium hijau).
-  **Pementasan masih bundel P3 lama** dan WebKit belum menyentuh P4a/P4b: potongan hos seterusnya mesti `deploy/deploy.sh`,
-  `ujian-pelayar.sh pnpm e2e` (WebKit iPhone 13), dan **menyemak 3 sumber config `tradisi` terhadap FAKTA §8** (D-29; sesi cloud
-  memilihnya melalui carian web). Kemudian **P5** (audio CC0/sintesis, tetapan, pariti + grep literal).
+  3 sumber + pautan repo dari config `tradisi` (D-26 hingga D-30). **Baikan penyemak 7 Nov (D-31):** adegan kenduri disusun ikut
+  kawasan yang kelihatan + tinggi kad (`susunKenduri`: potret = rumah di atas, satu tikar panjang 20 tetamu di atas kad), kad
+  lapisan padat ≤ 520 px, `#lapisan` flex supaya kad tradisi tidak melimpah; 221 ujian vitest, 12/12 e2e hijau di sesi cloud
+  (WebKit 27.2 iPhone 13 dipasang sendiri + Chromium 1440×900), tangkapan WebKit potret/320/landskap dalam bukti.
+  **Pementasan masih bundel P3 lama**: potongan hos seterusnya mesti `deploy/deploy.sh`, `ujian-pelayar.sh pnpm e2e` (WebKit hos:
+  sahkan kad tradisi tidak melimpah pada clientHeight 644), dan **menyemak 3 sumber config `tradisi` terhadap FAKTA §8** (D-29;
+  nota penyemak: Bugis = artikel detik d-6877553, bayanihan = Wikipedia bukan Lakbayan). Kemudian **P5** (audio, tetapan, pariti).
 
 ## Peraturan setiap potongan
 

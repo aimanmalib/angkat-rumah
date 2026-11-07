@@ -1,0 +1,12 @@
+{
+  "status": "SIAP",
+  "potongan": "P4b baiki: kenduri telefon (kad tidak lagi menutup tikar) + kad tradisi muat",
+  "komit": ["dba1132", "HEAD"],
+  "deploy": [],
+  "ringkasan": "Pada telefon tegak, adegan kenduri kini disusun semula: rumah di atas, satu tikar panjang dengan 20 tetamu dan pinggan penuh kelihatan di atas kad, kad lebih padat dan kad tradisi muat tanpa menolak halaman. Disemak dengan WebKit iPhone 13 sebenar (dipasang dalam sesi cloud), 320 px, landskap telefon dan desktop; 221 ujian unit + 12 ujian pelayar hijau. Pementasan masih bundel lama: potongan hos seterusnya deploy semula dan ulang ujian WebKit di hos.",
+  "sebab": "",
+  "gambar": ["p4b-kenduri-webkit-iphone13.png", "p4b-kenduri-320x568-webkit.png", "p4b-kenduri-844x390-webkit.png", "p4b-tradisi-webkit-iphone13.png", "p4b-kenduri-chromium-desktop.png"],
+  "pilihan": [],
+  "perlu_pemilik": "",
+  "lalai": ""
+}
