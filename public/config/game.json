@@ -62,6 +62,7 @@
   },
   "seni": {
     "masa_hari_tajuk": 0.74,
+    "masa_hari_kenduri": 1,
     "angkat_rumah": 0.22,
     "tinggi_objek": 0.6,
     "pengusung_tajuk": 20,
@@ -101,6 +102,26 @@
       "#efe6d2",
       "#264653",
       "#b5523b"
+    ]
+  },
+  "tradisi": {
+    "repo": "https://github.com/aimanmalib/angkat-rumah",
+    "sumber": [
+      {
+        "id": "perlis",
+        "nama": "The Borneo Post, 26 March 2015: Relocating house Perlis style",
+        "url": "https://www.pressreader.com/malaysia/the-borneo-post-sabah/20150326/281938836411320"
+      },
+      {
+        "id": "bugis",
+        "nama": "detikProperti, 15 August 2023: Ini Alasan Masyarakat Bugis Gotong Royong Angkat Rumah Utuh Saat Pindahan",
+        "url": "https://www.detik.com/properti/berita/d-6877553/ini-alasan-masyarakat-bugis-gotong-royong-angkat-rumah-utuh-saat-pindahan"
+      },
+      {
+        "id": "bayanihan",
+        "nama": "Wikipedia: Communal work (bayanihan)",
+        "url": "https://en.wikipedia.org/wiki/Bayanihan"
+      }
     ]
   }
 }

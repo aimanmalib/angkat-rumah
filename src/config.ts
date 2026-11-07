@@ -29,6 +29,8 @@ export const KUNCI_ISYARAT: readonly (keyof Isyarat)[] = ['pratonton', 'salah', 
 export interface ConfigSeni {
   /** Time of day (0 morning .. 1 dusk) of the title screen. */
   masa_hari_tajuk: number;
+  /** Time of day of the feast scene after the last level (1 = dusk, lamps lit). */
+  masa_hari_kenduri: number;
   /** How far the house is drawn above its footprint, in tiles. */
   angkat_rumah: number;
   /** How far tall objects stand up over the tile above, in tiles (PRD §4.4: 0.6). */
@@ -41,6 +43,21 @@ export interface ConfigSeni {
   rambut: string[];
   baju: string[];
 }
+
+/** One cited source on the tradition card (PRD D17: three of them, plus the repository link). */
+export interface SumberTradisi {
+  id: string;
+  nama: string;
+  url: string;
+}
+
+export interface ConfigTradisi {
+  repo: string;
+  sumber: SumberTradisi[];
+}
+
+/** Only `https://` links; the build gate allows exactly these URLs in `dist/` (D18 otherwise forbids any). */
+const URL_HTTPS = /^https:\/\/[^\s"'<>]+$/;
 
 export interface ConfigGame {
   versi: number;
@@ -55,6 +72,7 @@ export interface ConfigGame {
   had_dist_bait: number;
   palet: { pagi: Palet; senja: Palet };
   seni: ConfigSeni;
+  tradisi: ConfigTradisi;
 }
 
 export const KUNCI_PALET: readonly (keyof Palet)[] = [
@@ -74,8 +92,10 @@ function hex(v: unknown): boolean {
 function semakSeni(s: Partial<ConfigSeni> | undefined): string[] {
   if (!s || typeof s !== 'object') return ['seni tiada'];
   const salah: string[] = [];
-  const masa = s.masa_hari_tajuk;
-  if (typeof masa !== 'number' || masa < 0 || masa > 1) salah.push('seni.masa_hari_tajuk 0..1');
+  for (const k of ['masa_hari_tajuk', 'masa_hari_kenduri'] as const) {
+    const masa = s[k];
+    if (typeof masa !== 'number' || masa < 0 || masa > 1) salah.push(`seni.${k} 0..1`);
+  }
   for (const k of ['angkat_rumah', 'tinggi_objek', 'pengusung_tajuk', 'riak_ms', 'goyang_ms'] as const) {
     if (!nomborPositif(s[k])) salah.push(`seni.${k} tidak sah`);
   }
@@ -83,6 +103,18 @@ function semakSeni(s: Partial<ConfigSeni> | undefined): string[] {
   for (const k of ['kulit', 'rambut', 'baju'] as const) {
     const senarai = s[k];
     if (!Array.isArray(senarai) || senarai.length === 0 || !senarai.every(hex)) salah.push(`seni.${k} mesti senarai #rrggbb`);
+  }
+  return salah;
+}
+
+function semakTradisi(t: Partial<ConfigTradisi> | undefined): string[] {
+  if (!t || typeof t !== 'object') return ['tradisi tiada'];
+  const salah: string[] = [];
+  if (typeof t.repo !== 'string' || !URL_HTTPS.test(t.repo)) salah.push('tradisi.repo bukan URL https');
+  if (!Array.isArray(t.sumber) || t.sumber.length < 3) salah.push('tradisi.sumber mesti 3 sumber (D17)');
+  for (const [i, s] of (Array.isArray(t.sumber) ? t.sumber : []).entries()) {
+    const ok = s && typeof s === 'object' && typeof s.id === 'string' && s.id && typeof s.nama === 'string' && s.nama.trim();
+    if (!ok || typeof s.url !== 'string' || !URL_HTTPS.test(s.url)) salah.push(`tradisi.sumber[${i}] perlu id, nama dan URL https`);
   }
   return salah;
 }
@@ -103,7 +135,7 @@ export function semakConfig(d: unknown): string[] {
   if (!c.sentuhan || !nomborPositif(c.sentuhan.swipe_min_px) || !nomborPositif(c.sentuhan.sasaran_min_px)) {
     salah.push('sentuhan tidak sah');
   }
-  salah.push(...semakSeni(c.seni));
+  salah.push(...semakSeni(c.seni), ...semakTradisi(c.tradisi));
   for (const waktu of ['pagi', 'senja'] as const) {
     const p = c.palet?.[waktu];
     for (const k of KUNCI_PALET) {

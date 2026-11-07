@@ -149,8 +149,71 @@ html, body {
   text-align: center;
 }
 #lapisan-kad h2 { margin: 0 0 0.5rem; font-family: var(--serif); font-weight: 400; font-size: 1.6rem; color: var(--krim); }
-#lapisan-kad p { margin: 0 0 1rem; }
+#lapisan-kad p { margin: 0 0 1rem; white-space: pre-line; }
 #lapisan-butang { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--jarak); }
+
+/* Feast: the card sits low so the scene behind stays in view. */
+#lapisan.bawah { place-items: end center; background: transparent; }
+#lapisan.bawah #lapisan-kad { max-width: min(30rem, 100%); background: rgb(36 31 25 / 0.92); }
+
+/* Tradition: a page of reading, scrollable on short screens, with the three sources and the repository link. */
+#lapisan.tradisi #lapisan-kad { max-width: min(34rem, 100%); max-height: 100%; overflow-y: auto; text-align: left; }
+#lapisan.tradisi h2 { text-align: center; }
+#lapisan-sumber { margin: 0 0 1rem; padding: 0 0 0 1.1rem; font-size: 0.85rem; color: var(--redup); }
+#lapisan-sumber li { margin: 0 0 0.35rem; }
+#lapisan-sumber a { color: var(--emas); overflow-wrap: anywhere; }
+#lapisan-sumber a:focus-visible { outline: 3px solid var(--fokus); outline-offset: 2px; }
+
+/* Level select: cards over the title scene, scrolling inside itself on short screens. */
+#pilih {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--jarak);
+  padding: max(var(--jarak), env(safe-area-inset-top)) max(var(--jarak), env(safe-area-inset-right))
+    max(var(--jarak), env(safe-area-inset-bottom)) max(var(--jarak), env(safe-area-inset-left));
+  overflow-y: auto;
+  background: var(--lapisan);
+}
+#pilih-kepala { display: flex; align-items: center; gap: var(--jarak); width: min(100%, 44rem); }
+#pilih-tajuk { flex: 1 1 auto; margin: 0; font-family: var(--serif); font-weight: 400; font-size: 1.6rem; color: var(--krim); }
+#pilih-kad {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+  gap: var(--jarak);
+  width: min(100%, 44rem);
+}
+.kad-level {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-areas: 'nombor nama' 'nombor status';
+  align-items: center;
+  column-gap: 0.6rem;
+  min-height: 4.6rem;
+  padding: 0.5rem 0.7rem;
+  border-radius: 12px;
+  text-align: left;
+  font-size: 0.95rem;
+  line-height: 1.2;
+}
+.kad-level .nombor { grid-area: nombor; font-family: var(--serif); font-size: 1.7rem; color: var(--krim); }
+.kad-level .nama { grid-area: nama; align-self: end; }
+.kad-level .status { grid-area: status; align-self: start; font-size: 0.8rem; color: var(--redup); }
+.kad-level.selesai { border-color: var(--emas); }
+.kad-level.selesai .nombor { color: var(--emas); }
+.kad-level.semasa { background: var(--butang-aktif); }
+.kad-level:disabled { opacity: 0.45; cursor: default; }
+
+/* Canvas-only layouts: level select over the title scene, the feast and tradition cards over the feast scene. */
+#pentas.di-pilih, #pentas.di-kenduri {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-areas: 'papan';
+}
+.di-pilih #hud, .di-pilih #petunjuk, .di-pilih #dpad, .di-pilih #aksi,
+.di-kenduri #hud, .di-kenduri #petunjuk, .di-kenduri #dpad, .di-kenduri #aksi { display: none !important; }
 
 /* Short landscape phones: controls go to the sides so the board keeps its height. */
 @media (orientation: landscape) and (max-height: 520px) {

@@ -18,6 +18,7 @@
       <header id="hud" hidden>
         <p id="hud-nama"></p>
         <p id="hud-langkah"></p>
+        <button type="button" class="butang kecil" id="b-langkau" data-perintah="langkau" hidden></button>
         <button type="button" class="butang" id="b-jeda" data-perintah="jeda"></button>
       </header>
       <div id="papan"><canvas id="kanvas" width="960" height="540"></canvas></div>
@@ -42,10 +43,18 @@
         </div>
         <button type="button" class="butang kecil" id="b-bunyi" data-perintah="senyap"></button>
       </div>
+      <section id="pilih" aria-labelledby="pilih-tajuk" hidden>
+        <div id="pilih-kepala">
+          <h2 id="pilih-tajuk"></h2>
+          <button type="button" class="butang kecil" id="b-kembali" data-perintah="jeda"></button>
+        </div>
+        <div id="pilih-kad"></div>
+      </section>
       <div id="lapisan" role="dialog" aria-modal="true" aria-labelledby="lapisan-tajuk" hidden>
         <div id="lapisan-kad">
           <h2 id="lapisan-tajuk"></h2>
           <p id="lapisan-teks"></p>
+          <ul id="lapisan-sumber" hidden></ul>
           <div id="lapisan-butang"></div>
         </div>
       </div>

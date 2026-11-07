@@ -12,7 +12,13 @@ export type Perintah =
   | { jenis: 'jeda' }
   | { jenis: 'senyap' }
   | { jenis: 'skrinPenuh' }
-  | { jenis: 'sahkan' };
+  | { jenis: 'sahkan' }
+  /** Skip the current level once D7 allows it. */
+  | { jenis: 'langkau' }
+  /** Open the level select. */
+  | { jenis: 'pilihLevel' }
+  /** Start the level at this index from the level select (only when it is unlocked). */
+  | { jenis: 'mainLevel'; indeks: number };
 
 /** Keys by `KeyboardEvent.key` (lower-cased for letters). Shift is deliberately absent (D4: Windows Sticky Keys). */
 const PETA_KEKUNCI: Readonly<Record<string, Perintah>> = {
@@ -65,13 +71,14 @@ export function arahSwipe(dx: number, dy: number, minPx: number): Arah | null {
   return dy > 0 ? 'bawah' : 'atas';
 }
 
-/** Parses a button's `data-perintah` value such as `gerak:atas`, `pusing:jam` or `undo`. */
+const TANPA_ARAH = new Set(['undo', 'mulaSemula', 'jeda', 'senyap', 'skrinPenuh', 'sahkan', 'langkau', 'pilihLevel']);
+
+/** Parses a button's `data-perintah` value such as `gerak:atas`, `pusing:jam`, `undo` or `mainLevel:3`. */
 export function perintahDariData(nilai: string): Perintah | null {
   const [jenis, arah] = nilai.split(':');
   if (jenis === 'gerak' && (arah === 'atas' || arah === 'bawah' || arah === 'kiri' || arah === 'kanan')) return { jenis, arah };
   if (jenis === 'pusing' && (arah === 'jam' || arah === 'lawan')) return { jenis, arah };
-  if (!arah && (jenis === 'undo' || jenis === 'mulaSemula' || jenis === 'jeda' || jenis === 'senyap' || jenis === 'skrinPenuh' || jenis === 'sahkan')) {
-    return { jenis };
-  }
+  if (jenis === 'mainLevel' && arah !== undefined && /^\d+$/.test(arah)) return { jenis, indeks: Number(arah) };
+  if (!arah && jenis && TANPA_ARAH.has(jenis)) return { jenis } as Perintah;
   return null;
 }

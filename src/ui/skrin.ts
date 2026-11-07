@@ -1,15 +1,33 @@
 import type { ConfigGame } from '../config';
 import { KAMUS, t, tf, type Bahasa } from '../i18n';
 import { saizKanvas, saizPenuh } from '../render/kanvas';
+import { lukisKenduri } from '../render/seni/kenduri';
 import { lukisPapan, type Pandangan } from '../render/seni/papan';
 import { lukisTajuk } from '../render/seni/tajuk';
 import type { Level } from '../rules';
-import { jalankan, mulaAliran, padamTolakan, type Aliran } from './aliran';
+import { bolehLangkau, jalankan, mulaAliran, padamTolakan, type Aliran, type Skrin } from './aliran';
 import { arahSwipe, perintahKekunci, perintahDariData, type Perintah } from './input';
+import { isiLapisan } from './kad';
+import { pasangKad, senaraiKad } from './pilih';
+import { bacaSimpanan, tulisSimpanan, type Stor } from './simpan';
 
-/** DOM glue for the flow: title, HUD, on-screen buttons, overlays, keyboard, swipe, canvas sizing and the frame loop. */
+/** Screens drawn on the full-bleed canvas (cover mode) rather than the letterboxed board. */
+const SKRIN_PENUH: ReadonlySet<Skrin> = new Set(['tajuk', 'pilih', 'kenduri', 'tradisi']);
+/** Layout class per screen; play screens share the board layout. */
+const KELAS_SKRIN: Partial<Record<Skrin, string>> = { tajuk: 'di-tajuk', pilih: 'di-pilih', kenduri: 'di-kenduri', tradisi: 'di-kenduri' };
+const SEMAK_LANGKAU_MS = 1000;
+
+/** `localStorage` may throw just by being touched (blocked site data); then the game simply does not save (D14). */
+function ambilStor(): Stor | null {
+  try {
+    return window.localStorage;
+  } catch {
+    return null;
+  }
+}
+
+/** DOM glue for the flow: title, level select, HUD, on-screen buttons, overlays, keyboard, swipe, canvas sizing and the frame loop. */
 export function mulaPermainan(cfg: ConfigGame, levels: readonly Level[], bahasaMula: Bahasa): void {
-  let bahasa = bahasaMula;
   const $ = <T extends HTMLElement>(sel: string): T => {
     const el = document.querySelector<T>(sel);
     if (!el) throw new Error(`tiada ${sel}`);
@@ -23,6 +41,7 @@ export function mulaPermainan(cfg: ConfigGame, levels: readonly Level[], bahasaM
   const petunjuk = $('#petunjuk');
   const status = $('#status');
   const lapisan = $('#lapisan');
+  const pilih = $('#pilih');
   const pentas = $('#pentas');
   const g = kanvas.getContext('2d');
   if (!g) throw new Error('tiada konteks 2d');
@@ -30,11 +49,18 @@ export function mulaPermainan(cfg: ConfigGame, levels: readonly Level[], bahasaM
   document.documentElement.style.setProperty('--sasaran', `${cfg.sentuhan.sasaran_min_px}px`);
   document.documentElement.style.setProperty('--jarak', `${cfg.sentuhan.jarak_min_px}px`);
 
-  let aliran: Aliran = mulaAliran(levels, 0, 'tajuk');
+  const stor = ambilStor();
+  const simpanan = bacaSimpanan(stor);
+  let bahasa = simpanan.bahasa ?? bahasaMula;
+  let aliran: Aliran = { ...mulaAliran(levels, 0, 'tajuk', { kemajuan: simpanan, kini: Date.now(), langkau: cfg.langkau }), senyap: simpanan.senyap ?? false };
   const kurangGerak = window.matchMedia('(prefers-reduced-motion: reduce)');
   const pandangan: Pandangan = { sorotPusing: false };
   let jelma = { skala: 1, x: 0, y: 0 };
   let pemasaTolak = 0;
+
+  function simpan(): void {
+    tulisSimpanan(stor, { versi: 1, selesai: aliran.kemajuan.selesai, dilangkau: aliran.kemajuan.dilangkau, bahasa, senyap: aliran.senyap });
+  }
 
   // Labels: every word comes from i18n, so a language switch simply relabels everything.
   function pasangLabel(): void {
@@ -54,6 +80,9 @@ export function mulaPermainan(cfg: ConfigGame, levels: readonly Level[], bahasaM
     kemasBunyi();
     $('#b-jeda').textContent = t(bahasa, 'ikon.jeda');
     $('#b-jeda').setAttribute('aria-label', t(bahasa, 'butang.jeda'));
+    $('#b-langkau').textContent = t(bahasa, 'butang.langkau');
+    $('#pilih-tajuk').textContent = t(bahasa, 'pilih.tajuk');
+    $('#b-kembali').textContent = t(bahasa, 'pilih.kembali');
     for (const b of document.querySelectorAll<HTMLButtonElement>('[data-kunci]')) {
       const k = b.dataset.kunci!;
       b.textContent = t(bahasa, `ikon.${k}`);
@@ -69,16 +98,23 @@ export function mulaPermainan(cfg: ConfigGame, levels: readonly Level[], bahasaM
   }
 
   function kemasSkrin(): void {
-    const diTajuk = aliran.skrin === 'tajuk';
-    pentas.classList.toggle('di-tajuk', diTajuk);
-    hud.hidden = diTajuk;
-    aksi.hidden = diTajuk;
+    const kelas = KELAS_SKRIN[aliran.skrin];
+    for (const k of new Set(Object.values(KELAS_SKRIN))) pentas.classList.toggle(k, k === kelas);
+    hud.hidden = kelas !== undefined;
+    aksi.hidden = kelas !== undefined;
+    pilih.hidden = aliran.skrin !== 'pilih';
+    if (aliran.skrin === 'pilih') pasangKad($('#pilih-kad'), senaraiKad(aliran, bahasa), hantar)?.focus({ preventScroll: true });
+  }
+
+  function kemasLangkau(): void {
+    $('#b-langkau').hidden = !(aliran.skrin === 'main' && bolehLangkau(aliran, Date.now()));
   }
 
   function lukis(masa = performance.now()): void {
     g!.setTransform(jelma.skala, 0, 0, jelma.skala, jelma.x, jelma.y);
     const gerak = !kurangGerak.matches;
-    if (aliran.skrin === 'tajuk') lukisTajuk(g!, cfg, masa, gerak);
+    if (aliran.skrin === 'tajuk' || aliran.skrin === 'pilih') lukisTajuk(g!, cfg, masa, gerak);
+    else if (aliran.skrin === 'kenduri' || aliran.skrin === 'tradisi') lukisKenduri(g!, cfg, masa, gerak);
     else lukisPapan(g!, cfg, aliran, pandangan, masa, gerak);
   }
 
@@ -92,7 +128,7 @@ export function mulaPermainan(cfg: ConfigGame, levels: readonly Level[], bahasaM
     const r = papan.getBoundingClientRect();
     const kotak = { lebar: r.width, tinggi: r.height };
     const dpr = Math.max(1, Math.min(3, window.devicePixelRatio || 1));
-    jelma = aliran.skrin === 'tajuk' ? saizPenuh(kanvas, cfg, kotak, dpr) : { skala: saizKanvas(kanvas, cfg, kotak, dpr), x: 0, y: 0 };
+    jelma = SKRIN_PENUH.has(aliran.skrin) ? saizPenuh(kanvas, cfg, kotak, dpr) : { skala: saizKanvas(kanvas, cfg, kotak, dpr), x: 0, y: 0 };
     lukis();
   }
 
@@ -105,34 +141,40 @@ export function mulaPermainan(cfg: ConfigGame, levels: readonly Level[], bahasaM
     return b;
   }
 
-  function kemasLapisan(sebelum: Aliran['skrin']): void {
-    const { keadaan, skrin } = aliran;
-    const nilai = { langkah: keadaan.langkah, par: keadaan.level.par };
-    const isi: [string, string, [string, Perintah][]] | null =
-      skrin === 'jeda'
-        ? ['jeda.tajuk', '', [['jeda.sambung', { jenis: 'sahkan' }], ['jeda.mula_semula', { jenis: 'mulaSemula' }]]]
-        : skrin === 'menang'
-          ? ['menang.tajuk', tf(bahasa, 'menang.teks', nilai), [['menang.seterusnya', { jenis: 'sahkan' }], ['menang.ulang', { jenis: 'mulaSemula' }]]]
-          : skrin === 'habis'
-            ? ['habis.tajuk', t(bahasa, 'habis.teks'), [['habis.semula', { jenis: 'sahkan' }]]]
-            : null;
+  function pautan(nama: string, url: string): HTMLLIElement {
+    const li = document.createElement('li');
+    const a = document.createElement('a');
+    a.href = url;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.textContent = nama;
+    li.append(a);
+    return li;
+  }
+
+  function kemasLapisan(sebelum: Skrin): void {
+    const isi = isiLapisan(aliran, bahasa, cfg.tradisi, Date.now());
     lapisan.hidden = !isi;
-    if (!isi || skrin === sebelum) return;
-    $('#lapisan-tajuk').textContent = t(bahasa, isi[0]);
-    $('#lapisan-teks').textContent = isi[1];
-    $('#lapisan-teks').hidden = !isi[1];
+    if (!isi || aliran.skrin === sebelum) return;
+    lapisan.className = isi.kelas;
+    $('#lapisan-tajuk').textContent = isi.tajuk;
+    $('#lapisan-teks').textContent = isi.teks;
+    $('#lapisan-teks').hidden = !isi.teks;
+    const sumber = $('#lapisan-sumber');
+    sumber.replaceChildren(...isi.sumber.map(({ nama, url }) => pautan(nama, url)));
+    sumber.hidden = isi.sumber.length === 0;
     const kotak = $('#lapisan-butang');
-    kotak.replaceChildren(...isi[2].map(([k, p]) => butangLapisan(k, p)));
+    kotak.replaceChildren(...isi.butang.map(([k, p]) => butangLapisan(k, p)));
     kotak.querySelector('button')?.focus();
   }
 
   function kemasHud(): void {
     const { level, langkah } = aliran.keadaan;
-    const nama = `${tf(bahasa, 'level.nombor', { n: level.id })} · ${t(bahasa, level.nama_kunci)}`;
-    $('#hud-nama').textContent = nama;
+    $('#hud-nama').textContent = `${tf(bahasa, 'level.nombor', { n: level.id })} · ${t(bahasa, level.nama_kunci)}`;
     $('#hud-langkah').textContent = tf(bahasa, 'hud.langkah', { langkah, par: level.par });
     const kunciPetunjuk = `petunjuk.l${level.id}`;
     petunjuk.textContent = KAMUS[bahasa][kunciPetunjuk] !== undefined ? t(bahasa, kunciPetunjuk) : '';
+    kemasLangkau();
   }
 
   function hantar(p: Perintah): void {
@@ -141,7 +183,7 @@ export function mulaPermainan(cfg: ConfigGame, levels: readonly Level[], bahasaM
       return;
     }
     const sebelum = aliran;
-    aliran = jalankan(aliran, p);
+    aliran = jalankan(aliran, p, Date.now());
     if (aliran.tolakan && aliran.tolakan !== sebelum.tolakan) {
       status.textContent = t(bahasa, 'status.tolak');
       window.clearTimeout(pemasaTolak);
@@ -151,9 +193,10 @@ export function mulaPermainan(cfg: ConfigGame, levels: readonly Level[], bahasaM
       }, cfg.masa_ms.tolak);
     }
     if (aliran.senyap !== sebelum.senyap) status.textContent = t(bahasa, aliran.senyap ? 'status.senyap' : 'status.bunyi');
+    if (aliran.kemajuan !== sebelum.kemajuan || aliran.senyap !== sebelum.senyap) simpan();
     if (aliran.skrin === 'main' && sebelum.skrin !== 'main') kanvas.focus({ preventScroll: true });
     if (aliran.skrin !== sebelum.skrin) kemasSkrin();
-    if ((aliran.skrin === 'tajuk') !== (sebelum.skrin === 'tajuk')) saiz();
+    if (KELAS_SKRIN[aliran.skrin] !== KELAS_SKRIN[sebelum.skrin]) saiz();
     kemasBunyi();
     kemasHud();
     kemasLapisan(sebelum.skrin);
@@ -190,6 +233,7 @@ export function mulaPermainan(cfg: ConfigGame, levels: readonly Level[], bahasaM
       bahasa = b.dataset.bahasa as Bahasa;
       pasangLabel();
       kemasHud();
+      simpan();
     });
   }
 
@@ -221,6 +265,8 @@ export function mulaPermainan(cfg: ConfigGame, levels: readonly Level[], bahasaM
   kanvas.tabIndex = 0;
   new ResizeObserver(saiz).observe(papan);
   kurangGerak.addEventListener('change', () => lukis());
+  // The skip (D7) is offered by time as well as by restarts, so it is re-checked every second during play.
+  window.setInterval(kemasLangkau, SEMAK_LANGKAU_MS);
   pasangLabel();
   kemasSkrin();
   kemasHud();

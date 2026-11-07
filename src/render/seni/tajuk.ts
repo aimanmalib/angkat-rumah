@@ -1,9 +1,10 @@
 import type { ConfigGame } from '../../config';
 import { ayun, bulat, buatKonteks, type Konteks } from './konteks';
+import { lampion } from './lampion';
 import { lukisAyam, lukisKelapa, lukisPagar, lukisSemak } from './objek';
 import { lukisRumah } from './rumah';
 import { lukisCahaya, lukisSawah } from './tanah';
-import { alfa, campur, rawak, teduh } from './warna';
+import { alfa, rawak, teduh } from './warna';
 
 /**
  * Title scene (PRD §4.4): the house walking on the shoulders of `seni.pengusung_tajuk` bearers along a dirt track through
@@ -30,37 +31,6 @@ function lorong(k: Konteks, lebar: number, y: number, tebal: number): void {
     g.moveTo(0, y + dy * tebal);
     g.bezierCurveTo(lebar * 0.3, y + dy * tebal - 6, lebar * 0.7, y + dy * tebal + 6, lebar, y + dy * tebal);
     g.stroke();
-  }
-}
-
-function lampion(k: Konteks, a: { x: number; y: number }, b: { x: number; y: number }, n: number): void {
-  const { g, cfg, lampu } = k;
-  const kendur = 46;
-  g.strokeStyle = alfa(cfg.seni.isyarat.garis, 0.5);
-  g.lineWidth = 1.2;
-  g.beginPath();
-  g.moveTo(a.x, a.y);
-  g.quadraticCurveTo((a.x + b.x) / 2, (a.y + b.y) / 2 + kendur * 2, b.x, b.y);
-  g.stroke();
-  for (let i = 1; i <= n; i++) {
-    const t = i / (n + 1);
-    const x = (1 - t) * (1 - t) * a.x + 2 * (1 - t) * t * ((a.x + b.x) / 2) + t * t * b.x;
-    const y = (1 - t) * (1 - t) * a.y + 2 * (1 - t) * t * ((a.y + b.y) / 2 + kendur * 2) + t * t * b.y;
-    const goyang = ayun(k, cfg.seni.goyang_ms * 1.7, i) * 2;
-    const warna = i % 3 === 0 ? k.p.baju : campur(k.p.batu_alas, k.p.baju, (i % 3) * 0.3);
-    if (lampu) {
-      const r = g.createRadialGradient(x + goyang, y + 6, 1, x + goyang, y + 6, 26);
-      r.addColorStop(0, alfa(cfg.seni.isyarat.lampu, 0.55));
-      r.addColorStop(1, alfa(cfg.seni.isyarat.lampu, 0));
-      g.fillStyle = r;
-      g.fillRect(x - 30, y - 24, 60, 60);
-    }
-    g.fillStyle = lampu ? campur(warna, cfg.seni.isyarat.lampu, 0.35) : warna;
-    g.beginPath();
-    g.ellipse(x + goyang, y + 7, 6.5, 8.5, 0, 0, Math.PI * 2);
-    g.fill();
-    g.fillStyle = teduh(warna, 0.5);
-    g.fillRect(x + goyang - 3, y - 2, 6, 2.5);
   }
 }
 

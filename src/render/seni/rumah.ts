@@ -23,6 +23,8 @@ export interface PilihanRumah {
   langkah: 0 | 1 | null;
   /** Extra tilt in radians (rotation wobble, P6). */
   condong?: number;
+  /** True once the house stands on its new plot (feast scene): on the ground, no poles, no bearers. */
+  berdiri?: boolean;
 }
 
 /** Outer-corner post positions of the leg tiles in the local frame; also where the goal's gold stones sit. */
@@ -189,16 +191,18 @@ function atap(k: Konteks, o: PilihanRumah): void {
 
 export function lukisRumah(k: Konteks, o: PilihanRumah): void {
   const { g, cfg } = k;
-  const angkat = o.sz * cfg.seni.angkat_rumah;
+  const angkat = o.berdiri ? 0 : o.sz * cfg.seni.angkat_rumah;
   const b = ofsetBayang(k);
-  // Ground shadow of the lifted house, offset to the lower right.
+  // Ground shadow of the house, offset to the lower right; shorter once it stands on the ground.
   const panjang = o.orientasi === 'mendatar' ? o.sz * 2 : o.sz;
   const lebar = o.orientasi === 'mendatar' ? o.sz : o.sz * 2;
-  bayang(k, o.cx + b.x + angkat * 0.4, o.cy + b.y + angkat * 0.4, panjang * 0.98, lebar * 0.98, 0.28);
-  g.save();
-  bingkai(k, o, 0);
-  pengusung(k, o);
-  g.restore();
+  bayang(k, o.cx + b.x + angkat * 0.4, o.cy + b.y + angkat * 0.4, panjang * 0.98, lebar * 0.98, o.berdiri ? 0.2 : 0.28);
+  if (!o.berdiri) {
+    g.save();
+    bingkai(k, o, 0);
+    pengusung(k, o);
+    g.restore();
+  }
   g.save();
   bingkai(k, o, angkat);
   rangkaLantai(k, o);

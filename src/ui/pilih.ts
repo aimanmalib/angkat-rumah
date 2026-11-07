@@ -1,0 +1,66 @@
+import { t, tf, type Bahasa } from '../i18n';
+import type { Aliran } from './aliran';
+import type { Perintah } from './input';
+import { dibuka, indeksSemasa, sudahDilangkau, sudahSelesai } from './kemajuan';
+
+/** Level select (PRD §3.2): one card per level, opened one after another (D7). */
+
+export type StatusKad = 'terkunci' | 'belum' | 'selesai' | 'dilangkau';
+
+export interface KadLevel {
+  indeks: number;
+  id: number;
+  nama: string;
+  status: StatusKad;
+  /** Status line under the name. */
+  teks: string;
+  /** Accessible label for the whole card. */
+  label: string;
+  /** The card that Enter would start: the first open, unfinished level. */
+  semasa: boolean;
+}
+
+/** Pure description of every card, so the select is unit tested without a DOM. */
+export function senaraiKad(a: Aliran, bahasa: Bahasa): KadLevel[] {
+  const semasa = indeksSemasa(a.kemajuan, a.levels);
+  return a.levels.map((level, indeks) => {
+    const nama = t(bahasa, level.nama_kunci);
+    let status: StatusKad = 'terkunci';
+    let teks = t(bahasa, 'pilih.terkunci');
+    if (sudahSelesai(a.kemajuan, level.id)) {
+      status = 'selesai';
+      teks = tf(bahasa, 'pilih.selesai', { langkah: a.kemajuan.selesai[String(level.id)]! });
+    } else if (sudahDilangkau(a.kemajuan, level.id)) {
+      status = 'dilangkau';
+      teks = t(bahasa, 'pilih.dilangkau');
+    } else if (dibuka(a.kemajuan, a.levels, indeks)) {
+      status = 'belum';
+      teks = t(bahasa, 'pilih.belum');
+    }
+    return { indeks, id: level.id, nama, status, teks, label: tf(bahasa, 'pilih.kad_label', { n: level.id, nama, status: teks }), semasa: indeks === semasa };
+  });
+}
+
+/** Builds the card buttons into `kotak` and returns the current card so the caller can focus it. */
+export function pasangKad(kotak: HTMLElement, senarai: KadLevel[], hantar: (p: Perintah) => void): HTMLButtonElement | null {
+  let semasa: HTMLButtonElement | null = null;
+  const butang = senarai.map((kad) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = `butang kad-level ${kad.status}${kad.semasa ? ' semasa' : ''}`;
+    b.dataset.perintah = `mainLevel:${kad.indeks}`;
+    b.disabled = kad.status === 'terkunci';
+    b.setAttribute('aria-label', kad.label);
+    for (const [kelas, isi] of [['nombor', String(kad.id)], ['nama', kad.nama], ['status', kad.teks]] as const) {
+      const span = document.createElement('span');
+      span.className = kelas;
+      span.textContent = isi;
+      b.append(span);
+    }
+    b.addEventListener('click', () => hantar({ jenis: 'mainLevel', indeks: kad.indeks }));
+    if (kad.semasa) semasa = b;
+    return b;
+  });
+  kotak.replaceChildren(...butang);
+  return semasa;
+}
