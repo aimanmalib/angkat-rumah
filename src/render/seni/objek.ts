@@ -1,0 +1,248 @@
+import { ayun, bayang, bulat, ofsetBayang, segiBulat, type Konteks } from './konteks';
+import { alfa, campur, rawak, teduh } from './warna';
+
+/**
+ * Objects (PRD §4.4). Tall objects (`P`, `T`, `H`, `#`) stand up `seni.tinggi_objek` of a tile over the tile above and drop a
+ * soft shadow to the lower right; low objects (`f`, `b`, `c`) lie flat with a thin shadow. (px, py) is the tile's top left.
+ */
+
+export function lukisKelapa(k: Konteks, x: number, y: number, px: number, py: number): void {
+  const { g, s, p, cfg } = k;
+  const naik = s * cfg.seni.tinggi_objek;
+  const condong = (rawak(x, y, 5) - 0.5) * s * 0.4;
+  const pangkal = { x: px + s / 2, y: py + s * 0.78 };
+  const mahkota = { x: pangkal.x + condong, y: pangkal.y - s * 0.5 - naik };
+  const b = ofsetBayang(k);
+  bayang(k, mahkota.x + b.x * 2.2, pangkal.y + b.y * 1.4, s * 0.42, s * 0.24, 0.26);
+  bayang(k, pangkal.x + 2, pangkal.y + 2, s * 0.12, s * 0.06, 0.4);
+  // Trunk with ring marks.
+  g.strokeStyle = teduh(p.kayu, 0.35);
+  g.lineCap = 'round';
+  g.lineWidth = s * 0.11;
+  g.beginPath();
+  g.moveTo(pangkal.x, pangkal.y);
+  g.quadraticCurveTo(pangkal.x + condong * 0.2, (pangkal.y + mahkota.y) / 2, mahkota.x, mahkota.y);
+  g.stroke();
+  g.strokeStyle = teduh(p.kayu, 0.55);
+  g.lineWidth = 1;
+  for (let i = 1; i < 5; i++) {
+    const t = i / 5;
+    const cx = pangkal.x + (mahkota.x - pangkal.x) * t * t;
+    const cy = pangkal.y + (mahkota.y - pangkal.y) * t;
+    g.beginPath();
+    g.moveTo(cx - s * 0.05, cy);
+    g.lineTo(cx + s * 0.05, cy);
+    g.stroke();
+  }
+  // Six fronds from the crown, swaying a little.
+  const goyang = ayun(k, cfg.seni.goyang_ms * 2.2, x + y) * 0.06;
+  for (let i = 0; i < 6; i++) {
+    const sudut = (i / 6) * Math.PI * 2 + rawak(x, y, 9) + goyang;
+    const panjang = s * (0.52 + 0.1 * rawak(x, y, 30 + i));
+    const hx = mahkota.x + Math.cos(sudut) * panjang;
+    const hy = mahkota.y + Math.sin(sudut) * panjang * 0.85;
+    const nx = -Math.sin(sudut) * s * 0.11;
+    const ny = Math.cos(sudut) * s * 0.11;
+    const mx = (mahkota.x + hx) / 2;
+    const my = (mahkota.y + hy) / 2 + s * 0.05;
+    g.fillStyle = teduh(p.daun, i % 2 ? 0 : -0.12);
+    g.beginPath();
+    g.moveTo(mahkota.x, mahkota.y);
+    g.quadraticCurveTo(mx + nx, my + ny, hx, hy);
+    g.quadraticCurveTo(mx - nx, my - ny, mahkota.x, mahkota.y);
+    g.fill();
+    g.strokeStyle = teduh(p.daun, -0.3);
+    g.lineWidth = 1;
+    g.beginPath();
+    g.moveTo(mahkota.x, mahkota.y);
+    g.quadraticCurveTo(mx, my, hx, hy);
+    g.stroke();
+  }
+  g.fillStyle = teduh(p.kayu, 0.25);
+  for (const [dx, dy] of [[-4, 2], [3, 3], [0, -3]] as const) bulat(g, mahkota.x + dx, mahkota.y + dy, s * 0.06);
+}
+
+/** Top of an electric pole (for wires between poles in a row). */
+export function puncakTiang(k: Konteks, px: number, py: number): { x: number; y: number } {
+  return { x: px + k.s / 2, y: py + k.s * 0.75 - k.s * (0.15 + k.cfg.seni.tinggi_objek) };
+}
+
+export function lukisTiang(k: Konteks, px: number, py: number): void {
+  const { g, s, p } = k;
+  const pangkal = { x: px + s / 2, y: py + s * 0.75 };
+  const atas = puncakTiang(k, px, py);
+  const b = ofsetBayang(k);
+  // Long thin shadow: the pole's height laid on the ground.
+  g.strokeStyle = alfa(k.cfg.seni.isyarat.bayang, 0.3);
+  g.lineCap = 'round';
+  g.lineWidth = s * 0.08;
+  g.beginPath();
+  g.moveTo(pangkal.x, pangkal.y);
+  g.lineTo(pangkal.x + b.x * 4.5, pangkal.y + b.y * 3);
+  g.stroke();
+  g.strokeStyle = teduh(p.atap, -0.25);
+  g.lineWidth = s * 0.09;
+  g.beginPath();
+  g.moveTo(pangkal.x, pangkal.y);
+  g.lineTo(atas.x, atas.y);
+  g.stroke();
+  g.fillStyle = teduh(p.atap, 0.1);
+  g.fillRect(atas.x - s * 0.24, atas.y + s * 0.04, s * 0.48, s * 0.06);
+  g.fillStyle = teduh(p.pagar, -0.3);
+  for (const dx of [-0.2, 0, 0.2]) bulat(g, atas.x + dx * s, atas.y + s * 0.04, 2.2);
+}
+
+/** Electric wire between two pole tops, sagging. */
+export function lukisWayar(k: Konteks, a: { x: number; y: number }, b: { x: number; y: number }): void {
+  const { g, s } = k;
+  g.strokeStyle = alfa(k.cfg.seni.isyarat.garis, 0.45);
+  g.lineWidth = 1;
+  for (const dy of [0, s * 0.04]) {
+    g.beginPath();
+    g.moveTo(a.x - s * 0.2, a.y + dy);
+    g.quadraticCurveTo((a.x + b.x) / 2, (a.y + b.y) / 2 + s * 0.35, b.x - s * 0.2, b.y + dy);
+    g.stroke();
+  }
+}
+
+/** Neighbour's house: a smaller stilt house without bearers, covering a block of `H` tiles. */
+export function lukisRumahJiran(k: Konteks, px: number, py: number, w: number, h: number): void {
+  const { g, s, p, lampu, cfg } = k;
+  const naik = s * cfg.seni.tinggi_objek;
+  const b = ofsetBayang(k);
+  g.fillStyle = alfa(cfg.seni.isyarat.bayang, 0.3);
+  g.fillRect(px + 6 + b.x, py + 6 + b.y, w - 8, h - 8);
+  // Posts on the ground, then the body lifted by the object height.
+  g.fillStyle = teduh(p.kayu, 0.45);
+  for (const [fx, fy] of [[0.15, 0.85], [0.85, 0.85], [0.15, 0.45], [0.85, 0.45]] as const) {
+    g.fillRect(px + w * fx - 2, py + h * fy - naik * 0.5, 4, naik * 0.5);
+  }
+  const atas = py - naik * 0.6;
+  const mendatar = w >= h;
+  const dinding = teduh(p.kayu, 0.12);
+  g.fillStyle = dinding;
+  segiBulat(g, px + 5, atas + 5, w - 10, h - 6, 3);
+  g.fill();
+  // Gable roof seen from above: two planes split along the ridge, the far one lit.
+  const atap = campur(p.atap, p.kayu, 0.15);
+  const rx = px + 2;
+  const ry = atas + 2;
+  const rw = w - 4;
+  const rh = h - 10;
+  g.fillStyle = teduh(atap, -0.22);
+  if (mendatar) g.fillRect(rx, ry, rw, rh / 2);
+  else g.fillRect(rx, ry, rw / 2, rh);
+  g.fillStyle = teduh(atap, 0.18);
+  if (mendatar) g.fillRect(rx, ry + rh / 2, rw, rh / 2);
+  else g.fillRect(rx + rw / 2, ry, rw / 2, rh);
+  g.fillStyle = teduh(atap, 0.4);
+  if (mendatar) g.fillRect(rx, ry + rh / 2 - 1.5, rw, 3);
+  else g.fillRect(rx + rw / 2 - 1.5, ry, 3, rh);
+  // Window on the front wall, lit at dusk.
+  g.fillStyle = lampu ? cfg.seni.isyarat.lampu : teduh(p.kayu, 0.55);
+  g.fillRect(px + w / 2 - s * 0.12, atas + rh + 3, s * 0.24, Math.max(3, h - rh - 10));
+}
+
+/** Generic tall obstacle `#`: a stack of logs. */
+export function lukisTimbunan(k: Konteks, x: number, y: number, px: number, py: number): void {
+  const { g, s, p, cfg } = k;
+  const naik = s * cfg.seni.tinggi_objek * 0.6;
+  const b = ofsetBayang(k);
+  bayang(k, px + s / 2 + b.x, py + s * 0.62 + b.y, s * 0.46, s * 0.26, 0.3);
+  for (let lapis = 0; lapis < 3; lapis++) {
+    const ly = py + s * 0.7 - lapis * (naik / 2);
+    const n = 3 - lapis;
+    for (let i = 0; i < n; i++) {
+      const lx = px + s / 2 + (i - (n - 1) / 2) * s * 0.26;
+      g.fillStyle = teduh(p.kayu, 0.2 + rawak(x + i, y + lapis) * 0.15);
+      bulat(g, lx, ly, s * 0.13);
+      g.strokeStyle = teduh(p.kayu, -0.15);
+      g.lineWidth = 1;
+      g.beginPath();
+      g.arc(lx, ly, s * 0.06, 0, Math.PI * 2);
+      g.stroke();
+    }
+  }
+}
+
+/** Low bamboo fence; rails follow neighbouring fence tiles. */
+export function lukisPagar(k: Konteks, px: number, py: number, mendatar: boolean): void {
+  const { g, s, p } = k;
+  g.save();
+  g.translate(px + s / 2, py + s / 2);
+  if (!mendatar) g.rotate(Math.PI / 2);
+  g.fillStyle = alfa(k.cfg.seni.isyarat.bayang, 0.22);
+  g.fillRect(-s / 2, -s * 0.06 + 4, s, s * 0.22);
+  g.fillStyle = teduh(p.pagar, 0.12);
+  g.fillRect(-s / 2, -s * 0.14, s, s * 0.06);
+  g.fillRect(-s / 2, s * 0.06, s, s * 0.06);
+  for (let i = 0; i < 5; i++) {
+    const sx = -s / 2 + s * 0.1 + i * s * 0.2;
+    g.fillStyle = p.pagar;
+    segiBulat(g, sx - s * 0.04, -s * 0.22, s * 0.08, s * 0.4, 3);
+    g.fill();
+    g.fillStyle = teduh(p.pagar, 0.28);
+    g.fillRect(sx - s * 0.04, -s * 0.04, s * 0.08, 1.5);
+  }
+  g.restore();
+}
+
+export function lukisSemak(k: Konteks, x: number, y: number, px: number, py: number): void {
+  const { g, s, p } = k;
+  bayang(k, px + s * 0.56, py + s * 0.6, s * 0.36, s * 0.22, 0.22);
+  const titik: [number, number, number][] = [[0.36, 0.5, 0.2], [0.62, 0.46, 0.21], [0.5, 0.34, 0.18], [0.48, 0.6, 0.17]];
+  titik.forEach(([fx, fy, r], i) => {
+    g.fillStyle = teduh(p.daun, -0.1 - rawak(x, y, i) * 0.12);
+    bulat(g, px + s * fx, py + s * fy, s * r);
+  });
+  g.fillStyle = alfa(teduh(p.daun, -0.45), 0.6);
+  for (let i = 0; i < 4; i++) bulat(g, px + s * (0.3 + 0.4 * rawak(x, y, 40 + i)), py + s * (0.3 + 0.3 * rawak(x, y, 50 + i)), 1.6);
+}
+
+/** Hen; `kibar` (the floor is passing over her) spreads the wings and lifts her a little (PRD §4.2). */
+export function lukisAyam(k: Konteks, x: number, y: number, px: number, py: number, kibar: boolean): void {
+  const { g, s, cfg } = k;
+  const w = cfg.seni.isyarat;
+  const arah = rawak(x, y, 12) > 0.5 ? 1 : -1;
+  const lompat = kibar ? s * 0.06 * (1 + ayun(k, 260)) : 0;
+  const cx = px + s / 2;
+  const cy = py + s * 0.55 - lompat;
+  bayang(k, px + s / 2 + 2, py + s * 0.62, s * 0.2, s * 0.1, 0.3);
+  if (kibar) {
+    g.fillStyle = teduh(w.ayam, 0.15);
+    for (const sisi of [-1, 1]) {
+      g.beginPath();
+      g.ellipse(cx, cy + sisi * s * 0.12, s * 0.16, s * 0.07, sisi * 0.5, 0, Math.PI * 2);
+      g.fill();
+    }
+  }
+  g.fillStyle = teduh(w.ayam, 0.35);
+  g.beginPath();
+  g.ellipse(cx - arah * s * 0.15, cy - s * 0.02, s * 0.08, s * 0.05, 0, 0, Math.PI * 2);
+  g.fill();
+  g.fillStyle = w.ayam;
+  g.beginPath();
+  g.ellipse(cx, cy, s * 0.15, s * 0.11, 0, 0, Math.PI * 2);
+  g.fill();
+  bulat(g, cx + arah * s * 0.12, cy - s * 0.06, s * 0.07);
+  g.fillStyle = w.jengger;
+  bulat(g, cx + arah * s * 0.13, cy - s * 0.12, s * 0.035);
+  g.fillStyle = campur(w.jengger, w.ayam, 0.4);
+  g.beginPath();
+  g.moveTo(cx + arah * s * 0.18, cy - s * 0.07);
+  g.lineTo(cx + arah * s * 0.25, cy - s * 0.05);
+  g.lineTo(cx + arah * s * 0.18, cy - s * 0.03);
+  g.fill();
+}
+
+/** Gold foundation stone where a house post will stand on the goal. */
+export function lukisBatuAlas(k: Konteks, x: number, y: number, r: number): void {
+  const { g, p } = k;
+  bayang(k, x + 2, y + 3, r * 1.05, r * 0.7, 0.35);
+  g.fillStyle = teduh(p.batu_alas, 0.25);
+  bulat(g, x, y + 2, r);
+  g.fillStyle = p.batu_alas;
+  bulat(g, x, y, r);
+  g.fillStyle = alfa(teduh(p.batu_alas, -0.5), 0.8);
+  bulat(g, x - r * 0.3, y - r * 0.3, r * 0.3);
+}

@@ -1,12 +1,15 @@
 import type { ConfigGame } from '../config';
 import { KAMUS, t, tf, type Bahasa } from '../i18n';
-import { lukisPapan, saizKanvas, type Pandangan } from '../render/papan';
+import { saizKanvas, saizPenuh } from '../render/kanvas';
+import { lukisPapan, type Pandangan } from '../render/seni/papan';
+import { lukisTajuk } from '../render/seni/tajuk';
 import type { Level } from '../rules';
 import { jalankan, mulaAliran, padamTolakan, type Aliran } from './aliran';
 import { arahSwipe, perintahKekunci, perintahDariData, type Perintah } from './input';
 
-/** DOM glue for the level flow: HUD, on-screen buttons, overlays, keyboard, swipe, canvas sizing. */
-export function mulaPermainan(cfg: ConfigGame, levels: readonly Level[], bahasa: Bahasa): void {
+/** DOM glue for the flow: title, HUD, on-screen buttons, overlays, keyboard, swipe, canvas sizing and the frame loop. */
+export function mulaPermainan(cfg: ConfigGame, levels: readonly Level[], bahasaMula: Bahasa): void {
+  let bahasa = bahasaMula;
   const $ = <T extends HTMLElement>(sel: string): T => {
     const el = document.querySelector<T>(sel);
     if (!el) throw new Error(`tiada ${sel}`);
@@ -20,37 +23,76 @@ export function mulaPermainan(cfg: ConfigGame, levels: readonly Level[], bahasa:
   const petunjuk = $('#petunjuk');
   const status = $('#status');
   const lapisan = $('#lapisan');
+  const pentas = $('#pentas');
   const g = kanvas.getContext('2d');
   if (!g) throw new Error('tiada konteks 2d');
 
   document.documentElement.style.setProperty('--sasaran', `${cfg.sentuhan.sasaran_min_px}px`);
   document.documentElement.style.setProperty('--jarak', `${cfg.sentuhan.jarak_min_px}px`);
 
-  let aliran: Aliran = mulaAliran(levels);
+  let aliran: Aliran = mulaAliran(levels, 0, 'tajuk');
+  const kurangGerak = window.matchMedia('(prefers-reduced-motion: reduce)');
   const pandangan: Pandangan = { sorotPusing: false };
-  let skala = 1;
+  let jelma = { skala: 1, x: 0, y: 0 };
   let pemasaTolak = 0;
 
-  // Labels: icons and accessible names come from i18n only.
-  $('#b-jeda').textContent = t(bahasa, 'ikon.jeda');
-  $('#b-jeda').setAttribute('aria-label', t(bahasa, 'butang.jeda'));
-  for (const b of document.querySelectorAll<HTMLButtonElement>('[data-kunci]')) {
-    const k = b.dataset.kunci!;
-    b.textContent = t(bahasa, `ikon.${k}`);
-    b.setAttribute('aria-label', t(bahasa, `butang.${k}`));
-    b.title = t(bahasa, `butang.${k}`);
+  // Labels: every word comes from i18n, so a language switch simply relabels everything.
+  function pasangLabel(): void {
+    document.documentElement.lang = bahasa;
+    document.title = t(bahasa, 'app.tajuk');
+    kanvas.setAttribute('aria-label', t(bahasa, 'app.kanvas_label'));
+    $('#tajuk-nama').textContent = t(bahasa, 'app.tajuk');
+    $('#tajuk-kamus').textContent = t(bahasa, 'app.kamus');
+    $('#b-main').textContent = t(bahasa, 'tajuk.main');
+    $('#tajuk-bahasa').setAttribute('aria-label', t(bahasa, 'tajuk.bahasa'));
+    for (const b of document.querySelectorAll<HTMLButtonElement>('[data-bahasa]')) {
+      const kod = b.dataset.bahasa as Bahasa;
+      b.textContent = t(bahasa, `bahasa.${kod}`);
+      b.setAttribute('aria-label', t(bahasa, `bahasa.${kod}_nama`));
+      b.setAttribute('aria-pressed', String(kod === bahasa));
+    }
+    kemasBunyi();
+    $('#b-jeda').textContent = t(bahasa, 'ikon.jeda');
+    $('#b-jeda').setAttribute('aria-label', t(bahasa, 'butang.jeda'));
+    for (const b of document.querySelectorAll<HTMLButtonElement>('[data-kunci]')) {
+      const k = b.dataset.kunci!;
+      b.textContent = t(bahasa, `ikon.${k}`);
+      b.setAttribute('aria-label', t(bahasa, `butang.${k}`));
+      b.title = t(bahasa, `butang.${k}`);
+    }
   }
-  hud.hidden = false;
-  aksi.hidden = false;
 
-  function lukis(): void {
-    g!.setTransform(skala, 0, 0, skala, 0, 0);
-    lukisPapan(g!, cfg, aliran, pandangan);
+  function kemasBunyi(): void {
+    const b = $('#b-bunyi');
+    b.textContent = t(bahasa, aliran.senyap ? 'tajuk.bunyi_mati' : 'tajuk.bunyi_hidup');
+    b.setAttribute('aria-pressed', String(!aliran.senyap));
+  }
+
+  function kemasSkrin(): void {
+    const diTajuk = aliran.skrin === 'tajuk';
+    pentas.classList.toggle('di-tajuk', diTajuk);
+    hud.hidden = diTajuk;
+    aksi.hidden = diTajuk;
+  }
+
+  function lukis(masa = performance.now()): void {
+    g!.setTransform(jelma.skala, 0, 0, jelma.skala, jelma.x, jelma.y);
+    const gerak = !kurangGerak.matches;
+    if (aliran.skrin === 'tajuk') lukisTajuk(g!, cfg, masa, gerak);
+    else lukisPapan(g!, cfg, aliran, pandangan, masa, gerak);
+  }
+
+  // One frame loop for sway, ripples and walking; with reduced motion the scene is still and drawn only on change.
+  function bingkai(masa: number): void {
+    if (!kurangGerak.matches && !document.hidden) lukis(masa);
+    requestAnimationFrame(bingkai);
   }
 
   function saiz(): void {
     const r = papan.getBoundingClientRect();
-    skala = saizKanvas(kanvas, cfg, { lebar: r.width, tinggi: r.height }, Math.max(1, Math.min(3, window.devicePixelRatio || 1)));
+    const kotak = { lebar: r.width, tinggi: r.height };
+    const dpr = Math.max(1, Math.min(3, window.devicePixelRatio || 1));
+    jelma = aliran.skrin === 'tajuk' ? saizPenuh(kanvas, cfg, kotak, dpr) : { skala: saizKanvas(kanvas, cfg, kotak, dpr), x: 0, y: 0 };
     lukis();
   }
 
@@ -110,6 +152,9 @@ export function mulaPermainan(cfg: ConfigGame, levels: readonly Level[], bahasa:
     }
     if (aliran.senyap !== sebelum.senyap) status.textContent = t(bahasa, aliran.senyap ? 'status.senyap' : 'status.bunyi');
     if (aliran.skrin === 'main' && sebelum.skrin !== 'main') kanvas.focus({ preventScroll: true });
+    if (aliran.skrin !== sebelum.skrin) kemasSkrin();
+    if ((aliran.skrin === 'tajuk') !== (sebelum.skrin === 'tajuk')) saiz();
+    kemasBunyi();
     kemasHud();
     kemasLapisan(sebelum.skrin);
     lukis();
@@ -140,6 +185,14 @@ export function mulaPermainan(cfg: ConfigGame, levels: readonly Level[], bahasa:
     for (const ev of ['pointerleave', 'blur']) b.addEventListener(ev, sorot(false));
   }
 
+  for (const b of document.querySelectorAll<HTMLButtonElement>('[data-bahasa]')) {
+    b.addEventListener('click', () => {
+      bahasa = b.dataset.bahasa as Bahasa;
+      pasangLabel();
+      kemasHud();
+    });
+  }
+
   // D-pad appears once touch or a mouse is used (PRD §3.3); keyboard-only players never see it.
   const tunjukDpad = (): void => {
     dpad.hidden = false;
@@ -167,6 +220,10 @@ export function mulaPermainan(cfg: ConfigGame, levels: readonly Level[], bahasa:
 
   kanvas.tabIndex = 0;
   new ResizeObserver(saiz).observe(papan);
+  kurangGerak.addEventListener('change', () => lukis());
+  pasangLabel();
+  kemasSkrin();
   kemasHud();
   saiz();
+  requestAnimationFrame(bingkai);
 }

@@ -15,8 +15,8 @@ import {
 } from '../rules';
 import type { Perintah } from './input';
 
-/** Which screen the level flow shows. Level select, settings and the ending card arrive in P4b/P5. */
-export type Skrin = 'main' | 'jeda' | 'menang' | 'habis';
+/** Which screen the flow shows. Level select, settings and the ending card arrive in P4b/P5. */
+export type Skrin = 'tajuk' | 'main' | 'jeda' | 'menang' | 'habis';
 
 /** A refused action: where the house would have gone and which tiles broke a rule (drawn red, PRD §4.2). */
 export interface Tolakan {
@@ -34,10 +34,10 @@ export interface Aliran {
   tolakan: Tolakan | null;
 }
 
-export function mulaAliran(levels: readonly Level[], indeks = 0): Aliran {
+export function mulaAliran(levels: readonly Level[], indeks = 0, skrin: Skrin = 'main'): Aliran {
   const level = levels[indeks];
   if (!level) throw new Error(`tiada level pada indeks ${indeks}`);
-  return { levels, indeks, keadaan: mulaKeadaan(level), skrin: 'main', senyap: false, tolakan: null };
+  return { levels, indeks, keadaan: mulaKeadaan(level), skrin, senyap: false, tolakan: null };
 }
 
 function keLevel(a: Aliran, indeks: number): Aliran {
@@ -74,6 +74,8 @@ function semasaMain(a: Aliran, p: Perintah): Aliran {
 export function jalankan(a: Aliran, p: Perintah): Aliran {
   if (p.jenis === 'senyap') return { ...a, senyap: !a.senyap };
   switch (a.skrin) {
+    case 'tajuk':
+      return p.jenis === 'sahkan' ? { ...a, skrin: 'main' } : a;
     case 'main':
       return semasaMain(a, p);
     case 'jeda':

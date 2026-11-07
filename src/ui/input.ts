@@ -70,7 +70,7 @@ export function perintahDariData(nilai: string): Perintah | null {
   const [jenis, arah] = nilai.split(':');
   if (jenis === 'gerak' && (arah === 'atas' || arah === 'bawah' || arah === 'kiri' || arah === 'kanan')) return { jenis, arah };
   if (jenis === 'pusing' && (arah === 'jam' || arah === 'lawan')) return { jenis, arah };
-  if (!arah && (jenis === 'undo' || jenis === 'mulaSemula' || jenis === 'jeda' || jenis === 'senyap' || jenis === 'skrinPenuh')) {
+  if (!arah && (jenis === 'undo' || jenis === 'mulaSemula' || jenis === 'jeda' || jenis === 'senyap' || jenis === 'skrinPenuh' || jenis === 'sahkan')) {
     return { jenis };
   }
   return null;

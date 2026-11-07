@@ -107,3 +107,19 @@ describe('pratontonPusing (PRD §4.2 preview)', () => {
     expect(pratontonPusing(a.keadaan).sah).toBe(true);
   });
 });
+
+describe('title screen', () => {
+  it('ignores play commands and starts level 1 on confirm', () => {
+    const a = mulaAliran(LEVELS, 0, 'tajuk');
+    const tetap = siri(a, kanan, { jenis: 'undo' }, { jenis: 'jeda' }, { jenis: 'mulaSemula' });
+    expect(tetap.skrin).toBe('tajuk');
+    expect(tetap.keadaan.langkah).toBe(0);
+    const main = siri(a, { jenis: 'sahkan' });
+    expect(main.skrin).toBe('main');
+    expect(main.keadaan.level.id).toBe(1);
+  });
+
+  it('mute toggles on the title screen', () => {
+    expect(siri(mulaAliran(LEVELS, 0, 'tajuk'), { jenis: 'senyap' }).senyap).toBe(true);
+  });
+});

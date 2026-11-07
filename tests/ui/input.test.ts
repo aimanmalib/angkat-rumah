@@ -60,6 +60,7 @@ describe('perintahDariData', () => {
     expect(perintahDariData('pusing:lawan')).toEqual({ jenis: 'pusing', arah: 'lawan' });
     expect(perintahDariData('undo')).toEqual({ jenis: 'undo' });
     expect(perintahDariData('jeda')).toEqual({ jenis: 'jeda' });
+    expect(perintahDariData('sahkan')).toEqual({ jenis: 'sahkan' });
   });
 
   it('rejects malformed values', () => {
