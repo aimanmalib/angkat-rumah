@@ -44,5 +44,13 @@
   "ikon.pusing_jam": "↻",
   "ikon.undo": "↩",
   "ikon.mula_semula": "⟲",
-  "ikon.jeda": "❚❚"
+  "ikon.jeda": "❚❚",
+  "tajuk.main": "Play",
+  "tajuk.bahasa": "Language",
+  "tajuk.bunyi_hidup": "Sound on",
+  "tajuk.bunyi_mati": "Sound off",
+  "bahasa.en": "EN",
+  "bahasa.ms": "BM",
+  "bahasa.en_nama": "English",
+  "bahasa.ms_nama": "Bahasa Melayu"
 }

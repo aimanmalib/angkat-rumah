@@ -1,0 +1,65 @@
+import { mkdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { expect, test, type Page } from '@playwright/test';
+import { bacaLevel, kunciPar } from './jalan';
+
+// Look check (PELAN P3): title and level 3 in the art direction, on WebKit iPhone 13 and Chromium 1440×900.
+// Screenshots go to $AUTOPILOT_BUKTI_DIR on the host (evidence for the owner's look review), else test-results/rupa.
+
+const folder = process.env.AUTOPILOT_BUKTI_DIR ?? 'test-results/rupa';
+
+async function tangkap(page: Page, nama: string, projek: string): Promise<void> {
+  mkdirSync(folder, { recursive: true });
+  await page.waitForTimeout(400);
+  await page.screenshot({ path: join(folder, `p3-${nama}-${projek}.png`) });
+}
+
+async function tiadaLimpahan(page: Page): Promise<void> {
+  const h = await page.evaluate(() => ({ s: document.documentElement.scrollWidth, c: document.documentElement.clientWidth }));
+  expect(h.s).toBeLessThanOrEqual(h.c);
+}
+
+test('tajuk dan L3 dalam arah seni', async ({ page }, info) => {
+  const ralat: string[] = [];
+  page.on('console', (m) => m.type() === 'error' && ralat.push(m.text()));
+  page.on('pageerror', (e) => ralat.push(e.message));
+  await page.goto('./');
+  await expect(page.locator('#tajuk-nama')).toHaveText('Angkat Rumah');
+  await expect(page.locator('#b-main')).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+  await tiadaLimpahan(page);
+  await tangkap(page, 'tajuk', info.project.name);
+
+  // Language toggle relabels the title without reload.
+  await page.locator('[data-bahasa="ms"]').click();
+  await expect(page.locator('#b-main')).toHaveText('Main');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'ms');
+  await page.locator('[data-bahasa="en"]').click();
+
+  await page.locator('#b-main').click();
+  await expect(page.locator('#hud')).toBeVisible();
+  for (const id of [1, 2]) {
+    for (const k of kunciPar(bacaLevel(id))) await page.keyboard.press(k);
+    await expect(page.locator('#lapisan')).toBeVisible();
+    await page.keyboard.press('Enter');
+    await expect(page.locator('#lapisan')).toBeHidden();
+  }
+  // Level 3 partway: the house straddles the hen row so the see-through floor shows.
+  const l3 = kunciPar(bacaLevel(3));
+  for (const k of l3.slice(0, Math.ceil(l3.length / 2))) await page.keyboard.press(k);
+  await tiadaLimpahan(page);
+  await tangkap(page, 'l3', info.project.name);
+  expect(ralat).toEqual([]);
+});
+
+test('tajuk pada 320 px dan landskap telefon tidak melimpah', async ({ page }, info) => {
+  for (const vp of [{ width: 320, height: 568 }, { width: 844, height: 390 }]) {
+    await page.setViewportSize(vp);
+    await page.goto('./');
+    await expect(page.locator('#b-main')).toBeVisible();
+    await tiadaLimpahan(page);
+    const kotak = await page.locator('#b-main').boundingBox();
+    expect(kotak && kotak.y + kotak.height).toBeLessThanOrEqual(vp.height);
+    await tangkap(page, `tajuk-${vp.width}x${vp.height}`, info.project.name);
+  }
+});

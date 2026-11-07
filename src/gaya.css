@@ -1,3 +1,12 @@
+/* One bundled display face (OFL-1.1, CREDITS.md): a soft heavy serif that reads like carved signboard lettering. */
+@font-face {
+  font-family: 'Young Serif';
+  src: url('@fontsource/young-serif/files/young-serif-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   color-scheme: dark;
   --latar: #1b1712;
@@ -8,6 +17,14 @@
   --lapisan: rgb(0 0 0 / 0.6);
   --kad: #241f19;
   --fokus: #f0b53c;
+  /* Title: cream lettering with a cut-in honey shadow, a gold Play plank (matches the goal stones). */
+  --krim: #f6e6bf;
+  --ukiran: #6b3f1d;
+  --emas: #e2a93a;
+  --emas-tepi: #8a5a17;
+  --teks-gelap: #2a1a0c;
+  --redup: #cdbb98;
+  --serif: 'Young Serif', Georgia, 'Times New Roman', serif;
   /* Overwritten at boot from config `sentuhan` (PRD §4.3: 44 px targets, 8 px gaps). */
   --sasaran: 44px;
   --jarak: 8px;
@@ -49,7 +66,7 @@ html, body {
 }
 
 #hud p { margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-#hud-nama { flex: 1 1 auto; font-weight: 700; }
+#hud-nama { flex: 1 1 auto; font-family: var(--serif); font-size: 1.1rem; }
 #hud-langkah { flex: 0 0 auto; font-variant-numeric: tabular-nums; }
 
 #papan {
@@ -65,6 +82,7 @@ html, body {
 #kanvas {
   display: block;
   touch-action: none;
+  outline: none;
 }
 
 #petunjuk {
@@ -130,7 +148,7 @@ html, body {
   background: var(--kad);
   text-align: center;
 }
-#lapisan-kad h2 { margin: 0 0 0.5rem; font-size: 1.4rem; }
+#lapisan-kad h2 { margin: 0 0 0.5rem; font-family: var(--serif); font-weight: 400; font-size: 1.6rem; color: var(--krim); }
 #lapisan-kad p { margin: 0 0 1rem; }
 #lapisan-butang { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--jarak); }
 
@@ -157,4 +175,93 @@ html, body {
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+/* Title screen: words above the scene, actions below; the scene (canvas) takes the rest. */
+#tajuk, #tajuk-butang { display: none; }
+#pentas.di-tajuk {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-areas: 'tajuk' 'papan' 'tbutang';
+}
+.di-tajuk #hud, .di-tajuk #petunjuk, .di-tajuk #dpad, .di-tajuk #aksi { display: none !important; }
+.di-tajuk #tajuk, .di-tajuk #tajuk-butang { display: flex; }
+
+#tajuk {
+  grid-area: tajuk;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding-top: clamp(0.25rem, 2vh, 1.5rem);
+}
+#tajuk-nama {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(2.6rem, 6vw + 1rem, 6.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.015em;
+  color: var(--krim);
+  /* Hard offset (no blur): lettering cut into wood. */
+  text-shadow: 0 0.06em 0 var(--ukiran);
+}
+#tajuk-kamus {
+  margin: 0.5rem 0 0;
+  max-width: 32ch;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(1rem, 0.6vw + 0.85rem, 1.35rem);
+  color: var(--redup);
+}
+
+#tajuk-butang {
+  grid-area: tbutang;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--jarak) calc(var(--jarak) * 2);
+  padding-bottom: clamp(0.25rem, 2vh, 1.5rem);
+}
+.butang.utama {
+  min-width: 11rem;
+  min-height: calc(var(--sasaran) + 12px);
+  padding: 0 2rem;
+  border: 2px solid var(--emas-tepi);
+  border-radius: 10px;
+  background: var(--emas);
+  color: var(--teks-gelap);
+  font-family: var(--serif);
+  font-size: 1.6rem;
+  box-shadow: 0 5px 0 var(--emas-tepi);
+  transition: transform 80ms ease-out, box-shadow 80ms ease-out;
+}
+.butang.utama:active { background: var(--emas); transform: translateY(4px); box-shadow: 0 1px 0 var(--emas-tepi); }
+.togol { display: flex; gap: 0; }
+.togol .butang { border-radius: 0; }
+.togol .butang:first-child { border-radius: 999px 0 0 999px; }
+.togol .butang:last-child { border-radius: 0 999px 999px 0; border-left-width: 0; }
+.butang.kecil { font-size: 0.95rem; padding: 0 0.9rem; }
+.butang[aria-pressed='true'] { background: var(--butang-aktif); border-color: var(--emas); }
+
+/* Narrow portrait: Play on its own row, the two toggles side by side under it. */
+@media (max-width: 520px) and (orientation: portrait) {
+  #tajuk-butang { display: grid; grid-template-columns: auto auto; justify-content: center; }
+  .di-tajuk #tajuk-butang { display: grid; }
+  #tajuk-butang .butang.utama { grid-column: 1 / -1; justify-self: center; width: min(100%, 16rem); }
+}
+
+/* Short landscape phones: words and actions on the left, scene on the right. */
+@media (orientation: landscape) and (max-height: 520px) {
+  #pentas.di-tajuk {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    grid-template-areas: 'tajuk papan' 'tbutang papan';
+  }
+  #tajuk { justify-content: center; }
+  #tajuk-nama { font-size: clamp(2rem, 6vh + 1rem, 3.4rem); }
+  .butang.utama { min-width: 9rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .butang.utama { transition: none; }
 }
