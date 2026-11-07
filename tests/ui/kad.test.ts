@@ -20,7 +20,7 @@ describe('overlay cards', () => {
 
   it('the pause card offers the skip only once D7 allows it', () => {
     const a = mulaAliran(LEVELS, 0, 'jeda', { langkau: HAD });
-    expect(isiLapisan(a, 'en', cfg.tradisi, 0)!.butang.map(([k]) => k)).toEqual(['jeda.sambung', 'jeda.mula_semula', 'jeda.pilih']);
+    expect(isiLapisan(a, 'en', cfg.tradisi, 0)!.butang.map(([k]) => k)).toEqual(['jeda.sambung', 'jeda.mula_semula', 'jeda.pilih', 'jeda.tetapan']);
     expect(isiLapisan(a, 'en', cfg.tradisi, 90_000)!.butang.map(([k]) => k)).toContain('butang.langkau');
   });
 

@@ -12,4 +12,23 @@ no third-party artwork.
 
 ## Audio
 
-To be added in a later step (each file with its licence and source URL).
+Sound effects are human-made CC0 recordings by Kenney Vleugels (Kenney.nl), downloaded without an account, converted to
+mono MP3 (`ffmpeg`, peak-normalised) and stored in `public/audio/`. Licence for every Kenney file: Creative Commons Zero
+(CC0 1.0), http://creativecommons.org/publicdomain/zero/1.0/ (text of each pack's `License.txt`: "You may use these assets
+in personal and commercial projects").
+
+| File in `public/audio/` | Used for | Kenney pack and source URL | Original file |
+|---|---|---|---|
+| `langkah-1.mp3`, `langkah-2.mp3`, `langkah-3.mp3` | the carriers' step | Impact Sounds, https://kenney.nl/assets/impact-sounds | `footstep_grass_000/001/002.ogg` |
+| `pusing-1.mp3`, `pusing-2.mp3` | rotating the house (wood creak) | RPG Audio, https://kenney.nl/assets/rpg-audio | `creak1.ogg`, `creak2.ogg` |
+| `tolak.mp3` | a refused move (short knock) | Impact Sounds, https://kenney.nl/assets/impact-sounds | `impactWood_light_000.ogg` |
+| `pagar.mp3` | the floor passing over a fence | Impact Sounds, https://kenney.nl/assets/impact-sounds | `impactSoft_medium_000.ogg` |
+| `kibar.mp3` | the chicken flapping | RPG Audio, https://kenney.nl/assets/rpg-audio | `cloth1.ogg` |
+| `kompang.mp3` | level won: one hit, played three times in rhythm | Impact Sounds, https://kenney.nl/assets/impact-sounds | `impactSoft_heavy_000.ogg` |
+| `butang.mp3` | menu buttons | UI Audio, https://kenney.nl/assets/ui-audio | `click1.ogg` |
+| `undo.mp3` | undo | Interface Sounds, https://kenney.nl/assets/interface-sounds | `back_001.ogg` |
+| `kenduri.mp3` | the feast card | Music Jingles, https://kenney.nl/assets/music-jingles | `Pizzicato jingles/jingles_PIZZI07.ogg` |
+
+Generated in code (Web Audio, no files): the rooster's crow (no CC0 crow was found) and the music loop, a pentatonic
+phrase at most 20 s long composed from `public/config/game.json` `audio.muzik` (seed, tempo, scale) in
+`src/audio/gelung.ts`. Audio: partly generated in code.
