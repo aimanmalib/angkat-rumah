@@ -1,0 +1,5 @@
+# pnpm 12 menolak skrip binaan pakej yang tidak disenaraikan (ERR_PNPM_IGNORED_BUILDS → `pnpm install` rc 1 di Depot CI).
+# esbuild dibawa tsx (pnpm levels:par/semak); skrip postinstall-nya hanya mengesahkan binari platform. Pakej baharu yang
+# berskrip binaan: tambah di sini dengan sengaja (true/false), jangan matikan semakan ini.
+allowBuilds:
+  esbuild: true
