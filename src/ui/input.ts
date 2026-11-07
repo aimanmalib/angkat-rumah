@@ -18,7 +18,13 @@ export type Perintah =
   /** Open the level select. */
   | { jenis: 'pilihLevel' }
   /** Start the level at this index from the level select (only when it is unlocked). */
-  | { jenis: 'mainLevel'; indeks: number };
+  | { jenis: 'mainLevel'; indeks: number }
+  /** Open the settings card (from the pause menu). */
+  | { jenis: 'tetapan' }
+  /** Reduced motion on or off (the DOM layer computes the new value from the OS preference and the save). */
+  | { jenis: 'kurangGerak'; nilai: boolean }
+  /** Switch the UI language; a DOM-side setting, the flow ignores it. */
+  | { jenis: 'bahasa'; bahasa: 'en' | 'ms' };
 
 /** Keys by `KeyboardEvent.key` (lower-cased for letters). Shift is deliberately absent (D4: Windows Sticky Keys). */
 const PETA_KEKUNCI: Readonly<Record<string, Perintah>> = {
@@ -71,14 +77,15 @@ export function arahSwipe(dx: number, dy: number, minPx: number): Arah | null {
   return dy > 0 ? 'bawah' : 'atas';
 }
 
-const TANPA_ARAH = new Set(['undo', 'mulaSemula', 'jeda', 'senyap', 'skrinPenuh', 'sahkan', 'langkau', 'pilihLevel']);
+const TANPA_ARAH = new Set(['undo', 'mulaSemula', 'jeda', 'senyap', 'skrinPenuh', 'sahkan', 'langkau', 'pilihLevel', 'tetapan']);
 
-/** Parses a button's `data-perintah` value such as `gerak:atas`, `pusing:jam`, `undo` or `mainLevel:3`. */
+/** Parses a button's `data-perintah` value such as `gerak:atas`, `pusing:jam`, `undo`, `mainLevel:3` or `bahasa:ms`. */
 export function perintahDariData(nilai: string): Perintah | null {
   const [jenis, arah] = nilai.split(':');
   if (jenis === 'gerak' && (arah === 'atas' || arah === 'bawah' || arah === 'kiri' || arah === 'kanan')) return { jenis, arah };
   if (jenis === 'pusing' && (arah === 'jam' || arah === 'lawan')) return { jenis, arah };
   if (jenis === 'mainLevel' && arah !== undefined && /^\d+$/.test(arah)) return { jenis, indeks: Number(arah) };
+  if (jenis === 'bahasa' && (arah === 'en' || arah === 'ms')) return { jenis, bahasa: arah };
   if (!arah && jenis && TANPA_ARAH.has(jenis)) return { jenis } as Perintah;
   return null;
 }

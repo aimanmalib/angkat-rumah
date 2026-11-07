@@ -16,8 +16,8 @@ import {
 import type { Perintah } from './input';
 import { catatLangkau, catatSelesai, dibuka, indeksSemasa, KEMAJUAN_KOSONG, type Kemajuan } from './kemajuan';
 
-/** Which screen the flow shows. Settings arrive in P5. */
-export type Skrin = 'tajuk' | 'pilih' | 'main' | 'jeda' | 'menang' | 'kenduri' | 'tradisi';
+/** Which screen the flow shows. Settings (`tetapan`) open from the pause menu and return to it. */
+export type Skrin = 'tajuk' | 'pilih' | 'main' | 'jeda' | 'menang' | 'kenduri' | 'tradisi' | 'tetapan';
 
 /** A refused action: where the house would have gone and which tiles broke a rule (drawn red, PRD §4.2). */
 export interface Tolakan {
@@ -38,6 +38,8 @@ export interface Aliran {
   keadaan: Keadaan;
   skrin: Skrin;
   senyap: boolean;
+  /** Reduced motion chosen in settings; `null` = follow the OS preference (the DOM layer reads the media query). */
+  kurangGerak: boolean | null;
   tolakan: Tolakan | null;
   kemajuan: Kemajuan;
   /** Clock reading (ms) when the current level started: the skip timer counts from here. */
@@ -63,6 +65,7 @@ export function mulaAliran(levels: readonly Level[], indeks = 0, skrin: Skrin = 
     keadaan: mulaKeadaan(level),
     skrin,
     senyap: false,
+    kurangGerak: null,
     tolakan: null,
     kemajuan: pilihan.kemajuan ?? KEMAJUAN_KOSONG,
     mulaMs: pilihan.kini ?? 0,
@@ -71,7 +74,7 @@ export function mulaAliran(levels: readonly Level[], indeks = 0, skrin: Skrin = 
 }
 
 function keLevel(a: Aliran, indeks: number, kini: number): Aliran {
-  return { ...mulaAliran(a.levels, indeks, 'main', { kemajuan: a.kemajuan, kini, langkau: a.langkau }), senyap: a.senyap };
+  return { ...mulaAliran(a.levels, indeks, 'main', { kemajuan: a.kemajuan, kini, langkau: a.langkau }), senyap: a.senyap, kurangGerak: a.kurangGerak };
 }
 
 /** The level after this one, or the feast once the last level is left behind. */
@@ -130,10 +133,11 @@ function semasaPilih(a: Aliran, p: Perintah, kini: number): Aliran {
 
 /**
  * Applies one command. `kini` is the caller's clock in ms (the skip timer and level start times are measured with it).
- * Mute toggles everywhere; fullscreen is a DOM side effect, so it never changes state here.
+ * Mute and reduced motion toggle everywhere; fullscreen and language are DOM side effects, so they never change state here.
  */
 export function jalankan(a: Aliran, p: Perintah, kini = 0): Aliran {
   if (p.jenis === 'senyap') return { ...a, senyap: !a.senyap };
+  if (p.jenis === 'kurangGerak') return a.kurangGerak === p.nilai ? a : { ...a, kurangGerak: p.nilai };
   switch (a.skrin) {
     case 'tajuk':
       return p.jenis === 'sahkan' ? { ...a, skrin: 'pilih' } : a;
@@ -146,7 +150,10 @@ export function jalankan(a: Aliran, p: Perintah, kini = 0): Aliran {
       if (p.jenis === 'mulaSemula') return { ...a, skrin: 'main', keadaan: mulaSemula(a.keadaan), tolakan: null };
       if (p.jenis === 'langkau') return langkau(a, kini);
       if (p.jenis === 'pilihLevel') return { ...a, skrin: 'pilih' };
+      if (p.jenis === 'tetapan') return { ...a, skrin: 'tetapan' };
       return a;
+    case 'tetapan':
+      return p.jenis === 'jeda' || p.jenis === 'sahkan' ? { ...a, skrin: 'jeda' } : a;
     case 'menang':
       if (p.jenis === 'sahkan') return seterusnya(a, kini);
       if (p.jenis === 'mulaSemula') return { ...a, skrin: 'main', keadaan: mulaSemula(a.keadaan), tolakan: null };

@@ -9,6 +9,8 @@ export interface Simpanan extends Kemajuan {
   versi: 1;
   bahasa?: Bahasa;
   senyap?: boolean;
+  /** Reduced motion chosen in settings; absent = follow the OS preference. */
+  kurangGerak?: boolean;
 }
 
 /** The part of `Storage` this module needs. */
@@ -40,6 +42,7 @@ export function bersihkanSimpanan(d: unknown): Simpanan {
   const hasil: Simpanan = { versi: 1, selesai, dilangkau: [...new Set(dilangkau)] };
   if (s.bahasa === 'en' || s.bahasa === 'ms') hasil.bahasa = s.bahasa;
   if (typeof s.senyap === 'boolean') hasil.senyap = s.senyap;
+  if (typeof s.kurangGerak === 'boolean') hasil.kurangGerak = s.kurangGerak;
   return hasil;
 }
 

@@ -1,0 +1,178 @@
+import { NAMA_SFX, tempohGelung, type ConfigAudio, type ConfigMuzik, type NamaSfx } from '../config';
+import { susunGelung, type Not } from './gelung';
+import type { Peristiwa } from './peristiwa';
+
+/**
+ * Web Audio playback (PRD §4.5, H7). The context is created inside the first user gesture (`buka`), which is what
+ * WebKit requires; sound files are fetched from the bundle only (D18) and decoded once; the music loop is rendered
+ * offline from `gelung.ts` and looped as a buffer, so it costs nothing per frame. Mute is a gain of zero on the
+ * master bus, so the context keeps running and unmuting is instant.
+ */
+export type Pemuat = (url: string) => Promise<ArrayBuffer>;
+
+async function muatFetch(url: string): Promise<ArrayBuffer> {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`audio ${res.status}`);
+  return res.arrayBuffer();
+}
+
+/** Plays one note of the loop into `keluar` (offline or live): a plucked triangle or a soft sine bass. */
+function mainNot(ctx: BaseAudioContext, keluar: AudioNode, n: Not): void {
+  const osc = ctx.createOscillator();
+  const kuat = ctx.createGain();
+  const petik = n.suara === 'petik';
+  osc.type = petik ? 'triangle' : 'sine';
+  osc.frequency.value = n.hz;
+  const puncak = n.kuat * (petik ? 0.35 : 0.3);
+  const ekor = petik ? Math.min(n.tempoh * 1.6, 0.9) : n.tempoh;
+  kuat.gain.setValueAtTime(0, n.mula);
+  kuat.gain.linearRampToValueAtTime(puncak, n.mula + (petik ? 0.008 : 0.08));
+  kuat.gain.exponentialRampToValueAtTime(0.001, n.mula + ekor);
+  osc.connect(kuat).connect(keluar);
+  osc.start(n.mula);
+  osc.stop(n.mula + ekor + 0.05);
+}
+
+/** Renders the whole loop once; the result is looped seamlessly as a buffer. */
+export async function renderGelung(sampleRate: number, m: ConfigMuzik): Promise<AudioBuffer> {
+  const tempoh = tempohGelung(m);
+  const ctx = new OfflineAudioContext(1, Math.ceil(sampleRate * tempoh), sampleRate);
+  const warna = ctx.createBiquadFilter();
+  warna.type = 'lowpass';
+  warna.frequency.value = 2200;
+  warna.connect(ctx.destination);
+  for (const n of susunGelung(m)) mainNot(ctx, warna, n);
+  return ctx.startRendering();
+}
+
+export class EnjinAudio {
+  private ctx: AudioContext | null = null;
+  private induk: GainNode | null = null;
+  private busSfx: GainNode | null = null;
+  private busMuzik: GainNode | null = null;
+  private readonly buffer = new Map<string, AudioBuffer>();
+  private senyap = false;
+  /** Called with the context state whenever it changes (the DOM layer mirrors it for the e2e check, H7). */
+  onKeadaan?: (keadaan: string) => void;
+
+  constructor(
+    private readonly cfg: ConfigAudio,
+    private readonly pemuat: Pemuat = muatFetch,
+  ) {}
+
+  get keadaan(): string {
+    return this.ctx?.state ?? 'tiada';
+  }
+
+  /** Call from a user gesture: creates the context the first time and resumes it whenever the browser paused it. */
+  buka(): void {
+    if (!this.ctx) {
+      try {
+        this.ctx = new AudioContext();
+      } catch {
+        return;
+      }
+      this.pasang(this.ctx);
+    }
+    if (this.ctx.state !== 'running') void this.ctx.resume().catch(() => undefined);
+  }
+
+  private pasang(ctx: AudioContext): void {
+    this.induk = ctx.createGain();
+    this.induk.gain.value = this.senyap ? 0 : 1;
+    this.induk.connect(ctx.destination);
+    this.busSfx = ctx.createGain();
+    this.busSfx.gain.value = this.cfg.volum_sfx;
+    this.busSfx.connect(this.induk);
+    this.busMuzik = ctx.createGain();
+    this.busMuzik.gain.value = this.cfg.volum_muzik;
+    this.busMuzik.connect(this.induk);
+    ctx.addEventListener('statechange', () => this.onKeadaan?.(ctx.state));
+    this.onKeadaan?.(ctx.state);
+    void this.muatSemua(ctx);
+    void this.mulaMuzik(ctx);
+  }
+
+  private async muatSemua(ctx: AudioContext): Promise<void> {
+    const fail = new Set(NAMA_SFX.flatMap((n) => this.cfg.sfx[n]));
+    await Promise.all(
+      [...fail].map(async (f) => {
+        try {
+          const data = await this.pemuat(this.cfg.laluan + f);
+          const buf = await new Promise<AudioBuffer>((res, rej) => void ctx.decodeAudioData(data, res, rej));
+          this.buffer.set(f, buf);
+        } catch {
+          // A missing or undecodable file only silences that sound; the game goes on.
+        }
+      }),
+    );
+  }
+
+  private async mulaMuzik(ctx: AudioContext): Promise<void> {
+    try {
+      const buf = await renderGelung(ctx.sampleRate, this.cfg.muzik);
+      const src = ctx.createBufferSource();
+      src.buffer = buf;
+      src.loop = true;
+      src.connect(this.busMuzik!);
+      src.start();
+    } catch {
+      // No music is not an error the player needs to see.
+    }
+  }
+
+  /** Master mute (persisted by the caller, D14). */
+  setSenyap(v: boolean): void {
+    this.senyap = v;
+    if (this.ctx && this.induk) this.induk.gain.setTargetAtTime(v ? 0 : 1, this.ctx.currentTime, 0.02);
+  }
+
+  /** Plays one sound event now. Unknown or not-yet-loaded sounds are skipped silently. */
+  main(p: Peristiwa): void {
+    if (!this.ctx || this.senyap) return;
+    if (p === 'kokok') this.kokok(this.ctx);
+    else if (p === 'kompang') for (const ms of this.cfg.kompang_ketuk_ms) this.mainFail('kompang', this.ctx.currentTime + ms / 1000);
+    else this.mainFail(p, this.ctx.currentTime);
+  }
+
+  private mainFail(nama: NamaSfx, bila: number): void {
+    const senarai = this.cfg.sfx[nama];
+    const buf = this.buffer.get(senarai[Math.floor(Math.random() * senarai.length)]!);
+    if (!buf || !this.ctx || !this.busSfx) return;
+    const src = this.ctx.createBufferSource();
+    src.buffer = buf;
+    src.connect(this.busSfx);
+    src.start(bila);
+  }
+
+  /** The rooster, generated in code (no CC0 crow was found): a two-syllable "ku-kuruyuk" sweep through a bandpass. */
+  private kokok(ctx: AudioContext): void {
+    const t = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const warna = ctx.createBiquadFilter();
+    const kuat = ctx.createGain();
+    osc.type = 'sawtooth';
+    warna.type = 'bandpass';
+    warna.Q.value = 4;
+    const f = osc.frequency;
+    f.setValueAtTime(620, t);
+    f.exponentialRampToValueAtTime(880, t + 0.1);
+    f.setValueAtTime(700, t + 0.16);
+    f.exponentialRampToValueAtTime(1150, t + 0.3);
+    f.setValueAtTime(1150, t + 0.5);
+    f.exponentialRampToValueAtTime(640, t + 0.85);
+    warna.frequency.setValueAtTime(900, t);
+    warna.frequency.exponentialRampToValueAtTime(1500, t + 0.3);
+    warna.frequency.exponentialRampToValueAtTime(800, t + 0.85);
+    kuat.gain.setValueAtTime(0.0001, t);
+    kuat.gain.exponentialRampToValueAtTime(0.5, t + 0.03);
+    kuat.gain.setValueAtTime(0.5, t + 0.12);
+    kuat.gain.exponentialRampToValueAtTime(0.08, t + 0.16);
+    kuat.gain.exponentialRampToValueAtTime(0.55, t + 0.22);
+    kuat.gain.setValueAtTime(0.55, t + 0.55);
+    kuat.gain.exponentialRampToValueAtTime(0.0001, t + 0.9);
+    osc.connect(warna).connect(kuat).connect(this.busSfx!);
+    osc.start(t);
+    osc.stop(t + 0.95);
+  }
+}

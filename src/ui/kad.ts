@@ -12,29 +12,51 @@ export interface Pautan {
   url: string;
 }
 
+/** Label key, command and, for a toggle, whether it is currently on (`aria-pressed`). */
+export type ButangKad = [string, Perintah] | [string, Perintah, boolean];
+
 export interface IsiKad {
-  /** Extra class on the overlay: `bawah` keeps the scene visible, `tradisi` lays the long text out for reading. */
-  kelas: '' | 'bawah' | 'tradisi';
+  /** Extra class on the overlay: `bawah` keeps the scene visible, `tradisi` lays the long text out, `tetapan` stacks toggles. */
+  kelas: '' | 'bawah' | 'tradisi' | 'tetapan';
   tajuk: string;
   teks: string;
   sumber: Pautan[];
-  /** Label key and command for each button, in order; the first one gets focus. */
-  butang: [string, Perintah][];
+  /** Buttons in order; the first one gets focus. */
+  butang: ButangKad[];
+}
+
+/** What the settings card needs from the device: fullscreen state (`null` = the browser cannot, e.g. iPhone) and effective reduced motion. */
+export interface Peranti {
+  skrinPenuh: boolean | null;
+  kurangGerak: boolean;
 }
 
 const SAHKAN: Perintah = { jenis: 'sahkan' };
 const MULA_SEMULA: Perintah = { jenis: 'mulaSemula' };
 const PILIH: Perintah = { jenis: 'pilihLevel' };
+const PERANTI_LALAI: Peranti = { skrinPenuh: null, kurangGerak: false };
 
-export function isiLapisan(a: Aliran, bahasa: Bahasa, tradisi: ConfigTradisi, kini: number): IsiKad | null {
+/** Settings (PRD §3.2): sound, fullscreen when the browser allows it, language, reduced motion, back to the pause menu. */
+function isiTetapan(a: Aliran, bahasa: Bahasa, peranti: Peranti): IsiKad {
+  const butang: ButangKad[] = [[a.senyap ? 'tetapan.bunyi_mati' : 'tetapan.bunyi_hidup', { jenis: 'senyap' }, !a.senyap]];
+  if (peranti.skrinPenuh !== null) butang.push(['tetapan.skrin_penuh', { jenis: 'skrinPenuh' }, peranti.skrinPenuh]);
+  for (const kod of ['en', 'ms'] as const) butang.push([`bahasa.${kod}_nama`, { jenis: 'bahasa', bahasa: kod }, kod === bahasa]);
+  butang.push(['tetapan.gerak_kurang', { jenis: 'kurangGerak', nilai: !peranti.kurangGerak }, peranti.kurangGerak]);
+  butang.push(['tetapan.kembali', { jenis: 'jeda' }]);
+  return { kelas: 'tetapan', tajuk: t(bahasa, 'tetapan.tajuk'), teks: '', sumber: [], butang };
+}
+
+export function isiLapisan(a: Aliran, bahasa: Bahasa, tradisi: ConfigTradisi, kini: number, peranti: Peranti = PERANTI_LALAI): IsiKad | null {
   const { keadaan, skrin } = a;
   switch (skrin) {
     case 'jeda': {
-      const butang: [string, Perintah][] = [['jeda.sambung', SAHKAN], ['jeda.mula_semula', MULA_SEMULA]];
+      const butang: ButangKad[] = [['jeda.sambung', SAHKAN], ['jeda.mula_semula', MULA_SEMULA]];
       if (bolehLangkau(a, kini)) butang.push(['butang.langkau', { jenis: 'langkau' }]);
-      butang.push(['jeda.pilih', PILIH]);
+      butang.push(['jeda.pilih', PILIH], ['jeda.tetapan', { jenis: 'tetapan' }]);
       return { kelas: '', tajuk: t(bahasa, 'jeda.tajuk'), teks: '', sumber: [], butang };
     }
+    case 'tetapan':
+      return isiTetapan(a, bahasa, peranti);
     case 'menang':
       return {
         kelas: '',

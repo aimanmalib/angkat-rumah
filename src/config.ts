@@ -59,6 +59,34 @@ export interface ConfigTradisi {
 /** Only `https://` links; the build gate allows exactly these URLs in `dist/` (D18 otherwise forbids any). */
 const URL_HTTPS = /^https:\/\/[^\s"'<>]+$/;
 
+/** Sound effects the game triggers (PRD §4.5); each maps to one or more files in `audio.laluan`. */
+export const NAMA_SFX = ['langkah', 'pusing', 'tolak', 'pagar', 'kibar', 'kompang', 'butang', 'undo', 'kenduri'] as const;
+export type NamaSfx = (typeof NAMA_SFX)[number];
+
+/** The generated pentatonic loop (PRD §4.5): tempo, length in bars, seed and scale. */
+export interface ConfigMuzik {
+  tempo_bpm: number;
+  bar: number;
+  rentak_setiap_bar: number;
+  /** Longest loop the PRD allows, in seconds (20). */
+  gelung_maks_saat: number;
+  benih: number;
+  /** Semitone offsets of the scale within one octave, e.g. [0, 2, 4, 7, 9]. */
+  skala: number[];
+  asas_hz: number;
+}
+
+export interface ConfigAudio {
+  /** Folder of the sound files, relative to the page (no network beyond the bundle, D18). */
+  laluan: string;
+  volum_sfx: number;
+  volum_muzik: number;
+  sfx: Record<NamaSfx, string[]>;
+  /** Offsets (ms) of the three kompang hits on a win. */
+  kompang_ketuk_ms: number[];
+  muzik: ConfigMuzik;
+}
+
 export interface ConfigGame {
   versi: number;
   kanvas: { lebar: number; tinggi: number; petak: number };
@@ -73,6 +101,7 @@ export interface ConfigGame {
   palet: { pagi: Palet; senja: Palet };
   seni: ConfigSeni;
   tradisi: ConfigTradisi;
+  audio: ConfigAudio;
 }
 
 export const KUNCI_PALET: readonly (keyof Palet)[] = [
@@ -119,6 +148,49 @@ function semakTradisi(t: Partial<ConfigTradisi> | undefined): string[] {
   return salah;
 }
 
+/** A sound file name: inside `laluan`, never a path or URL. */
+const NAMA_FAIL = /^[\w-]+\.[a-z0-9]+$/;
+
+function pecahan(v: unknown): v is number {
+  return typeof v === 'number' && v >= 0 && v <= 1;
+}
+
+/** Loop length in seconds for a music config. */
+export function tempohGelung(m: ConfigMuzik): number {
+  return (m.bar * m.rentak_setiap_bar * 60) / m.tempo_bpm;
+}
+
+function semakMuzik(m: Partial<ConfigMuzik> | undefined): string[] {
+  if (!m || typeof m !== 'object') return ['audio.muzik tiada'];
+  const salah: string[] = [];
+  for (const k of ['tempo_bpm', 'bar', 'rentak_setiap_bar', 'gelung_maks_saat', 'asas_hz'] as const) {
+    if (!nomborPositif(m[k])) salah.push(`audio.muzik.${k} tidak sah`);
+  }
+  if (typeof m.benih !== 'number' || !Number.isInteger(m.benih)) salah.push('audio.muzik.benih mesti integer');
+  if (!Array.isArray(m.skala) || m.skala.length === 0 || !m.skala.every((s) => Number.isInteger(s) && s >= 0 && s < 12)) {
+    salah.push('audio.muzik.skala mesti senarai semitone 0..11');
+  }
+  if (salah.length === 0 && tempohGelung(m as ConfigMuzik) > m.gelung_maks_saat!) salah.push('audio.muzik gelung melebihi gelung_maks_saat');
+  return salah;
+}
+
+function semakAudio(a: Partial<ConfigAudio> | undefined): string[] {
+  if (!a || typeof a !== 'object') return ['audio tiada'];
+  const salah: string[] = [];
+  if (typeof a.laluan !== 'string' || !a.laluan.startsWith('./') || !a.laluan.endsWith('/')) salah.push('audio.laluan mesti ./folder/');
+  for (const k of ['volum_sfx', 'volum_muzik'] as const) if (!pecahan(a[k])) salah.push(`audio.${k} 0..1`);
+  for (const nama of NAMA_SFX) {
+    const fail = a.sfx?.[nama];
+    if (!Array.isArray(fail) || fail.length === 0 || !fail.every((f) => typeof f === 'string' && NAMA_FAIL.test(f))) {
+      salah.push(`audio.sfx.${nama} mesti senarai nama fail`);
+    }
+  }
+  if (!Array.isArray(a.kompang_ketuk_ms) || a.kompang_ketuk_ms.length === 0 || !a.kompang_ketuk_ms.every((x) => typeof x === 'number' && x >= 0)) {
+    salah.push('audio.kompang_ketuk_ms mesti senarai ms');
+  }
+  return [...salah, ...semakMuzik(a.muzik)];
+}
+
 /** Returns a list of problems; empty list = valid. Pure, so tests and the loader share it. */
 export function semakConfig(d: unknown): string[] {
   const salah: string[] = [];
@@ -135,7 +207,7 @@ export function semakConfig(d: unknown): string[] {
   if (!c.sentuhan || !nomborPositif(c.sentuhan.swipe_min_px) || !nomborPositif(c.sentuhan.sasaran_min_px)) {
     salah.push('sentuhan tidak sah');
   }
-  salah.push(...semakSeni(c.seni), ...semakTradisi(c.tradisi));
+  salah.push(...semakSeni(c.seni), ...semakTradisi(c.tradisi), ...semakAudio(c.audio));
   for (const waktu of ['pagi', 'senja'] as const) {
     const p = c.palet?.[waktu];
     for (const k of KUNCI_PALET) {

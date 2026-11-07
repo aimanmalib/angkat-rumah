@@ -1,3 +1,5 @@
+import { EnjinAudio } from '../audio/enjin';
+import { bunyiPeralihan } from '../audio/peristiwa';
 import type { ConfigGame } from '../config';
 import { KAMUS, t, tf, type Bahasa } from '../i18n';
 import { saizKanvas, saizPenuh } from '../render/kanvas';
@@ -7,7 +9,7 @@ import { lukisTajuk } from '../render/seni/tajuk';
 import type { Level } from '../rules';
 import { bolehLangkau, jalankan, mulaAliran, padamTolakan, type Aliran, type Skrin } from './aliran';
 import { arahSwipe, perintahKekunci, perintahDariData, type Perintah } from './input';
-import { isiLapisan } from './kad';
+import { isiLapisan, type ButangKad, type Peranti } from './kad';
 import { pasangKad, senaraiKad } from './pilih';
 import { bacaSimpanan, tulisSimpanan, type Stor } from './simpan';
 
@@ -52,8 +54,23 @@ export function mulaPermainan(cfg: ConfigGame, levels: readonly Level[], bahasaM
   const stor = ambilStor();
   const simpanan = bacaSimpanan(stor);
   let bahasa = simpanan.bahasa ?? bahasaMula;
-  let aliran: Aliran = { ...mulaAliran(levels, 0, 'tajuk', { kemajuan: simpanan, kini: Date.now(), langkau: cfg.langkau }), senyap: simpanan.senyap ?? false };
-  const kurangGerak = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let aliran: Aliran = {
+    ...mulaAliran(levels, 0, 'tajuk', { kemajuan: simpanan, kini: Date.now(), langkau: cfg.langkau }),
+    senyap: simpanan.senyap ?? false,
+    kurangGerak: simpanan.kurangGerak ?? null,
+  };
+  const kurangGerakOS = window.matchMedia('(prefers-reduced-motion: reduce)');
+  /** Reduced motion in effect: the setting when chosen, otherwise the OS preference. */
+  const kurang = (): boolean => aliran.kurangGerak ?? kurangGerakOS.matches;
+  /** Fullscreen state for the settings card; `null` where the browser has no fullscreen API (iPhone Safari). */
+  const skrinPenuh = (): boolean | null => (document.fullscreenEnabled ? document.fullscreenElement !== null : null);
+  const peranti = (): Peranti => ({ skrinPenuh: skrinPenuh(), kurangGerak: kurang() });
+  // Audio (PRD §4.5): created inside the first gesture; its state is mirrored on <html> for the e2e check (H7).
+  const enjin = new EnjinAudio(cfg.audio);
+  enjin.onKeadaan = (k) => {
+    document.documentElement.dataset.audio = k;
+  };
+  enjin.setSenyap(aliran.senyap);
   const pandangan: Pandangan = { sorotPusing: false };
   let jelma = { skala: 1, x: 0, y: 0 };
   /** Height of the feast card over the scene, in CSS px, measured when it is shown and kept for the tradition card. */
@@ -61,7 +78,14 @@ export function mulaPermainan(cfg: ConfigGame, levels: readonly Level[], bahasaM
   let pemasaTolak = 0;
 
   function simpan(): void {
-    tulisSimpanan(stor, { versi: 1, selesai: aliran.kemajuan.selesai, dilangkau: aliran.kemajuan.dilangkau, bahasa, senyap: aliran.senyap });
+    tulisSimpanan(stor, {
+      versi: 1,
+      selesai: aliran.kemajuan.selesai,
+      dilangkau: aliran.kemajuan.dilangkau,
+      bahasa,
+      senyap: aliran.senyap,
+      ...(aliran.kurangGerak === null ? {} : { kurangGerak: aliran.kurangGerak }),
+    });
   }
 
   // Labels: every word comes from i18n, so a language switch simply relabels everything.
@@ -128,7 +152,7 @@ export function mulaPermainan(cfg: ConfigGame, levels: readonly Level[], bahasaM
 
   function lukis(masa = performance.now()): void {
     g!.setTransform(jelma.skala, 0, 0, jelma.skala, jelma.x, jelma.y);
-    const gerak = !kurangGerak.matches;
+    const gerak = !kurang();
     if (aliran.skrin === 'tajuk' || aliran.skrin === 'pilih') lukisTajuk(g!, cfg, masa, gerak);
     else if (aliran.skrin === 'kenduri' || aliran.skrin === 'tradisi') lukisKenduri(g!, cfg, masa, gerak, pandangKenduri());
     else lukisPapan(g!, cfg, aliran, pandangan, masa, gerak);
@@ -136,7 +160,7 @@ export function mulaPermainan(cfg: ConfigGame, levels: readonly Level[], bahasaM
 
   // One frame loop for sway, ripples and walking; with reduced motion the scene is still and drawn only on change.
   function bingkai(masa: number): void {
-    if (!kurangGerak.matches && !document.hidden) lukis(masa);
+    if (!kurang() && !document.hidden) lukis(masa);
     requestAnimationFrame(bingkai);
   }
 
@@ -149,11 +173,12 @@ export function mulaPermainan(cfg: ConfigGame, levels: readonly Level[], bahasaM
     lukis();
   }
 
-  function butangLapisan(kunci: string, p: Perintah): HTMLButtonElement {
+  function butangLapisan([kunci, p, ditekan]: ButangKad): HTMLButtonElement {
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'butang';
     b.textContent = t(bahasa, kunci);
+    if (ditekan !== undefined) b.setAttribute('aria-pressed', String(ditekan));
     b.addEventListener('click', () => hantar(p));
     return b;
   }
@@ -169,10 +194,11 @@ export function mulaPermainan(cfg: ConfigGame, levels: readonly Level[], bahasaM
     return li;
   }
 
+  /** Rebuilds the overlay card when the screen changes; the settings card is rebuilt on every change (its toggles show state) keeping focus. */
   function kemasLapisan(sebelum: Skrin): void {
-    const isi = isiLapisan(aliran, bahasa, cfg.tradisi, Date.now());
+    const isi = isiLapisan(aliran, bahasa, cfg.tradisi, Date.now(), peranti());
     lapisan.hidden = !isi;
-    if (!isi || aliran.skrin === sebelum) return;
+    if (!isi || (aliran.skrin === sebelum && aliran.skrin !== 'tetapan')) return;
     lapisan.className = isi.kelas;
     $('#lapisan-tajuk').textContent = isi.tajuk;
     $('#lapisan-teks').textContent = isi.teks;
@@ -181,8 +207,10 @@ export function mulaPermainan(cfg: ConfigGame, levels: readonly Level[], bahasaM
     sumber.replaceChildren(...isi.sumber.map(({ nama, url }) => pautan(nama, url)));
     sumber.hidden = isi.sumber.length === 0;
     const kotak = $('#lapisan-butang');
-    kotak.replaceChildren(...isi.butang.map(([k, p]) => butangLapisan(k, p)));
-    kotak.querySelector('button')?.focus();
+    const lama = [...kotak.querySelectorAll('button')];
+    const fokus = aliran.skrin === sebelum ? Math.max(0, lama.findIndex((b) => b === document.activeElement)) : 0;
+    kotak.replaceChildren(...isi.butang.map(butangLapisan));
+    kotak.querySelectorAll('button')[fokus]?.focus();
     ukurTutup();
   }
 
@@ -197,11 +225,24 @@ export function mulaPermainan(cfg: ConfigGame, levels: readonly Level[], bahasaM
 
   function hantar(p: Perintah): void {
     if (p.jenis === 'skrinPenuh') {
+      enjin.main('butang');
       void (document.fullscreenElement ? document.exitFullscreen?.() : document.documentElement.requestFullscreen?.())?.catch(() => {});
+      return;
+    }
+    if (p.jenis === 'bahasa') {
+      if (p.bahasa === bahasa) return;
+      enjin.main('butang');
+      bahasa = p.bahasa;
+      pasangLabel();
+      kemasHud();
+      kemasLapisan(aliran.skrin);
+      simpan();
       return;
     }
     const sebelum = aliran;
     aliran = jalankan(aliran, p, Date.now());
+    enjin.setSenyap(aliran.senyap);
+    for (const bunyi of bunyiPeralihan(sebelum, aliran, p)) enjin.main(bunyi);
     if (aliran.tolakan && aliran.tolakan !== sebelum.tolakan) {
       status.textContent = t(bahasa, 'status.tolak');
       window.clearTimeout(pemasaTolak);
@@ -211,7 +252,7 @@ export function mulaPermainan(cfg: ConfigGame, levels: readonly Level[], bahasaM
       }, cfg.masa_ms.tolak);
     }
     if (aliran.senyap !== sebelum.senyap) status.textContent = t(bahasa, aliran.senyap ? 'status.senyap' : 'status.bunyi');
-    if (aliran.kemajuan !== sebelum.kemajuan || aliran.senyap !== sebelum.senyap) simpan();
+    if (aliran.kemajuan !== sebelum.kemajuan || aliran.senyap !== sebelum.senyap || aliran.kurangGerak !== sebelum.kurangGerak) simpan();
     if (aliran.skrin === 'main' && sebelum.skrin !== 'main') kanvas.focus({ preventScroll: true });
     if (aliran.skrin !== sebelum.skrin) kemasSkrin();
     if (KELAS_SKRIN[aliran.skrin] !== KELAS_SKRIN[sebelum.skrin]) saiz();
@@ -222,6 +263,9 @@ export function mulaPermainan(cfg: ConfigGame, levels: readonly Level[], bahasaM
   }
 
   // Keyboard. Enter/Space on a focused button is left to the button itself so it is not applied twice.
+  // Every key press and pointer press is a gesture that may create or resume the AudioContext (WebKit, PRD §4.5).
+  window.addEventListener('keydown', () => enjin.buka());
+  window.addEventListener('pointerdown', () => enjin.buka(), { passive: true });
   window.addEventListener('keydown', (e) => {
     const p = perintahKekunci(e);
     if (!p) return;
@@ -247,12 +291,7 @@ export function mulaPermainan(cfg: ConfigGame, levels: readonly Level[], bahasaM
   }
 
   for (const b of document.querySelectorAll<HTMLButtonElement>('[data-bahasa]')) {
-    b.addEventListener('click', () => {
-      bahasa = b.dataset.bahasa as Bahasa;
-      pasangLabel();
-      kemasHud();
-      simpan();
-    });
+    b.addEventListener('click', () => hantar({ jenis: 'bahasa', bahasa: b.dataset.bahasa as Bahasa }));
   }
 
   // D-pad appears once touch or a mouse is used (PRD §3.3); keyboard-only players never see it.
@@ -282,7 +321,9 @@ export function mulaPermainan(cfg: ConfigGame, levels: readonly Level[], bahasaM
 
   kanvas.tabIndex = 0;
   new ResizeObserver(saiz).observe(papan);
-  kurangGerak.addEventListener('change', () => lukis());
+  kurangGerakOS.addEventListener('change', () => lukis());
+  // Fullscreen can change outside the game (Esc, system UI); the settings toggle must show the real state.
+  document.addEventListener('fullscreenchange', () => kemasLapisan(aliran.skrin));
   // The skip (D7) is offered by time as well as by restarts, so it is re-checked every second during play.
   window.setInterval(kemasLangkau, SEMAK_LANGKAU_MS);
   pasangLabel();

@@ -104,6 +104,32 @@
       "#b5523b"
     ]
   },
+  "audio": {
+    "laluan": "./audio/",
+    "volum_sfx": 0.8,
+    "volum_muzik": 0.28,
+    "sfx": {
+      "langkah": ["langkah-1.mp3", "langkah-2.mp3", "langkah-3.mp3"],
+      "pusing": ["pusing-1.mp3", "pusing-2.mp3"],
+      "tolak": ["tolak.mp3"],
+      "pagar": ["pagar.mp3"],
+      "kibar": ["kibar.mp3"],
+      "kompang": ["kompang.mp3"],
+      "butang": ["butang.mp3"],
+      "undo": ["undo.mp3"],
+      "kenduri": ["kenduri.mp3"]
+    },
+    "kompang_ketuk_ms": [0, 190, 380],
+    "muzik": {
+      "tempo_bpm": 100,
+      "bar": 8,
+      "rentak_setiap_bar": 4,
+      "gelung_maks_saat": 20,
+      "benih": 11,
+      "skala": [0, 2, 5, 7, 9],
+      "asas_hz": 220
+    }
+  },
   "tradisi": {
     "repo": "https://github.com/aimanmalib/angkat-rumah",
     "sumber": [
