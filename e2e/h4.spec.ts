@@ -91,7 +91,10 @@ test('kurangkan gerakan: kad menang muncul serta-merta, tanpa tunda animasi', as
   const ralat = kumpulRalat(page);
   await page.addInitScript(() => localStorage.setItem('angkat-rumah', JSON.stringify({ versi: 1, selesai: {}, dilangkau: [], kurangGerak: true })));
   await page.goto('./');
+  // Keys only count once the game has loaded its config and labelled the title (a loaded host takes a while).
+  await expect(page.locator('#b-main')).not.toBeEmpty();
   await page.keyboard.press('Enter');
+  await expect(page.locator('#pilih')).toBeVisible();
   await page.keyboard.press('Enter');
   await expect(page.locator('#hud')).toBeVisible();
   for (let i = 0; i < KANAN_L1; i++) await page.keyboard.press('ArrowRight');
