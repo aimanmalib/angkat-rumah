@@ -24,11 +24,13 @@ semasa runtime, tiada imej AI, tiada lebih 10 level, tiada muat naik itch atau r
 - **P0 hingga P3 ✅ (7 Nov).** Rangka, enjin peraturan + penyelesai, pemapar + input + aliran, pementasan nginx + e2e asap, seni §4.4
   dalam `src/render/seni/` + skrin tajuk. Butiran: sejarah git dan `docs/02-DECISIONS.md` D-1 hingga D-23. **S2 dijawab pemilik 7 Nov
   ("ok, teruskan rupa ini")**: arah visual kekal.
-- **P4a ✅ (7 Nov).** L4 hingga L10 dalam `levels/`, par ditulis `pnpm levels:par` (jumlah 128), setiap syarat §4.6 + jarak kembali ≤ 3
-  hijau dalam `pnpm test` (190 ujian); e2e `level.spec.ts` memainkan 10 level pada par di Chromium (D-25); corak susun atur D-24.
-  **Pementasan masih bundel P3 lama** — potongan hos seterusnya mesti `deploy/deploy.sh` dahulu dan menjalankan
-  `ujian-pelayar.sh pnpm e2e` (WebKit iPhone 13 tiada di sesi cloud). Potongan seterusnya **P4b** (pilih level, Langkau, kad kenduri +
-  tradisi, simpan kemajuan). P10 zip wajib menambah teks OFL (D-20).
+- **P4a ✅ (7 Nov).** L4 hingga L10 dalam `levels/`, par ditulis `pnpm levels:par` (jumlah 128), syarat §4.6 hijau (`pnpm test`); corak D-24.
+- **P4b ✅ (7 Nov, sesi cloud).** Pilih level (10 kad berturutan), Langkau D7 (HUD + jeda, ambang config), simpanan localStorage
+  D14 (kemajuan + bahasa + senyap, try/catch), kad kenduri di atas adegan kenduri baharu (`seni/kenduri.ts`) dan kad tradisi dengan
+  3 sumber + pautan repo dari config `tradisi` (D-26 hingga D-30; 213 ujian vitest, 6 e2e Chromium hijau).
+  **Pementasan masih bundel P3 lama** dan WebKit belum menyentuh P4a/P4b: potongan hos seterusnya mesti `deploy/deploy.sh`,
+  `ujian-pelayar.sh pnpm e2e` (WebKit iPhone 13), dan **menyemak 3 sumber config `tradisi` terhadap FAKTA §8** (D-29; sesi cloud
+  memilihnya melalui carian web). Kemudian **P5** (audio CC0/sintesis, tetapan, pariti + grep literal).
 
 ## Peraturan setiap potongan
 
@@ -58,7 +60,7 @@ semasa runtime, tiada imej AI, tiada lebih 10 level, tiada muat naik itch atau r
 | P2b | [hos] Pementasan D12: DNS `angkatrumah.cdcd.my` (token CF portal akaun utama), `dig +short` dahulu, kontena nginx kecil + router traefik, laluan token 24 aksara (`~/ops/angkat-rumah/pementasan.env` 0600 baris `PEMENTASAN_URL=https://angkatrumah.cdcd.my/<token>/`, TIDAK dalam repo; akar `/` bukan 200; mount FOLDER, bukan fail tunggal), `X-Robots-Tag: noindex`, `Cache-Control: no-store` pada `index.html`; `deploy/deploy.sh`; Playwright `e2e/` asap WebKit iPhone 13 + Chromium (tajuk, L1 menang dengan anak panah ≤ 10 s) | D12, H3, H4 | agen | 10 Nov | URL pementasan 200 + noindex (gerbang); 2 tangkapan (WebKit iPhone 13, desktop) dalam `gambar`; e2e asap lulus | ✅ |
 | P3 | [hos] Arah seni penuh §4.4 dalam `src/render/seni/` (palet + masa hari dari config, rumah, 12 pengusung, objek, bayang, lantai alpha 0.72), skrin tajuk (20 pengusung, baris kamus, Main, bahasa, bunyi), L3 cantik; `docs/REKA.md` (arah + sebab); skil `frontend-design`; deploy pementasan | §4.4, D6, H6 | agen | 11 Nov | tangkapan WebKit iPhone 13 + desktop 1440×900 (tajuk + L3) dalam `gambar`; tiada `filter`/`backdrop-filter` beranimasi. Pelari berhenti selepas ini untuk kad rupa pemilik (S2) | ✅ |
 | P4a | L4 hingga L10 (`levels/*.json`), par oleh `pnpm levels:par`, semua syarat §4.6 + jarak kembali ≤ 3 + jumlah par ≤ 180 dalam `pnpm test` | §4.6, D10 | agen | 14 Nov | `pnpm test` hijau dengan 10/10 level dan syarat setiap level | ✅ |
-| P4b | Pilih level (10 kad berturutan), Langkau (90 s atau 2 mula semula, ambang dalam config), menang level, kad penamat kenduri, kad tradisi dengan 3 sumber FAKTA §8 + pautan repo, simpan kemajuan localStorage (try/catch) | §3.2, §4.3, §4.4, D7, D14, D17 | agen | 15 Nov | vitest Langkau/simpan; teks hanya dalam i18n; tiada nama game lain | ⬜ |
+| P4b | Pilih level (10 kad berturutan), Langkau (90 s atau 2 mula semula, ambang dalam config), menang level, kad penamat kenduri, kad tradisi dengan 3 sumber FAKTA §8 + pautan repo, simpan kemajuan localStorage (try/catch) | §3.2, §4.3, §4.4, D7, D14, D17 | agen | 15 Nov | vitest Langkau/simpan; teks hanya dalam i18n; tiada nama game lain | ✅ |
 | P5 | Audio: SFX CC0 buatan manusia (Kenney/OpenGameArt, muat turun tanpa akaun) atau sintesis Web Audio sebagai sandaran, gelung muzik ≤ 20 s, buka kunci AudioContext pada gerakan pertama, senyap kekal; `CREDITS.md` setiap fail; pariti i18n penuh + ujian grep literal UI; tetapan (bunyi, skrin penuh, bahasa, kurangkan gerakan) | §4.5, H5, H7, D8, D13 | agen | 15 Nov | ujian pariti + grep hijau; ≥ 6 SFX + 1 gelung; `CREDITS.md` lesen + URL setiap fail audio | ⬜ |
 | P6 | [hos] Juice §4.4 (gerak 120 ms, pusing 180 ms + goyang 3°, debu, menang), kurangkan gerakan, prestasi (rAF ≥ 50 fps iPhone 13), e2e penuh H4 (papan kekunci + sentuhan, tiada ralat konsol, skrin penuh/senyap/jeda/bahasa, tiada tatal mendatar, `AudioContext.state === 'running'`) | §4.4, H1, H4, H7, D19 | agen | 16 Nov | 5/5 e2e berturut melalui `ujian-pelayar.sh` (log dalam `ringkasan`); fps diukur; tajuk ≤ 2 s Fast 3G | ⬜ |
 | P7 | [hos] **Gerbang seronok (S3):** deploy versi penuh ke pementasan; SATU `~/bin/notify.sh "<5 baris>" warn` kepada pemilik: URL pementasan, main L1 hingga L5, "balas `batal <nombor kerja ini>` untuk tarik diri; diam hingga 17 Nov = teruskan"; tangkapan dalam `gambar` | §9 P7, S3, §7 | agen | 17 Nov | URL hidup versi penuh (gerbang); notify dihantar (`NOTIFY_KOD_KELUAR=1`, rc 0); baris S3 dalam `docs/02-DECISIONS.md` dengan tarikh | ⬜ |

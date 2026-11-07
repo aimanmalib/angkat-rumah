@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-// Smoke (PELAN P2b): the page loads with its title screen, Enter starts play, no console errors, and level 1 is won with four right arrows
+// Smoke (PELAN P2b, P4b): the page loads with its title screen, Enter opens the level select and Enter again starts play, no console errors, and level 1 is won with four right arrows
 // (par 4, PRD §4.6) in at most 10 s. The on-screen D-pad path is covered too, because the owner plays on an iPhone.
 
 const KANAN_L1 = 4;
@@ -19,6 +19,9 @@ test('tajuk dimuat dan L1 menang dengan anak panah kanan', async ({ page }) => {
   await expect(page).toHaveTitle('Angkat Rumah');
   await expect(page.locator('#tajuk')).toBeVisible();
   await page.keyboard.press('Enter');
+  // Level select (P4b): the current card has focus, so a second Enter starts level 1.
+  await expect(page.locator('#pilih')).toBeVisible();
+  await page.keyboard.press('Enter');
   await expect(page.locator('#hud')).toBeVisible();
   await expect(page.locator('#hud-langkah')).not.toBeEmpty();
   await expect(page.locator('#lapisan')).toBeHidden();
@@ -34,6 +37,7 @@ test('L1 menang dengan butang D-pad skrin', async ({ page }) => {
   const ralat = kumpulRalat(page);
   await page.goto('./');
   await page.locator('#b-main').click();
+  await page.locator('[data-perintah="mainLevel:0"]').click();
   await page.locator('#papan').click();
   const kanan = page.locator('[data-perintah="gerak:kanan"]');
   await expect(kanan).toBeVisible();

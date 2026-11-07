@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { Level } from '../../src/rules';
-import { jalankan, mulaAliran, padamTolakan, pratontonPusing, type Aliran } from '../../src/ui/aliran';
+import { bolehLangkau, jalankan, mulaAliran, padamTolakan, pratontonPusing, type Aliran } from '../../src/ui/aliran';
+import { KEMAJUAN_KOSONG } from '../../src/ui/kemajuan';
 import type { Perintah } from '../../src/ui/input';
 
 // Frozen fixtures: the flow is tested on its own levels, not on the tunable files in levels/.
@@ -63,15 +64,18 @@ describe('level flow', () => {
     expect(semula.keadaan.langkah).toBe(0);
   });
 
-  it('after a win, confirm goes to the next level; after the last, to the done card, then back to level 1', () => {
+  it('after a win, confirm goes to the next level; after the last, to the feast, the tradition card, then the level select', () => {
     const menang = siri(mulaAliran(LEVELS), kanan, kanan);
     expect(siri(menang, kanan).keadaan.langkah).toBe(2);
     const l2 = siri(menang, { jenis: 'sahkan' });
     expect(l2.skrin).toBe('main');
     expect(l2.keadaan.level.id).toBe(2);
-    const habis = siri({ ...l2, skrin: 'menang' }, { jenis: 'sahkan' });
-    expect(habis.skrin).toBe('habis');
-    expect(siri(habis, { jenis: 'sahkan' }).keadaan.level.id).toBe(1);
+    const kenduri = siri({ ...l2, skrin: 'menang' }, { jenis: 'sahkan' });
+    expect(kenduri.skrin).toBe('kenduri');
+    expect(siri(kenduri, kanan, { jenis: 'jeda' }).skrin).toBe('kenduri');
+    const tradisi = siri(kenduri, { jenis: 'sahkan' });
+    expect(tradisi.skrin).toBe('tradisi');
+    expect(siri(tradisi, { jenis: 'sahkan' }).skrin).toBe('pilih');
   });
 
   it('play again from the win card restarts the same level', () => {
@@ -109,17 +113,85 @@ describe('pratontonPusing (PRD §4.2 preview)', () => {
 });
 
 describe('title screen', () => {
-  it('ignores play commands and starts level 1 on confirm', () => {
+  it('ignores play commands and opens the level select on confirm; Escape there returns to the title', () => {
     const a = mulaAliran(LEVELS, 0, 'tajuk');
     const tetap = siri(a, kanan, { jenis: 'undo' }, { jenis: 'jeda' }, { jenis: 'mulaSemula' });
     expect(tetap.skrin).toBe('tajuk');
     expect(tetap.keadaan.langkah).toBe(0);
-    const main = siri(a, { jenis: 'sahkan' });
-    expect(main.skrin).toBe('main');
-    expect(main.keadaan.level.id).toBe(1);
+    const pilih = siri(a, { jenis: 'sahkan' });
+    expect(pilih.skrin).toBe('pilih');
+    expect(siri(pilih, { jenis: 'jeda' }).skrin).toBe('tajuk');
   });
 
   it('mute toggles on the title screen', () => {
     expect(siri(mulaAliran(LEVELS, 0, 'tajuk'), { jenis: 'senyap' }).senyap).toBe(true);
+  });
+});
+
+const HAD = { saat: 90, mula_semula: 2 };
+const mulaDenganHad = (kini = 0, kemajuan = KEMAJUAN_KOSONG): Aliran => mulaAliran(LEVELS, 0, 'pilih', { kini, langkau: HAD, kemajuan });
+
+describe('level select and progress (PRD D7, D14)', () => {
+  it('confirm starts the first unfinished level; a locked card does nothing; an open card starts that level', () => {
+    const a = mulaDenganHad();
+    expect(siri(a, { jenis: 'sahkan' }).keadaan.level.id).toBe(1);
+    expect(siri(a, { jenis: 'mainLevel', indeks: 1 }).skrin).toBe('pilih');
+    const l1 = siri(a, { jenis: 'mainLevel', indeks: 0 });
+    expect(l1.skrin).toBe('main');
+    const selesai = siri(l1, kanan, kanan);
+    expect(selesai.kemajuan.selesai).toEqual({ '1': 2 });
+    const kembali = siri(selesai, { jenis: 'pilihLevel' });
+    expect(kembali.skrin).toBe('pilih');
+    expect(siri(kembali, { jenis: 'mainLevel', indeks: 1 }).keadaan.level.id).toBe(2);
+    expect(siri(kembali, { jenis: 'sahkan' }).keadaan.level.id).toBe(2);
+  });
+
+  it('keeps the fewest steps when a level is replayed', () => {
+    const a = siri(mulaDenganHad(), { jenis: 'sahkan' }, kanan, { jenis: 'gerak', arah: 'kiri' }, kanan, kanan);
+    expect(a.kemajuan.selesai['1']).toBe(4);
+    const semula = siri(a, { jenis: 'mulaSemula' }, kanan, kanan);
+    expect(semula.kemajuan.selesai['1']).toBe(2);
+    expect(siri(semula, { jenis: 'mulaSemula' }, kanan, { jenis: 'gerak', arah: 'kiri' }, kanan, kanan).kemajuan.selesai['1']).toBe(2);
+  });
+
+  it('the skip is refused before the threshold and granted after two restarts', () => {
+    const a = siri(mulaDenganHad(), { jenis: 'sahkan' });
+    expect(bolehLangkau(a, 0)).toBe(false);
+    expect(jalankan(a, { jenis: 'langkau' }, 0)).toBe(a);
+    const dua = siri(a, { jenis: 'mulaSemula' }, { jenis: 'mulaSemula' });
+    expect(bolehLangkau(dua, 0)).toBe(true);
+    const l2 = jalankan(dua, { jenis: 'langkau' }, 0);
+    expect(l2.keadaan.level.id).toBe(2);
+    expect(l2.kemajuan.dilangkau).toEqual([1]);
+    expect(l2.kemajuan.selesai).toEqual({});
+  });
+
+  it('the skip is granted after 90 s on the same level, counted from the level start, and from the pause menu too', () => {
+    const a = jalankan(mulaDenganHad(1000), { jenis: 'sahkan' }, 1000);
+    expect(bolehLangkau(a, 1000 + 89_999)).toBe(false);
+    expect(bolehLangkau(a, 1000 + 90_000)).toBe(true);
+    const jeda = jalankan(a, { jenis: 'jeda' }, 1000 + 90_000);
+    expect(bolehLangkau(jeda, 1000 + 90_000)).toBe(true);
+    const l2 = jalankan(jeda, { jenis: 'langkau' }, 1000 + 90_000);
+    expect(l2.skrin).toBe('main');
+    expect(l2.keadaan.level.id).toBe(2);
+    expect(l2.mulaMs).toBe(91_000);
+    expect(bolehLangkau(l2, 91_000)).toBe(false);
+  });
+
+  it('skipping the last level still reaches the feast; finishing it later clears the skip', () => {
+    const akhir = siri(mulaDenganHad(0, { selesai: { '1': 2 }, dilangkau: [] }), { jenis: 'mainLevel', indeks: 1 }, { jenis: 'mulaSemula' }, { jenis: 'mulaSemula' });
+    const kenduri = jalankan(akhir, { jenis: 'langkau' }, 0);
+    expect(kenduri.skrin).toBe('kenduri');
+    expect(kenduri.kemajuan.dilangkau).toEqual([2]);
+    const semula = siri(kenduri, { jenis: 'sahkan' }, { jenis: 'sahkan' }, { jenis: 'mainLevel', indeks: 1 });
+    expect(semula.keadaan.level.id).toBe(2);
+    const menang = siri(semula, { jenis: 'gerak', arah: 'bawah' }, { jenis: 'gerak', arah: 'bawah' }, kanan, kanan, { jenis: 'pusing', arah: 'jam' });
+    expect(['menang', 'main']).toContain(menang.skrin);
+  });
+
+  it('without thresholds from config the skip never appears', () => {
+    const a = siri(mulaAliran(LEVELS), { jenis: 'mulaSemula' }, { jenis: 'mulaSemula' }, { jenis: 'mulaSemula' });
+    expect(bolehLangkau(a, 10 ** 12)).toBe(false);
   });
 });

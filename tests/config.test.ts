@@ -46,3 +46,20 @@ describe('semakConfig refusal time and art values', () => {
     expect(semakConfig(rosak).join()).toMatch(/seni tiada/);
   });
 });
+
+describe('semakConfig tradition sources (D17)', () => {
+  it('needs three https sources and an https repository link', () => {
+    const rosak = structuredClone(configFail) as { tradisi: { repo: string; sumber: { id: string; nama: string; url: string }[] } };
+    rosak.tradisi.sumber.pop();
+    rosak.tradisi.repo = 'http://example.test';
+    const s = semakConfig(rosak).join();
+    expect(s).toMatch(/tradisi\.sumber mesti 3/);
+    expect(s).toMatch(/tradisi\.repo/);
+    const kosong = structuredClone(configFail) as { tradisi?: unknown };
+    delete kosong.tradisi;
+    expect(semakConfig(kosong).join()).toMatch(/tradisi tiada/);
+    const url = structuredClone(configFail) as { tradisi: { sumber: { url: string }[] } };
+    url.tradisi.sumber[1]!.url = 'ftp://x';
+    expect(semakConfig(url).join()).toMatch(/tradisi\.sumber\[1\]/);
+  });
+});

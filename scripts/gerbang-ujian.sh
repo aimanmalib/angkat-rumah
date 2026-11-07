@@ -30,8 +30,14 @@ echo "dist = $saiz bait (had $had)"
 [ "$saiz" -le "$had" ] || gagal "dist/ $saiz bait melebihi had $had"
 
 langkah "tiada URL luar dalam dist (D18)"
-# XML namespaces are identifiers, not network requests.
-luar=$(grep -rEoh 'https?://[^"'"'"' )>]+' dist | grep -vE '^https?://www\.w3\.org/' | sort -u || true)
+# XML namespaces are identifiers, not network requests. The only other links allowed are the tradition card's cited
+# sources and the repository link, exactly as listed in public/config/game.json `tradisi` (PRD D17); they are clicked by
+# the player, never fetched by the game. Anything else in dist/ (fonts, CDNs, analytics, licence texts) still fails.
+dibenarkan=$(node -e '
+const t = JSON.parse(require("fs").readFileSync("public/config/game.json", "utf8")).tradisi;
+console.log([t.repo, ...t.sumber.map((s) => s.url)].join("\n"));
+')
+luar=$(grep -rEoh 'https?://[^"'"'"' )>]+' dist | grep -vE '^https?://www\.w3\.org/' | sort -u | grep -vxF -f <(printf '%s\n' "$dibenarkan") || true)
 [ -z "$luar" ] || gagal "URL luar dalam dist: $luar"
 
 langkah "pariti i18n"

@@ -12,7 +12,8 @@ Langkah seterusnya: `NEXT.md`.
 - `src/rules/` tulen: tiada DOM, tiada `window`. Par level ditulis `pnpm levels:par`, bukan tangan.
 - Seni arah PRD §4.4 hanya dalam `src/render/seni/`, dicipta pertama kali dalam P3 (pintu rupa pemilik). Sebelum itu, lukisan kelabu
   di `src/render/`.
-- Tiada rangkaian semasa runtime (D18): tiada CDN, fon luar, analitik, LLM. `fetch` hanya laluan relatif dalam bundel.
+- Tiada rangkaian semasa runtime (D18): tiada CDN, fon luar, analitik, LLM. `fetch` hanya laluan relatif dalam bundel. Satu-satunya
+  pautan luar = kad tradisi, disenaraikan dalam config `tradisi` (gerbang membenarkan tepat senarai itu, D-29).
 - `vite.config.ts` `base: './'` (zip itch + laluan token pementasan). `dist/` paling besar `had_dist_bait` dalam config (1.5 MB).
 - Imej dalam repo hanya keluaran `pnpm shots` dalam `docs/media/`. Seni ialah kod.
 - Komit kecil (paling banyak 1,500 baris tambah, lockfile dikecualikan); jangan squash (sejarah = bukti jam).

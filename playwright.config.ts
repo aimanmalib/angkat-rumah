@@ -22,6 +22,14 @@ export default defineConfig({
       },
   projects: [
     { name: 'webkit-iphone13', use: { ...devices['iPhone 13'] } },
-    { name: 'chromium-desktop', use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 900 } } },
+    {
+      name: 'chromium-desktop',
+      use: {
+        ...devices['Desktop Chrome'],
+        viewport: { width: 1440, height: 900 },
+        // A cloud session has one preinstalled Chromium of another build; the host leaves this unset and uses Playwright's own.
+        ...(process.env.E2E_CHROMIUM ? { launchOptions: { executablePath: process.env.E2E_CHROMIUM } } : {}),
+      },
+    },
   ],
 });

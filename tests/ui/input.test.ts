@@ -61,11 +61,17 @@ describe('perintahDariData', () => {
     expect(perintahDariData('undo')).toEqual({ jenis: 'undo' });
     expect(perintahDariData('jeda')).toEqual({ jenis: 'jeda' });
     expect(perintahDariData('sahkan')).toEqual({ jenis: 'sahkan' });
+    expect(perintahDariData('langkau')).toEqual({ jenis: 'langkau' });
+    expect(perintahDariData('pilihLevel')).toEqual({ jenis: 'pilihLevel' });
+    expect(perintahDariData('mainLevel:7')).toEqual({ jenis: 'mainLevel', indeks: 7 });
   });
 
   it('rejects malformed values', () => {
     expect(perintahDariData('gerak:serong')).toBeNull();
     expect(perintahDariData('undo:x')).toBeNull();
     expect(perintahDariData('terbang')).toBeNull();
+    expect(perintahDariData('mainLevel')).toBeNull();
+    expect(perintahDariData('mainLevel:x')).toBeNull();
+    expect(perintahDariData('')).toBeNull();
   });
 });

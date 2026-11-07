@@ -62,6 +62,7 @@ test('tajuk dan L3 dalam arah seni', async ({ page }, info) => {
   await page.locator('[data-bahasa="en"]').click();
 
   await page.locator('#b-main').click();
+  await page.locator('[data-perintah="mainLevel:0"]').click();
   await expect(page.locator('#hud')).toBeVisible();
   await papanBerpusatTanpaTajuk(page);
   for (const id of [1, 2]) {
@@ -87,8 +88,13 @@ test('tajuk pada 320 px dan landskap telefon tidak melimpah', async ({ page }, i
     const kotak = await page.locator('#b-main').boundingBox();
     expect(kotak && kotak.y + kotak.height).toBeLessThanOrEqual(vp.height);
     await tangkap(page, `tajuk-${vp.width}x${vp.height}`, info.project.name);
-    // Into play at the same size: title buttons gone, board centred (320 px portrait is the narrow-portrait CSS branch).
+    // Level select at the same size must not overflow either, then into play: title buttons gone, board centred
+    // (320 px portrait is the narrow-portrait CSS branch).
     await page.locator('#b-main').click();
+    await expect(page.locator('#pilih')).toBeVisible();
+    await tiadaLimpahan(page);
+    await tangkap(page, `pilih-${vp.width}x${vp.height}`, info.project.name);
+    await page.locator('[data-perintah="mainLevel:0"]').click();
     await expect(page.locator('#hud')).toBeVisible();
     await tiadaLimpahan(page);
     await papanBerpusatTanpaTajuk(page);
