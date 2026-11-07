@@ -1,5 +1,6 @@
 import type { Grid, Koordinat } from '../../rules';
 import { petakDi } from '../../rules';
+import { lapisanTetap } from '../lapisan';
 import { ayun, type Konteks } from './konteks';
 import { alfa, campur, rawak, teduh } from './warna';
 
@@ -9,7 +10,12 @@ const AIR = new Set(['~', '=']);
 
 /** Paddy field filling the whole canvas: rows of thin lines, with dikes every few tiles. */
 export function lukisSawah(k: Konteks, lebar: number, tinggi: number, o: Koordinat): void {
-  const { g, p, s } = k;
+  const kunci = `${k.p.sawah}${k.p.tanah}|${lebar}x${tinggi}|${o.x},${o.y}`;
+  lapisanTetap(k.g, 'sawah', kunci, (g) => sawah(g, k, lebar, tinggi, o));
+}
+
+function sawah(g: CanvasRenderingContext2D, k: Konteks, lebar: number, tinggi: number, o: Koordinat): void {
+  const { p, s } = k;
   g.fillStyle = teduh(p.sawah, 0.12);
   g.fillRect(0, 0, lebar, tinggi);
   // Rows of young paddy: short dashes so the field reads as planted, not striped.
@@ -146,11 +152,13 @@ export function lukisLantaiGrid(k: Konteks, grid: Grid, o: Koordinat): void {
 /** Time-of-day light over the finished scene: a sky-coloured rim, and a dusk wash that deepens after the lamps come on. */
 export function lukisCahaya(k: Konteks, lebar: number, tinggi: number): void {
   const { g, p, masa, cfg } = k;
-  const r = g.createRadialGradient(lebar / 2, tinggi * 0.45, tinggi * 0.35, lebar / 2, tinggi / 2, lebar * 0.62);
-  r.addColorStop(0, alfa(p.langit, 0));
-  r.addColorStop(1, alfa(p.langit, 0.16 + masa * 0.16));
-  g.fillStyle = r;
-  g.fillRect(0, 0, lebar, tinggi);
+  lapisanTetap(g, 'cahaya', `${p.langit}|${masa}|${lebar}x${tinggi}`, (c) => {
+    const r = c.createRadialGradient(lebar / 2, tinggi * 0.45, tinggi * 0.35, lebar / 2, tinggi / 2, lebar * 0.62);
+    r.addColorStop(0, alfa(p.langit, 0));
+    r.addColorStop(1, alfa(p.langit, 0.16 + masa * 0.16));
+    c.fillStyle = r;
+    c.fillRect(0, 0, lebar, tinggi);
+  });
   if (masa > 0.5) {
     g.save();
     g.globalCompositeOperation = 'multiply';
