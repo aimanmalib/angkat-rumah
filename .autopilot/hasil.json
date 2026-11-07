@@ -1,11 +1,21 @@
 {
   "status": "SIAP",
   "potongan": "P4a: L4 hingga L10",
-  "komit": [],
+  "komit": [
+    "9e44b8671b8fe4c5172d020d35a672b695fcb792"
+  ],
   "deploy": [],
   "ringkasan": "Tujuh level baharu (L4 hingga L10) siap, jadi permainan kini ada kesemua 10 level: selekoh sempit, titi sungai, pagar dan pusing, dua anak sungai, labirin pagar, lorong berliku dan tapak terakhir. Setiap level disahkan alat penyelesai mengikut syarat PRD (par dalam julat, mekanik wajib, tiada jalan mati jauh) dan dimainkan hingga tamat secara automatik dalam pelayar. Pementasan di telefon belum dikemas kini; itu potongan hos seterusnya.",
   "sebab": "",
-  "gambar": ["p4a-l4-chromium-desktop.png", "p4a-l5-chromium-desktop.png", "p4a-l6-chromium-desktop.png", "p4a-l7-chromium-desktop.png", "p4a-l8-chromium-desktop.png", "p4a-l9-chromium-desktop.png", "p4a-l10-chromium-desktop.png"],
+  "gambar": [
+    "p4a-l4-chromium-desktop.png",
+    "p4a-l5-chromium-desktop.png",
+    "p4a-l6-chromium-desktop.png",
+    "p4a-l7-chromium-desktop.png",
+    "p4a-l8-chromium-desktop.png",
+    "p4a-l9-chromium-desktop.png",
+    "p4a-l10-chromium-desktop.png"
+  ],
   "pilihan": [],
   "perlu_pemilik": "",
   "lalai": ""
