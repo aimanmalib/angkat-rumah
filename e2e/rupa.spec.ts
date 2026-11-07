@@ -8,10 +8,19 @@ import { bacaLevel, kunciPar } from './jalan';
 
 const folder = process.env.AUTOPILOT_BUKTI_DIR ?? 'test-results/rupa';
 
+// Playwright's WebKit screenshot injects its own stylesheet, which the staging CSP (D-15) refuses and logs. Console errors are
+// ignored only while a screenshot is being taken; everything the game itself logs still fails the test.
+let dalamTangkapan = false;
+
 async function tangkap(page: Page, nama: string, projek: string): Promise<void> {
   mkdirSync(folder, { recursive: true });
   await page.waitForTimeout(400);
-  await page.screenshot({ path: join(folder, `p3-${nama}-${projek}.png`) });
+  dalamTangkapan = true;
+  try {
+    await page.screenshot({ path: join(folder, `p3-${nama}-${projek}.png`), caret: 'initial' });
+  } finally {
+    dalamTangkapan = false;
+  }
 }
 
 async function tiadaLimpahan(page: Page): Promise<void> {
@@ -21,7 +30,7 @@ async function tiadaLimpahan(page: Page): Promise<void> {
 
 test('tajuk dan L3 dalam arah seni', async ({ page }, info) => {
   const ralat: string[] = [];
-  page.on('console', (m) => m.type() === 'error' && ralat.push(m.text()));
+  page.on('console', (m) => m.type() === 'error' && !dalamTangkapan && ralat.push(m.text()));
   page.on('pageerror', (e) => ralat.push(e.message));
   await page.goto('./');
   await expect(page.locator('#tajuk-nama')).toHaveText('Angkat Rumah');

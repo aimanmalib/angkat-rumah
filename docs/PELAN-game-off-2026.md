@@ -21,29 +21,15 @@ semasa runtime, tiada imej AI, tiada lebih 10 level, tiada muat naik itch atau r
 
 (Pembina: GANTI blok ini setiap potongan; jangan tambah blok bertarikh.)
 
-- **P0 ✅ (7 Nov).** Rangka Vite 8 + TS 6.0 + pnpm 12 + vitest + ESLint, `scripts/gerbang-ujian.sh`, boot kanvas kelabu memuat config
-  dan i18n, README/CLAUDE/NEXT/02-DECISIONS (D-1 hingga D-5), entri hackathon `masuk`, Depot CI hijau (job `pfsjtn04df`).
-- **P1 ✅ (7 Nov).** `src/rules/` tulen: `jenis` (petak, tapak, level), `grid`, `tapak` (8 petak, kaki hujung, gerak, pusing sekitar
-  pusat), `sah` (semakTapak + petak salah untuk pratonton merah; peraturan boleh dimatikan untuk penyelesai), `keadaan` (tak berubah:
-  cubaGerak/cubaPusing/undo/mulaSemula/sudahMenang), `level` (semakLevel: format §4.1, jangkar S/G sepadan mula/sasaran),
-  `penyelesai` (BFS: par, bilangan penyelesaian par, arah sah dari mula, boleh-tanpa {lantai atas rendah, pusing, titi}, jarak kembali).
-  `tools/selesai.ts` melalui `tsx` (`pnpm levels:par` menulis par; `pnpm levels:semak` dalam gerbang). `levels/01-gerak-lurus.json`
-  (par 4, satu arah), `02-melintasi-pagar.json` (par 5, wajib straddle), `03-lencong.json` (par 9, ayam di bawah lantai wajib);
-  jarak kembali ≤ 3 ketiga-tiga. `tests/levels.test.ts` memegang jadual syarat §4.6 untuk L1 hingga L10 (D10). 98 ujian (66 peraturan).
-- **P2a ✅ (7 Nov).** `src/ui/input.ts` (anak panah/WASD, Q/E, Z, R, Esc, M, F, Enter/Space; Shift tidak diikat; swipe ≥ 24 px),
-  `src/ui/aliran.ts` (penurun tulen: main/jeda/menang/habis, tolakan merah, pratonton pusing), `src/ui/levels.ts` (`import.meta.glob`
-  + `semakLevel`), `src/render/papan.ts` (kelabu, `palet_kelabu` config, letterbox 16:9 + DPR), `src/ui/skrin.ts` (HUD, butang DOM
-  44 px, D-pad bila sentuhan/tetikus dipakai, susun atur potret/landskap/320 px). L1 hingga L3 boleh dimain hingga kad "habis".
-  128 ujian. Semakan Chromium 1440, iPhone 13 potret/landskap, 320 px: tiada limpahan, butang ≥ 44 px, tiada ralat konsol.
-  Pilih level, tetapan dan Langkau = P4b/P5.
-
-- **P2b ✅ (7 Nov).** Pementasan hidup: rekod DNS `angkatrumah` (A oren, zon `cdcd.my`), kontena `angkat-rumah` (`nginx:1.27-alpine`,
-  read-only, mount FOLDER `~/ops/angkat-rumah/{nginx,keluaran}`), router traefik `angkatrumah.yaml` (compress + http→https).
-  `deploy/deploy.sh` (`--rollback`, `--status`): bina dari `git archive HEAD`, keluaran per tag + pautan `semasa`/`sebelum`, token
-  24 aksara hanya dalam `~/ops/angkat-rumah/pementasan.env` (0600). Laluan token 200, akar dan laluan lain 404, `noindex` +
-  `no-referrer` + CSP `self` pada semua, `no-store, no-transform` (aset bercincang `immutable`), tiada beacon CF, gzip/br.
-  e2e asap `pnpm e2e` (WebKit iPhone 13 + Chromium 1440): tajuk, tiada ralat konsol, L1 menang dengan 4 × kanan dan dengan D-pad;
-  4/4 lulus pada `vite preview` dan pada pementasan (`E2E_URL`). D-14 hingga D-16. Potongan seterusnya: **P3** [hos] (seni §4.4).
+- **P0 hingga P2b ✅ (7 Nov).** Rangka, enjin peraturan + penyelesai (L1 hingga L3), pemapar + input + aliran, pementasan nginx
+  + e2e asap. Butiran: sejarah git dan `docs/02-DECISIONS.md` D-1 hingga D-16.
+- **P3 ✅ (7 Nov).** Seni §4.4 dalam `src/render/seni/` (folder baharu): palet masa hari dari config, sawah, air beriak, titi,
+  kelapa, tiang + wayar, rumah jiran, pagar buluh, semak, ayam berkibar, batu alas emas di kedudukan tiang, rumah panggung (atap
+  silang gunting pada `lantai_alpha`, lajur kaki terbuka, serambi berlampu, 12 pengusung pelbagai). Skrin tajuk: adegan senja
+  20 pengusung + lampion (mod cover), Young Serif (OFL) dibundel, Main, togol EN/BM, bunyi. Pemapar kelabu dibuang (D-17).
+  `docs/REKA.md` (arah + sebab). Dideploy ke pementasan; e2e 8/8 (asap + `rupa.spec`) pada `vite preview` dan salinan hidup.
+  Tangkapan bukti tajuk + L3 (WebKit iPhone 13, 1440×900, 320 px, landskap). **Menunggu kad rupa pemilik (S2)**; potongan
+  seterusnya **P4a** (L4 hingga L10). P10 zip wajib menambah teks OFL (D-20).
 
 ## Peraturan setiap potongan
 
@@ -71,7 +57,7 @@ semasa runtime, tiada imej AI, tiada lebih 10 level, tiada muat naik itch atau r
 | P1 | Enjin peraturan tulen `src/rules/` (keadaan, gerak, pusing, sah, menang, undo) + penyelesai BFS `tools/selesai.ts` (par, bilangan penyelesaian par, "boleh selesai tanpa X", jarak kembali ke laluan par) + `pnpm levels:par` + format level + L1 hingga L3 draf | §4.1, §4.2, §4.6, H2, H3 | agen | 9 Nov | `pnpm test` ≥ 40 ujian peraturan; syarat L1 (par ≤ 5, satu arah sah), L2 (gagal tanpa lantai atas `f`), L3 lulus dalam test; par ditulis alat |✅ |
 | P2a | Pemapar kelabu Canvas 2D (960×540, letterbox, DPR) di `src/render/` (BUKAN `seni/`), input papan kekunci + sentuhan + tetikus (§4.3, Shift tidak diikat), HUD, jeda, aliran level L1 hingga L3, pratonton pusing merah/putus, `touch-action: none`, petunjuk L1/L2 melalui i18n | §3.2–3.3, §4.3, D4 | agen | 10 Nov | vitest input/aliran hijau; `pnpm build` dalam had | ✅ |
 | P2b | [hos] Pementasan D12: DNS `angkatrumah.cdcd.my` (token CF portal akaun utama), `dig +short` dahulu, kontena nginx kecil + router traefik, laluan token 24 aksara (`~/ops/angkat-rumah/pementasan.env` 0600 baris `PEMENTASAN_URL=https://angkatrumah.cdcd.my/<token>/`, TIDAK dalam repo; akar `/` bukan 200; mount FOLDER, bukan fail tunggal), `X-Robots-Tag: noindex`, `Cache-Control: no-store` pada `index.html`; `deploy/deploy.sh`; Playwright `e2e/` asap WebKit iPhone 13 + Chromium (tajuk, L1 menang dengan anak panah ≤ 10 s) | D12, H3, H4 | agen | 10 Nov | URL pementasan 200 + noindex (gerbang); 2 tangkapan (WebKit iPhone 13, desktop) dalam `gambar`; e2e asap lulus | ✅ |
-| P3 | [hos] Arah seni penuh §4.4 dalam `src/render/seni/` (palet + masa hari dari config, rumah, 12 pengusung, objek, bayang, lantai alpha 0.72), skrin tajuk (20 pengusung, baris kamus, Main, bahasa, bunyi), L3 cantik; `docs/REKA.md` (arah + sebab); skil `frontend-design`; deploy pementasan | §4.4, D6, H6 | agen | 11 Nov | tangkapan WebKit iPhone 13 + desktop 1440×900 (tajuk + L3) dalam `gambar`; tiada `filter`/`backdrop-filter` beranimasi. Pelari berhenti selepas ini untuk kad rupa pemilik (S2) | ⬜ |
+| P3 | [hos] Arah seni penuh §4.4 dalam `src/render/seni/` (palet + masa hari dari config, rumah, 12 pengusung, objek, bayang, lantai alpha 0.72), skrin tajuk (20 pengusung, baris kamus, Main, bahasa, bunyi), L3 cantik; `docs/REKA.md` (arah + sebab); skil `frontend-design`; deploy pementasan | §4.4, D6, H6 | agen | 11 Nov | tangkapan WebKit iPhone 13 + desktop 1440×900 (tajuk + L3) dalam `gambar`; tiada `filter`/`backdrop-filter` beranimasi. Pelari berhenti selepas ini untuk kad rupa pemilik (S2) | ✅ |
 | P4a | L4 hingga L10 (`levels/*.json`), par oleh `pnpm levels:par`, semua syarat §4.6 + jarak kembali ≤ 3 + jumlah par ≤ 180 dalam `pnpm test` | §4.6, D10 | agen | 14 Nov | `pnpm test` hijau dengan 10/10 level dan syarat setiap level | ⬜ |
 | P4b | Pilih level (10 kad berturutan), Langkau (90 s atau 2 mula semula, ambang dalam config), menang level, kad penamat kenduri, kad tradisi dengan 3 sumber FAKTA §8 + pautan repo, simpan kemajuan localStorage (try/catch) | §3.2, §4.3, §4.4, D7, D14, D17 | agen | 15 Nov | vitest Langkau/simpan; teks hanya dalam i18n; tiada nama game lain | ⬜ |
 | P5 | Audio: SFX CC0 buatan manusia (Kenney/OpenGameArt, muat turun tanpa akaun) atau sintesis Web Audio sebagai sandaran, gelung muzik ≤ 20 s, buka kunci AudioContext pada gerakan pertama, senyap kekal; `CREDITS.md` setiap fail; pariti i18n penuh + ujian grep literal UI; tetapan (bunyi, skrin penuh, bahasa, kurangkan gerakan) | §4.5, H5, H7, D8, D13 | agen | 15 Nov | ujian pariti + grep hijau; ≥ 6 SFX + 1 gelung; `CREDITS.md` lesen + URL setiap fail audio | ⬜ |
