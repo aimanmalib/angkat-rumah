@@ -1,0 +1,33 @@
+{
+  "folder": "docs/media",
+  "kulit": { "fail": "cover-630x500.png", "lebar": 630, "tinggi": 500 },
+  "tangkapan": {
+    "lebar": 1280,
+    "tinggi": 720,
+    "tunggu_ms": 600,
+    "tunggu_menang_ms": 1600,
+    "fail": {
+      "tajuk": "shot-1-title.png",
+      "tengah": "shot-2-level-6.png",
+      "menang": "shot-3-level-won.png",
+      "akhir": "shot-4-level-10.png",
+      "kenduri": "shot-5-feast.png"
+    },
+    "level_tengah": 6,
+    "level_menang": 7
+  },
+  "gif": {
+    "fail": "angkat-rumah.gif",
+    "level": 6,
+    "jeda_kunci_ms": 520,
+    "tunggu_awal_ms": 900,
+    "tunggu_akhir_ms": 3400,
+    "saat": 10,
+    "had_bait": 3000000,
+    "cubaan": [
+      { "lebar": 640, "fps": 15 },
+      { "lebar": 560, "fps": 12 },
+      { "lebar": 480, "fps": 10 }
+    ]
+  }
+}

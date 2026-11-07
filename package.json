@@ -19,7 +19,8 @@
     "test": "vitest run",
     "gerbang": "bash scripts/gerbang-ujian.sh",
     "levels:par": "tsx tools/selesai.ts --tulis",
-    "levels:semak": "tsx tools/selesai.ts --semak"
+    "levels:semak": "tsx tools/selesai.ts --semak",
+    "shots": "playwright test -c tools/shots/playwright.config.ts"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
