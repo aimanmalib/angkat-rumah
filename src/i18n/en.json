@@ -8,5 +8,8 @@
   "petunjuk.l1": "Arrow keys lift the house",
   "petunjuk.l2": "Low fences pass under the floor, not under the legs",
   "petunjuk.l4": "Q and E to rotate",
-  "petunjuk.l5": "Legs need a footbridge; the floor does not"
+  "petunjuk.l5": "Legs need a footbridge; the floor does not",
+  "level.1.nama": "Straight ahead",
+  "level.2.nama": "Over the fence",
+  "level.3.nama": "Round the coconut grove"
 }

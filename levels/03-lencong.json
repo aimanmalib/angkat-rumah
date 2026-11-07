@@ -1,0 +1,28 @@
+{
+  "id": 3,
+  "nama_kunci": "level.3.nama",
+  "baris": [
+    "P....T...T.P",
+    "...........b",
+    ".S.........T",
+    "..........Pb",
+    "P..PP...c..P",
+    "...P.......b",
+    ".H..HHG...PT",
+    ".H..HH.....b",
+    "P.....c....P"
+  ],
+  "mula": {
+    "x": 1,
+    "y": 2,
+    "orientasi": "mendatar"
+  },
+  "sasaran": {
+    "x": 6,
+    "y": 6,
+    "orientasi": "mendatar"
+  },
+  "par": 9,
+  "konsep": "lencong",
+  "masa_hari": 0.2
+}

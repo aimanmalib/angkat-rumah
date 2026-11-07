@@ -1,0 +1,109 @@
+import { readFileSync, readdirSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import en from '../src/i18n/en.json';
+import ms from '../src/i18n/ms.json';
+import { laporLevel, semakLevel, type LaporanLevel, type Level } from '../src/rules';
+
+/**
+ * PRD D10: the solver is part of `pnpm test`, with the gate for every level from PRD §4.6.
+ * A level that fails a gate is redesigned, never the gate loosened.
+ */
+const FOLDER = new URL('../levels/', import.meta.url);
+const CONFIG = JSON.parse(readFileSync(new URL('../public/config/game.json', import.meta.url), 'utf8')) as {
+  grid: { lajur_maks: number; baris_maks: number };
+  penyelesai: { had_keadaan: number };
+};
+
+const fail = readdirSync(FOLDER)
+  .filter((f) => /^\d\d-.*\.json$/.test(f))
+  .sort();
+const levels = fail.map((f) => JSON.parse(readFileSync(new URL(f, FOLDER), 'utf8')) as Level);
+const laporan = new Map(levels.map((l) => [l.id, laporLevel(l, CONFIG.penyelesai.had_keadaan)]));
+
+interface Syarat {
+  konsep: Level['konsep'];
+  masa_hari: number;
+  /** [min, max] par. */
+  par: [number, number];
+  /** Rules the level must need (solver says unsolvable without them). */
+  perlu?: (keyof LaporanLevel['bolehTanpa'])[];
+  /** Max number of par solutions. */
+  penyelesaianMaks?: number;
+  /** Exactly this many valid move directions from the start. */
+  arahMula?: number;
+}
+
+/** PRD §4.6: concept, solver gate and time of day per level. */
+const SYARAT: Record<number, Syarat> = {
+  1: { konsep: 'gerak', masa_hari: 0, par: [1, 5], arahMula: 1 },
+  2: { konsep: 'straddle', masa_hari: 0.1, par: [1, 8], perlu: ['lantaiAtasRendah'] },
+  3: { konsep: 'lencong', masa_hari: 0.2, par: [6, 12] },
+  4: { konsep: 'pusing', masa_hari: 0.3, par: [1, 12], perlu: ['pusing'] },
+  5: { konsep: 'air', masa_hari: 0.45, par: [1, 14], perlu: ['titi'] },
+  6: { konsep: 'gabung', masa_hari: 0.55, par: [10, 18], perlu: ['lantaiAtasRendah', 'pusing'] },
+  7: { konsep: 'air', masa_hari: 0.65, par: [12, 22] },
+  8: { konsep: 'straddle', masa_hari: 0.75, par: [14, 26], penyelesaianMaks: 3 },
+  9: { konsep: 'pusing', masa_hari: 0.88, par: [16, 30] },
+  10: { konsep: 'gabung', masa_hari: 1, par: [24, 40] },
+};
+
+describe('levels/ folder', () => {
+  it('has at least L1 to L3 and never more than 10 (PRD §3)', () => {
+    expect(levels.length).toBeGreaterThanOrEqual(3);
+    expect(levels.length).toBeLessThanOrEqual(10);
+  });
+
+  it('ids run 1..n in file order and file names start with the zero-padded id', () => {
+    levels.forEach((l, i) => {
+      expect(l.id).toBe(i + 1);
+      expect(fail[i]).toMatch(new RegExp(`^${String(l.id).padStart(2, '0')}-`));
+    });
+  });
+
+  it('total par stays within 180 (PRD §4.6)', () => {
+    const jumlah = [...laporan.values()].reduce((s, r) => s + (r.par ?? 0), 0);
+    expect(jumlah).toBeLessThanOrEqual(180);
+  });
+});
+
+describe.each(levels)('level $id ($nama_kunci)', (level) => {
+  const r = laporan.get(level.id)!;
+
+  it('passes semakLevel against the config grid limit', () => {
+    expect(semakLevel(level, CONFIG.grid)).toEqual([]);
+  });
+
+  it('names a level key present in both languages', () => {
+    expect((en as Record<string, string>)[level.nama_kunci]).toBeTruthy();
+    expect((ms as Record<string, string>)[level.nama_kunci]).toBeTruthy();
+  });
+
+  it('is solvable within the state budget', () => {
+    expect(r.terhad).toBe(false);
+    expect(r.par).not.toBeNull();
+  });
+
+  it('carries the par written by pnpm levels:par', () => {
+    expect(level.par).toBe(r.par);
+  });
+
+  it('matches the PRD §4.6 concept and time of day', () => {
+    const s = SYARAT[level.id];
+    expect(s, 'syarat PRD untuk level ini').toBeDefined();
+    expect(level.konsep).toBe(s!.konsep);
+    expect(level.masa_hari).toBe(s!.masa_hari);
+  });
+
+  it('passes its PRD §4.6 solver gate', () => {
+    const s = SYARAT[level.id]!;
+    expect(r.par).toBeGreaterThanOrEqual(s.par[0]);
+    expect(r.par).toBeLessThanOrEqual(s.par[1]);
+    for (const peraturan of s.perlu ?? []) expect(r.bolehTanpa[peraturan], `perlu ${peraturan}`).toBe(false);
+    if (s.penyelesaianMaks !== undefined) expect(r.bilanganPar).toBeLessThanOrEqual(s.penyelesaianMaks);
+    if (s.arahMula !== undefined) expect(r.arahSahMula).toHaveLength(s.arahMula);
+  });
+
+  it('never strands the player more than 3 steps from a par path', () => {
+    expect(r.jarakKembaliMaks).toBeLessThanOrEqual(3);
+  });
+});

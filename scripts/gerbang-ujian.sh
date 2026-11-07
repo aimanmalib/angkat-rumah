@@ -16,6 +16,9 @@ pnpm -s typecheck
 langkah "ujian unit"
 pnpm -s test --reporter=dot
 
+langkah "par level (pnpm levels:par)"
+pnpm -s levels:semak >/dev/null || gagal "par lapuk atau level tidak boleh selesai: jalankan pnpm levels:par"
+
 langkah build
 pnpm -s build >/dev/null
 

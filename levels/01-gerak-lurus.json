@@ -1,0 +1,26 @@
+{
+  "id": 1,
+  "nama_kunci": "level.1.nama",
+  "baris": [
+    "..P....T....",
+    "fPffffffffTf",
+    "PS...G.....T",
+    "P..........T",
+    "ffffTffffffP",
+    "...H.....P..",
+    "P..........."
+  ],
+  "mula": {
+    "x": 1,
+    "y": 2,
+    "orientasi": "mendatar"
+  },
+  "sasaran": {
+    "x": 5,
+    "y": 2,
+    "orientasi": "mendatar"
+  },
+  "par": 4,
+  "konsep": "gerak",
+  "masa_hari": 0
+}

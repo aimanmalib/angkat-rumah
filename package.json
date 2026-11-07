@@ -16,13 +16,16 @@
     "typecheck": "tsc -p tsconfig.app.json --noEmit && tsc -p tsconfig.node.json --noEmit",
     "lint": "eslint .",
     "test": "vitest run",
-    "gerbang": "bash scripts/gerbang-ujian.sh"
+    "gerbang": "bash scripts/gerbang-ujian.sh",
+    "levels:par": "tsx tools/selesai.ts --tulis",
+    "levels:semak": "tsx tools/selesai.ts --semak"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@types/node": "^22.20.5",
     "eslint": "^10.14.0",
     "globals": "^17.14.0",
+    "tsx": "^4.23.15",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.72.1",
     "vite": "^8.3.6",
