@@ -1,9 +1,10 @@
 # NEXT
 
-Langkah seterusnya: **P8 [hos] pembetulan dari maklum balas pemilik** dalam `docs/PELAN-game-off-2026.md`. S3 dihantar 7 Nov (D-40);
-pemilik ada hingga 17 Nov untuk `batal`. Semak nota FILE DROP / jawapan flag untuk maklum balas, tala level jika perlu (penyelesai
-kekal hijau, `pnpm levels:par`), dan S4: suara pemilik di FILE DROP sebelum 20 Nov (normalisasi -16 LUFS, OGG + MP3); tiada = kekal
-CC0/sintesis. Rekod D-n S4 (ada/tiada suara, tahap borang AI most/all ikut D16).
+Langkah seterusnya: **P8 [hos] pembetulan dari maklum balas pemilik**, tetapi tidak sebelum **20 Nov 2026 16:00 UTC** (S3 hingga
+17 Nov, suara S4 hingga 20 Nov; D-41). Sebelum itu, tanpa nota di FILE DROP atau jawapan flag: GAGAL dengan
+`cuba semula selepas 2026-11-20 16:00 UTC`. P8: tala level jika perlu (penyelesai hijau, `pnpm levels:par`); suara di FILE DROP =
+normalisasi -16 LUFS, OGG + MP3, kredit dalam `CREDITS.md` + HANTAR §2; tiada = kekal CC0/sintesis. Rekod D-n S4 (borang AI kekal
+**most**, D-41). Jika rupa berubah: `pnpm shots` semula.
 
-Nota: fps sebenar iPhone hanya boleh dilihat di telefon pemilik (D-36). Volum bunyi dalam config `audio.volum_*`; rentak gerakan dalam
-config `masa_ms` + `juice`. Ingat D-20: zip P10 mesti membawa teks lesen OFL fon.
+P9 sudah ✅ (kit hantar). P10 (beku `v1.0.0`, sasaran 26 Nov) hanya selepas P8 ✅; isi tag + sha256 zip dalam `docs/HANTAR.md`.
+Ingat D-20: zip P10 mesti membawa teks lesen OFL fon. fps iPhone hanya di telefon pemilik (D-36).
