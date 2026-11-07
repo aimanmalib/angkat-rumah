@@ -131,17 +131,23 @@ html, body {
 .butang:active { background: var(--butang-aktif); }
 .butang:focus-visible { outline: 3px solid var(--fokus); outline-offset: 2px; }
 
+/* A flex column, not a grid: the card's max-height resolves against the overlay's definite height in WebKit too, so
+   the tradition card scrolls inside itself instead of pushing the page (iPhone 13, reviewer 7 Nov). */
 #lapisan {
   position: fixed;
   inset: 0;
-  display: grid;
-  place-items: center;
-  padding: var(--jarak);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: max(var(--jarak), env(safe-area-inset-top)) max(var(--jarak), env(safe-area-inset-right))
+    max(var(--jarak), env(safe-area-inset-bottom)) max(var(--jarak), env(safe-area-inset-left));
   background: var(--lapisan);
 }
 
 #lapisan-kad {
   max-width: min(26rem, 100%);
+  max-height: 100%;
   padding: 1.25rem;
   border: 2px solid var(--butang-tepi);
   border-radius: 12px;
@@ -153,13 +159,21 @@ html, body {
 #lapisan-butang { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--jarak); }
 
 /* Feast: the card sits low so the scene behind stays in view. */
-#lapisan.bawah { place-items: end center; background: transparent; }
+#lapisan.bawah { justify-content: flex-end; background: transparent; }
 #lapisan.bawah #lapisan-kad { max-width: min(30rem, 100%); background: rgb(36 31 25 / 0.92); }
 
 /* Tradition: a page of reading, scrollable on short screens, with the three sources and the repository link. */
-#lapisan.tradisi #lapisan-kad { max-width: min(34rem, 100%); max-height: 100%; overflow-y: auto; text-align: left; }
+#lapisan.tradisi #lapisan-kad { max-width: min(34rem, 100%); overflow-y: auto; overscroll-behavior: contain; text-align: left; }
 #lapisan.tradisi h2 { text-align: center; }
 #lapisan-sumber { margin: 0 0 1rem; padding: 0 0 0 1.1rem; font-size: 0.85rem; color: var(--redup); }
+
+/* Phones: tighter cards, so the feast card leaves the mats in view and the tradition card fits with its button. */
+@media (max-width: 520px), (max-height: 520px) {
+  #lapisan-kad { padding: 0.85rem 1rem; }
+  #lapisan-kad h2 { margin-bottom: 0.3rem; font-size: 1.3rem; }
+  #lapisan-kad p { margin-bottom: 0.7rem; font-size: 0.92rem; line-height: 1.35; }
+  #lapisan-sumber { margin-bottom: 0.7rem; font-size: 0.8rem; }
+}
 #lapisan-sumber li { margin: 0 0 0.35rem; }
 #lapisan-sumber a { color: var(--emas); overflow-wrap: anywhere; }
 #lapisan-sumber a:focus-visible { outline: 3px solid var(--fokus); outline-offset: 2px; }

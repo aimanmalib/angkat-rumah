@@ -9,11 +9,105 @@ import { alfa, campur, rawak, teduh } from './warna';
 
 /**
  * Feast scene (PRD §4.4 "kad penamat: kenduri"): the house stands on its gold stones at the new plot at the dusk hour
- * `seni.masa_hari_kenduri`; two pandan mats are rolled out in the yard with plates and dishes, the bearers sit along
+ * `seni.masa_hari_kenduri`; pandan mats are rolled out in the yard with plates and dishes, the bearers sit along
  * them, lanterns glow on two strings and fireflies drift. Words live in the DOM card over the scene.
+ *
+ * The canvas covers the screen, so a phone held upright shows only a column of the 960×540 scene and the card hides
+ * its bottom. The house and the mats are therefore laid out inside the part that is actually on screen above the
+ * card (`susunKenduri`): one mat below the house on a portrait column, two mats under the house on a wide screen.
  */
 
+/** The part of the base scene that is on screen, in base pixels, and how much of its bottom the DOM card covers. */
+export interface Pandang {
+  x: number;
+  y: number;
+  lebar: number;
+  tinggi: number;
+  tutup: number;
+}
+
+export interface Hamparan {
+  x: number;
+  y: number;
+  orang: number;
+  /** Scale of the mat and the people on it (1 = tile size as on the title screen). */
+  f: number;
+}
+
+export interface SusunKenduri {
+  potret: boolean;
+  rumah: { x: number; y: number; sz: number };
+  tikar: Hamparan[];
+  /** The lower lantern string, hung between the house and the mats. */
+  tali: { a: { x: number; y: number }; b: { x: number; y: number }; n: number; kendur: number };
+}
+
 const RUMAH_SZ = 1.3;
+/** Vertical extent of the standing house around its centre, in house sizes (roof above, verandah stones below). */
+const RUMAH_TINGGI = 1.1;
+/** Base-scene width of the house for the portrait fit (`rumah.ts` draws 3.92 sz wide). */
+const RUMAH_LEBAR = 3.92;
+const TIKAR_LEBAR = 5.2;
+const TIKAR_TINGGI = 1.15;
+const ORANG_SAIZ = 0.56;
+/** How far a seated guest reaches beyond the mat edge, in person sizes (seat offset 0.34 + half a body 0.42). */
+const ORANG_LUAR = 0.76;
+
+export function pandangPenuh(cfg: ConfigGame): Pandang {
+  return { x: 0, y: 0, lebar: cfg.kanvas.lebar, tinggi: cfg.kanvas.tinggi, tutup: 0 };
+}
+
+/** Half the vertical extent of a mat with its guests on both long sides, in base pixels. */
+export function separuhHamparan(s: number, f: number): number {
+  return f * ((s * TIKAR_TINGGI) / 2 + s * ORANG_SAIZ * ORANG_LUAR);
+}
+
+/** Lays the house, the mats and the lower lantern string out inside the visible part of the scene above the card. */
+export function susunKenduri(cfg: ConfigGame, pandang: Pandang): SusunKenduri {
+  const s = cfg.kanvas.petak;
+  const orang = cfg.seni.pengusung_tajuk;
+  const atas = pandang.y;
+  const bawah = pandang.y + pandang.tinggi - Math.min(pandang.tutup, pandang.tinggi * 0.6);
+  const w = pandang.lebar;
+  const h = Math.max(bawah - atas, s * 3);
+  const cx = pandang.x + w / 2;
+  if (w < h) {
+    // Portrait column: the house high up, one long mat for everyone between it and the card.
+    const sz = Math.min(s * RUMAH_SZ, (w * 0.8) / RUMAH_LEBAR);
+    const rumahY = atas + h * 0.3;
+    const rumahBawah = rumahY + sz * RUMAH_TINGGI;
+    const f = Math.min(1, (w * 0.9) / (s * TIKAR_LEBAR));
+    const tikarY = (rumahBawah + s * 0.6 + bawah - s * 0.1) / 2;
+    return {
+      potret: true,
+      rumah: { x: cx, y: rumahY, sz },
+      tikar: [{ x: cx, y: tikarY, orang, f }],
+      tali: tali(pandang.x - s, pandang.x + w + s, 7, rumahBawah, tikarY - separuhHamparan(s, f)),
+    };
+  }
+  // Wide: the house in the upper middle, two mats side by side under it; everything shrinks on a short strip.
+  const k = Math.min(1, h / (s * 7));
+  const sz = s * RUMAH_SZ * k;
+  const rumahY = atas + h * 0.33;
+  const rumahBawah = rumahY + sz * RUMAH_TINGGI;
+  const tikarY = atas + h * 0.82;
+  return {
+    potret: false,
+    rumah: { x: cx, y: rumahY, sz },
+    tikar: [
+      { x: pandang.x + w * 0.31, y: tikarY, orang: Math.ceil(orang / 2), f: k },
+      { x: pandang.x + w * 0.69, y: tikarY, orang: Math.floor(orang / 2), f: k },
+    ],
+    tali: tali(s * 0.6, cfg.kanvas.lebar - s * 0.5, 11, rumahBawah, tikarY - separuhHamparan(s, k)),
+  };
+}
+
+/** A lantern string across the yard, hung in the gap between the house and the first row of guests (lanterns ~16 px). */
+function tali(x1: number, x2: number, n: number, atas: number, bawah: number): SusunKenduri['tali'] {
+  const ruang = Math.max(0, bawah - atas);
+  const y = atas + ruang * 0.15;
+  return { a: { x: x1, y: y + 2 }, b: { x: x2, y }, n, kendur: Math.max(4, Math.min(24, ruang * 0.5 - 18)) };
+}
 
 function halaman(k: Konteks, cx: number, cy: number, rx: number, ry: number): void {
   const { g, p } = k;
@@ -81,10 +175,10 @@ function hidangan(k: Konteks, x: number, y: number, r: number): void {
 }
 
 /** One mat with its plates and dishes and the people sitting along both long sides, facing the food. */
-function hamparan(k: Konteks, cx: number, cy: number, orang: number, benih: number): void {
-  const { s } = k;
-  const w = s * 5.2;
-  const h = s * 1.15;
+function hamparan(k: Konteks, { x: cx, y: cy, orang, f }: Hamparan, benih: number): void {
+  const s = k.s * f;
+  const w = s * TIKAR_LEBAR;
+  const h = s * TIKAR_TINGGI;
   tikar(k, cx - w / 2, cy - h / 2, w, h, benih);
   const seorang = Math.ceil(orang / 2);
   const jarak = w / seorang;
@@ -95,7 +189,7 @@ function hamparan(k: Konteks, cx: number, cy: number, orang: number, benih: numb
   }
   hidangan(k, cx - w * 0.18, cy, s * 0.2);
   hidangan(k, cx + w * 0.2, cy + 2, s * 0.17);
-  const saiz = s * 0.56;
+  const saiz = s * ORANG_SAIZ;
   for (let i = 0; i < orang; i++) {
     const atas = i < seorang;
     const x = cx - w / 2 + jarak * ((atas ? i : i - seorang) + 0.5) + (atas ? 0 : jarak * 0.4);
@@ -117,10 +211,11 @@ function kelipKelip(k: Konteks, lebar: number, tinggi: number): void {
   }
 }
 
-export function lukisKenduri(g: CanvasRenderingContext2D, cfg: ConfigGame, t: number, gerak: boolean): void {
+export function lukisKenduri(g: CanvasRenderingContext2D, cfg: ConfigGame, t: number, gerak: boolean, pandang = pandangPenuh(cfg)): void {
   const k = buatKonteks(g, cfg, cfg.seni.masa_hari_kenduri, t, gerak);
   const { lebar, tinggi } = cfg.kanvas;
   const s = k.s;
+  const susun = susunKenduri(cfg, pandang);
   lukisSawah(k, lebar, tinggi, { x: 0, y: 0 });
   halaman(k, lebar / 2, tinggi * 0.58, lebar * 0.44, tinggi * 0.4);
   for (let i = 0; i < 3; i++) lukisPagar(k, s * (0.3 + i), tinggi * 0.9, true);
@@ -131,18 +226,15 @@ export function lukisKenduri(g: CanvasRenderingContext2D, cfg: ConfigGame, t: nu
   const kelapaBelakang: [number, number][] = [[0.9, 0.1], [lebar / s - 1.9, -0.1], [4.2, -0.5], [lebar / s - 5.0, -0.4]];
   for (const [x, y] of kelapaBelakang) lukisKelapa(k, Math.round(x), Math.round(y) + 21, x * s, y * s + s * 0.6);
   // The house, at rest on its gold stones, with its verandah lamp lit.
-  const rumahY = tinggi * 0.3;
-  const sz = s * RUMAH_SZ;
-  for (const p of titikTiang(sz)) lukisBatuAlas(k, lebar / 2 + p.x, rumahY + p.y + sz * 0.12, sz * 0.13);
-  lukisRumah(k, { cx: lebar / 2, cy: rumahY, orientasi: 'mendatar', sz, perKaki: 0, langkah: null, berdiri: true });
-  // Two mats in the yard, the bearers sitting along them.
-  const orang = cfg.seni.pengusung_tajuk;
-  hamparan(k, lebar * 0.31, tinggi * 0.72, Math.ceil(orang / 2), 1);
-  hamparan(k, lebar * 0.69, tinggi * 0.72, Math.floor(orang / 2), 2);
+  const { x: rumahX, y: rumahY, sz } = susun.rumah;
+  for (const p of titikTiang(sz)) lukisBatuAlas(k, rumahX + p.x, rumahY + p.y + sz * 0.12, sz * 0.13);
+  lukisRumah(k, { cx: rumahX, cy: rumahY, orientasi: 'mendatar', sz, perKaki: 0, langkah: null, berdiri: true });
+  // The mats in the yard, the bearers sitting along them.
+  susun.tikar.forEach((h, i) => hamparan(k, h, i + 1));
   const kelapaDepan: [number, number][] = [[0.1, 7.2], [lebar / s - 1.2, 7.4]];
   for (const [x, y] of kelapaDepan) lukisKelapa(k, Math.round(x) + 5, Math.round(y), x * s, y * s);
   lampion(k, { x: s * 1.5, y: s * 0.4 }, { x: lebar - s * 1.4, y: s * 0.3 }, 13);
-  lampion(k, { x: s * 0.6, y: tinggi * 0.5 }, { x: lebar - s * 0.5, y: tinggi * 0.48 }, 11, 26);
+  lampion(k, susun.tali.a, susun.tali.b, susun.tali.n, susun.tali.kendur);
   if (gerak) kelipKelip(k, lebar, tinggi);
   lukisCahaya(k, lebar, tinggi);
 }

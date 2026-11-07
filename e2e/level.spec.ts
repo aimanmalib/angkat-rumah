@@ -1,6 +1,6 @@
 import { mkdirSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 import { bacaLevel, kunciPar } from './jalan';
 
 // Every level (PELAN P4a): play level 1 to the last with the par path computed from the game's own rules (e2e/jalan.ts).
@@ -13,6 +13,26 @@ const en = JSON.parse(readFileSync(new URL('../src/i18n/en.json', import.meta.ur
 const bilangan = readdirSync(new URL('../levels/', import.meta.url)).filter((f) => /^\d\d-.*\.json$/.test(f)).length;
 const teks = (kunci: string, nilai: Record<string, number>): string =>
   en[kunci]!.replace(/\{(\w+)\}/g, (_, k: string) => String(nilai[k]));
+
+/**
+ * The overlay card must fit the screen without scrolling the page, and its button's focus ring (3 px + 2 px offset)
+ * must end inside the card. On iPhone 13 the tradition card once pushed the page 23 px taller and the feast card hid
+ * every mat of the scene (reviewer, 7 Nov); the feast card may cover at most half the height so the yard stays in view.
+ */
+async function kadMuat(page: Page, bahagianMaks: number): Promise<void> {
+  const u = await page.evaluate(() => {
+    const kotak = (s: string) => document.querySelector(s)!.getBoundingClientRect();
+    const d = document.documentElement;
+    const kad = kotak('#lapisan-kad');
+    const butang = kotak('#lapisan-butang button');
+    return { lebar: d.clientWidth, tinggi: d.clientHeight, lebarTatal: d.scrollWidth, tinggiTatal: d.scrollHeight, kad, butang };
+  });
+  expect(u.lebarTatal, 'no horizontal page scroll').toBeLessThanOrEqual(u.lebar);
+  expect(u.tinggiTatal, 'no vertical page scroll').toBeLessThanOrEqual(u.tinggi);
+  expect(u.kad.bottom, 'card inside the viewport').toBeLessThanOrEqual(u.tinggi);
+  expect(u.butang.bottom + 5, 'focus ring inside the card').toBeLessThanOrEqual(u.kad.bottom);
+  expect(u.kad.height / u.tinggi, 'card height share').toBeLessThanOrEqual(bahagianMaks);
+}
 
 test('semua level selesai pada par, kemudian kenduri, kad tradisi dan pilih level penuh', async ({ page }, info) => {
   test.setTimeout(180_000);
@@ -48,6 +68,7 @@ test('semua level selesai pada par, kemudian kenduri, kad tradisi dan pilih leve
   await expect(page.locator('#lapisan')).toBeVisible();
   await expect(page.locator('#lapisan-tajuk')).toHaveText(en['kenduri.tajuk']!);
   await page.waitForTimeout(400);
+  await kadMuat(page, 0.5);
   dalamTangkapan = true;
   try {
     await page.screenshot({ path: join(folder, `p4b-kenduri-${info.project.name}.png`), caret: 'initial' });
@@ -61,6 +82,7 @@ test('semua level selesai pada par, kemudian kenduri, kad tradisi dan pilih leve
     expect(await a.getAttribute('href')).toMatch(/^https:\/\//);
     expect(await a.getAttribute('rel')).toContain('noopener');
   }
+  await kadMuat(page, 1);
   dalamTangkapan = true;
   try {
     await page.screenshot({ path: join(folder, `p4b-tradisi-${info.project.name}.png`), caret: 'initial' });

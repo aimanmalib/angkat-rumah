@@ -1,7 +1,7 @@
 import type { ConfigGame } from '../config';
 import { KAMUS, t, tf, type Bahasa } from '../i18n';
 import { saizKanvas, saizPenuh } from '../render/kanvas';
-import { lukisKenduri } from '../render/seni/kenduri';
+import { lukisKenduri, type Pandang } from '../render/seni/kenduri';
 import { lukisPapan, type Pandangan } from '../render/seni/papan';
 import { lukisTajuk } from '../render/seni/tajuk';
 import type { Level } from '../rules';
@@ -56,6 +56,8 @@ export function mulaPermainan(cfg: ConfigGame, levels: readonly Level[], bahasaM
   const kurangGerak = window.matchMedia('(prefers-reduced-motion: reduce)');
   const pandangan: Pandangan = { sorotPusing: false };
   let jelma = { skala: 1, x: 0, y: 0 };
+  /** Height of the feast card over the scene, in CSS px, measured when it is shown and kept for the tradition card. */
+  let tutupKad = 0;
   let pemasaTolak = 0;
 
   function simpan(): void {
@@ -110,11 +112,25 @@ export function mulaPermainan(cfg: ConfigGame, levels: readonly Level[], bahasaM
     $('#b-langkau').hidden = !(aliran.skrin === 'main' && bolehLangkau(aliran, Date.now()));
   }
 
+  /** The on-screen part of the cover-scaled scene in base pixels, with the strip the feast card hides at the bottom. */
+  function pandangKenduri(): Pandang {
+    const { skala, x, y } = jelma;
+    const dpr = kanvas.width / Math.max(1, kanvas.clientWidth || kanvas.width);
+    return { x: -x / skala, y: -y / skala, lebar: kanvas.width / skala, tinggi: kanvas.height / skala, tutup: (tutupKad * dpr) / skala };
+  }
+
+  /** Measures how much of the board the feast card covers so the scene can keep its mats above it (PRD §4.4). */
+  function ukurTutup(): void {
+    if (lapisan.hidden || lapisan.className !== 'bawah') return;
+    const kad = $('#lapisan-kad').getBoundingClientRect();
+    tutupKad = Math.max(0, papan.getBoundingClientRect().bottom - kad.top);
+  }
+
   function lukis(masa = performance.now()): void {
     g!.setTransform(jelma.skala, 0, 0, jelma.skala, jelma.x, jelma.y);
     const gerak = !kurangGerak.matches;
     if (aliran.skrin === 'tajuk' || aliran.skrin === 'pilih') lukisTajuk(g!, cfg, masa, gerak);
-    else if (aliran.skrin === 'kenduri' || aliran.skrin === 'tradisi') lukisKenduri(g!, cfg, masa, gerak);
+    else if (aliran.skrin === 'kenduri' || aliran.skrin === 'tradisi') lukisKenduri(g!, cfg, masa, gerak, pandangKenduri());
     else lukisPapan(g!, cfg, aliran, pandangan, masa, gerak);
   }
 
@@ -129,6 +145,7 @@ export function mulaPermainan(cfg: ConfigGame, levels: readonly Level[], bahasaM
     const kotak = { lebar: r.width, tinggi: r.height };
     const dpr = Math.max(1, Math.min(3, window.devicePixelRatio || 1));
     jelma = SKRIN_PENUH.has(aliran.skrin) ? saizPenuh(kanvas, cfg, kotak, dpr) : { skala: saizKanvas(kanvas, cfg, kotak, dpr), x: 0, y: 0 };
+    ukurTutup();
     lukis();
   }
 
@@ -166,6 +183,7 @@ export function mulaPermainan(cfg: ConfigGame, levels: readonly Level[], bahasaM
     const kotak = $('#lapisan-butang');
     kotak.replaceChildren(...isi.butang.map(([k, p]) => butangLapisan(k, p)));
     kotak.querySelector('button')?.focus();
+    ukurTutup();
   }
 
   function kemasHud(): void {
