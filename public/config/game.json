@@ -1,0 +1,38 @@
+{
+  "versi": 1,
+  "kanvas": { "lebar": 960, "tinggi": 540, "petak": 60 },
+  "grid": { "lajur_maks": 12, "baris_maks": 9, "tapak": { "panjang": 4, "lebar": 2 } },
+  "penyelesai": { "had_keadaan": 50000 },
+  "langkau": { "saat": 90, "mula_semula": 2 },
+  "masa_ms": { "gerak": 120, "pusing": 180, "goyang_darjah": 3 },
+  "lantai_alpha": 0.72,
+  "lampu_mulai": 0.7,
+  "sentuhan": { "swipe_min_px": 24, "sasaran_min_px": 44, "jarak_min_px": 8 },
+  "had_dist_bait": 1572864,
+  "palet": {
+    "pagi": {
+      "tanah": "#7d8a4a",
+      "sawah": "#93a05c",
+      "air": "#3f8f8a",
+      "kayu": "#b9813f",
+      "atap": "#7a6a5c",
+      "pagar": "#e3d79a",
+      "daun": "#2f5233",
+      "batu_alas": "#d9a93a",
+      "baju": "#c4473a",
+      "langit": "#bcd3d6"
+    },
+    "senja": {
+      "tanah": "#6b5a35",
+      "sawah": "#80683e",
+      "air": "#2f6670",
+      "kayu": "#a5652e",
+      "atap": "#5e4a44",
+      "pagar": "#e0bf7c",
+      "daun": "#2a3a2a",
+      "batu_alas": "#f0b53c",
+      "baju": "#b8433c",
+      "langit": "#e8874a"
+    }
+  }
+}
