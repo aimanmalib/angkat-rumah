@@ -17,7 +17,11 @@ pnpm install
 pnpm dev        # local dev server
 pnpm build      # static build in dist/, works from any subfolder
 bash scripts/gerbang-ujian.sh   # lint, typecheck, tests, build, size and i18n checks
+pnpm levels:par                 # solver writes par into levels/*.json (never by hand)
 ```
+
+Levels live in `levels/NN-slug.json`; the rules engine in `src/rules/` is pure TypeScript and the solver in `pnpm test` checks
+every level against its design gate (par range, required mechanic, no dead end further than 3 steps from a shortest path).
 
 ## Built with
 

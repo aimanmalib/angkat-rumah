@@ -21,11 +21,17 @@ semasa runtime, tiada imej AI, tiada lebih 10 level, tiada muat naik itch atau r
 
 (Pembina: GANTI blok ini setiap potongan; jangan tambah blok bertarikh.)
 
-- **P0 ✅ (7 Nov 2026).** Rangka Vite 8 + TypeScript 6.0 + pnpm 12 + vitest + ESLint (`base: './'`), `scripts/gerbang-ujian.sh` (lint,
-  tsc, vitest, build, saiz `dist/` dari `had_dist_bait` config, tiada URL luar, pariti i18n) hijau di hos DAN Depot CI (job `pfsjtn04df`).
-  Boot kanvas kelabu memuat `public/config/game.json` (disahkan `semakConfig`) dan `src/i18n/{en,ms}.json`. README awal, CLAUDE.md,
-  NEXT.md, `docs/02-DECISIONS.md` (D-1 hingga D-5). Entri hackathon `masuk` dengan `--repo ~/angkat-rumah`; lejar legasi dikemas.
-- Belum ada `src/rules/`, `levels/*.json` atau `tools/`. Potongan seterusnya: **P1** (enjin peraturan + penyelesai + L1 hingga L3).
+- **P0 ✅ (7 Nov).** Rangka Vite 8 + TS 6.0 + pnpm 12 + vitest + ESLint, `scripts/gerbang-ujian.sh`, boot kanvas kelabu memuat config
+  dan i18n, README/CLAUDE/NEXT/02-DECISIONS (D-1 hingga D-5), entri hackathon `masuk`, Depot CI hijau (job `pfsjtn04df`).
+- **P1 ✅ (7 Nov).** `src/rules/` tulen: `jenis` (petak, tapak, level), `grid`, `tapak` (8 petak, kaki hujung, gerak, pusing sekitar
+  pusat), `sah` (semakTapak + petak salah untuk pratonton merah; peraturan boleh dimatikan untuk penyelesai), `keadaan` (tak berubah:
+  cubaGerak/cubaPusing/undo/mulaSemula/sudahMenang), `level` (semakLevel: format §4.1, jangkar S/G sepadan mula/sasaran),
+  `penyelesai` (BFS: par, bilangan penyelesaian par, arah sah dari mula, boleh-tanpa {lantai atas rendah, pusing, titi}, jarak kembali).
+  `tools/selesai.ts` melalui `tsx` (`pnpm levels:par` menulis par; `pnpm levels:semak` dalam gerbang). `levels/01-gerak-lurus.json`
+  (par 4, satu arah), `02-melintasi-pagar.json` (par 5, wajib straddle), `03-lencong.json` (par 9, ayam di bawah lantai wajib);
+  jarak kembali ≤ 3 ketiga-tiga. `tests/levels.test.ts` memegang jadual syarat §4.6 untuk L1 hingga L10 (D10). 98 ujian (66 peraturan).
+- Belum ada `src/render/`, `src/ui/`, `e2e/`. Level dimuat ke dalam bundel dalam P2a (`import.meta.glob` atas `levels/*.json`).
+  Potongan seterusnya: **P2a** (pemapar kelabu + input + aliran level, tanpa `seni/`).
 
 ## Peraturan setiap potongan
 
@@ -50,7 +56,7 @@ semasa runtime, tiada imej AI, tiada lebih 10 level, tiada muat naik itch atau r
 | # | Potongan | PRD | Siapa | Sasaran | Bukti untuk SIAP | Status |
 |---|---|---|---|---|---|---|
 | P0 | [hos] Pasang `ke-repo/` (PRD → `docs/PRD-game-off-2026.md`, PELAN ini, `.depot/workflows/gerbang.yml`), skeleton Vite + TS + pnpm + vitest + ESLint (`base: './'`), `scripts/gerbang-ujian.sh` (lint, tsc, vitest, build, saiz `dist/` ≤ 1.5 MB, tiada URL luar dalam `dist/`, pariti i18n), LICENSE MIT, README awal (nama jam, "built during Game Off 2026", hash komit pertama `61ffb43`), `CLAUDE.md` (≤ 200 baris), `NEXT.md`, `docs/02-DECISIONS.md`, stub `src/i18n/{en,ms}.json`, `public/config/game.json`; `python3 ~/hackathon/entri.py status 2026-game-off-2026-github-tema-shift masuk --repo ~/angkat-rumah` | §0, §4.7, §9 P0 | agen | 8 Nov | Depot gerbang hijau; `pnpm-lock.yaml` dikomit; entri.json `repo` = ~/angkat-rumah; `legasi` mencatat repo | ✅ |
-| P1 | Enjin peraturan tulen `src/rules/` (keadaan, gerak, pusing, sah, menang, undo) + penyelesai BFS `tools/selesai.ts` (par, bilangan penyelesaian par, "boleh selesai tanpa X", jarak kembali ke laluan par) + `pnpm levels:par` + format level + L1 hingga L3 draf | §4.1, §4.2, §4.6, H2, H3 | agen | 9 Nov | `pnpm test` ≥ 40 ujian peraturan; syarat L1 (par ≤ 5, satu arah sah), L2 (gagal tanpa lantai atas `f`), L3 lulus dalam test; par ditulis alat | ⬜ |
+| P1 | Enjin peraturan tulen `src/rules/` (keadaan, gerak, pusing, sah, menang, undo) + penyelesai BFS `tools/selesai.ts` (par, bilangan penyelesaian par, "boleh selesai tanpa X", jarak kembali ke laluan par) + `pnpm levels:par` + format level + L1 hingga L3 draf | §4.1, §4.2, §4.6, H2, H3 | agen | 9 Nov | `pnpm test` ≥ 40 ujian peraturan; syarat L1 (par ≤ 5, satu arah sah), L2 (gagal tanpa lantai atas `f`), L3 lulus dalam test; par ditulis alat |✅ |
 | P2a | Pemapar kelabu Canvas 2D (960×540, letterbox, DPR) di `src/render/` (BUKAN `seni/`), input papan kekunci + sentuhan + tetikus (§4.3, Shift tidak diikat), HUD, jeda, aliran level L1 hingga L3, pratonton pusing merah/putus, `touch-action: none`, petunjuk L1/L2 melalui i18n | §3.2–3.3, §4.3, D4 | agen | 10 Nov | vitest input/aliran hijau; `pnpm build` dalam had | ⬜ |
 | P2b | [hos] Pementasan D12: DNS `angkatrumah.cdcd.my` (token CF portal akaun utama), `dig +short` dahulu, kontena nginx kecil + router traefik, laluan token 24 aksara (`~/ops/angkat-rumah/pementasan.env` 0600 baris `PEMENTASAN_URL=https://angkatrumah.cdcd.my/<token>/`, TIDAK dalam repo; akar `/` bukan 200; mount FOLDER, bukan fail tunggal), `X-Robots-Tag: noindex`, `Cache-Control: no-store` pada `index.html`; `deploy/deploy.sh`; Playwright `e2e/` asap WebKit iPhone 13 + Chromium (tajuk, L1 menang dengan anak panah ≤ 10 s) | D12, H3, H4 | agen | 10 Nov | URL pementasan 200 + noindex (gerbang); 2 tangkapan (WebKit iPhone 13, desktop) dalam `gambar`; e2e asap lulus | ⬜ |
 | P3 | [hos] Arah seni penuh §4.4 dalam `src/render/seni/` (palet + masa hari dari config, rumah, 12 pengusung, objek, bayang, lantai alpha 0.72), skrin tajuk (20 pengusung, baris kamus, Main, bahasa, bunyi), L3 cantik; `docs/REKA.md` (arah + sebab); skil `frontend-design`; deploy pementasan | §4.4, D6, H6 | agen | 11 Nov | tangkapan WebKit iPhone 13 + desktop 1440×900 (tajuk + L3) dalam `gambar`; tiada `filter`/`backdrop-filter` beranimasi. Pelari berhenti selepas ini untuk kad rupa pemilik (S2) | ⬜ |
