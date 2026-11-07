@@ -21,10 +21,11 @@ semasa runtime, tiada imej AI, tiada lebih 10 level, tiada muat naik itch atau r
 
 (Pembina: GANTI blok ini setiap potongan; jangan tambah blok bertarikh.)
 
-- Repo `aimanmalib/angkat-rumah` (private) dicipta perancang 7 Nov 2026 melalui `repo-baharu.sh`: komit kosong pertama + `.pagar/`.
-  Workflow Depot belum ada dalam repo (stack belum dikenali); fail sedia dalam `~/ops/autopilot/projek/game-off-2026-angkat-rumah/ke-repo/`.
-- Belum ada kod. Potongan seterusnya: **P0**.
-- Entri hackathon status `masuk` (tanpa `--repo` lagi). Lejar legasi belum didaftar untuk repo ini.
+- **P0 ✅ (7 Nov 2026).** Rangka Vite 8 + TypeScript 6.0 + pnpm 12 + vitest + ESLint (`base: './'`), `scripts/gerbang-ujian.sh` (lint,
+  tsc, vitest, build, saiz `dist/` dari `had_dist_bait` config, tiada URL luar, pariti i18n) hijau di hos DAN Depot CI (job `pfsjtn04df`).
+  Boot kanvas kelabu memuat `public/config/game.json` (disahkan `semakConfig`) dan `src/i18n/{en,ms}.json`. README awal, CLAUDE.md,
+  NEXT.md, `docs/02-DECISIONS.md` (D-1 hingga D-5). Entri hackathon `masuk` dengan `--repo ~/angkat-rumah`; lejar legasi dikemas.
+- Belum ada `src/rules/`, `levels/*.json` atau `tools/`. Potongan seterusnya: **P1** (enjin peraturan + penyelesai + L1 hingga L3).
 
 ## Peraturan setiap potongan
 
@@ -48,7 +49,7 @@ semasa runtime, tiada imej AI, tiada lebih 10 level, tiada muat naik itch atau r
 
 | # | Potongan | PRD | Siapa | Sasaran | Bukti untuk SIAP | Status |
 |---|---|---|---|---|---|---|
-| P0 | [hos] Pasang `ke-repo/` (PRD → `docs/PRD-game-off-2026.md`, PELAN ini, `.depot/workflows/gerbang.yml`), skeleton Vite + TS + pnpm + vitest + ESLint (`base: './'`), `scripts/gerbang-ujian.sh` (lint, tsc, vitest, build, saiz `dist/` ≤ 1.5 MB, tiada URL luar dalam `dist/`, pariti i18n), LICENSE MIT, README awal (nama jam, "built during Game Off 2026", hash komit pertama `61ffb43`), `CLAUDE.md` (≤ 200 baris), `NEXT.md`, `docs/02-DECISIONS.md`, stub `src/i18n/{en,ms}.json`, `public/config/game.json`; `python3 ~/hackathon/entri.py status 2026-game-off-2026-github-tema-shift masuk --repo ~/angkat-rumah` | §0, §4.7, §9 P0 | agen | 8 Nov | Depot gerbang hijau; `pnpm-lock.yaml` dikomit; entri.json `repo` = ~/angkat-rumah; `legasi` mencatat repo | ⬜ |
+| P0 | [hos] Pasang `ke-repo/` (PRD → `docs/PRD-game-off-2026.md`, PELAN ini, `.depot/workflows/gerbang.yml`), skeleton Vite + TS + pnpm + vitest + ESLint (`base: './'`), `scripts/gerbang-ujian.sh` (lint, tsc, vitest, build, saiz `dist/` ≤ 1.5 MB, tiada URL luar dalam `dist/`, pariti i18n), LICENSE MIT, README awal (nama jam, "built during Game Off 2026", hash komit pertama `61ffb43`), `CLAUDE.md` (≤ 200 baris), `NEXT.md`, `docs/02-DECISIONS.md`, stub `src/i18n/{en,ms}.json`, `public/config/game.json`; `python3 ~/hackathon/entri.py status 2026-game-off-2026-github-tema-shift masuk --repo ~/angkat-rumah` | §0, §4.7, §9 P0 | agen | 8 Nov | Depot gerbang hijau; `pnpm-lock.yaml` dikomit; entri.json `repo` = ~/angkat-rumah; `legasi` mencatat repo | ✅ |
 | P1 | Enjin peraturan tulen `src/rules/` (keadaan, gerak, pusing, sah, menang, undo) + penyelesai BFS `tools/selesai.ts` (par, bilangan penyelesaian par, "boleh selesai tanpa X", jarak kembali ke laluan par) + `pnpm levels:par` + format level + L1 hingga L3 draf | §4.1, §4.2, §4.6, H2, H3 | agen | 9 Nov | `pnpm test` ≥ 40 ujian peraturan; syarat L1 (par ≤ 5, satu arah sah), L2 (gagal tanpa lantai atas `f`), L3 lulus dalam test; par ditulis alat | ⬜ |
 | P2a | Pemapar kelabu Canvas 2D (960×540, letterbox, DPR) di `src/render/` (BUKAN `seni/`), input papan kekunci + sentuhan + tetikus (§4.3, Shift tidak diikat), HUD, jeda, aliran level L1 hingga L3, pratonton pusing merah/putus, `touch-action: none`, petunjuk L1/L2 melalui i18n | §3.2–3.3, §4.3, D4 | agen | 10 Nov | vitest input/aliran hijau; `pnpm build` dalam had | ⬜ |
 | P2b | [hos] Pementasan D12: DNS `angkatrumah.cdcd.my` (token CF portal akaun utama), `dig +short` dahulu, kontena nginx kecil + router traefik, laluan token 24 aksara (`~/ops/angkat-rumah/pementasan.env` 0600 baris `PEMENTASAN_URL=https://angkatrumah.cdcd.my/<token>/`, TIDAK dalam repo; akar `/` bukan 200; mount FOLDER, bukan fail tunggal), `X-Robots-Tag: noindex`, `Cache-Control: no-store` pada `index.html`; `deploy/deploy.sh`; Playwright `e2e/` asap WebKit iPhone 13 + Chromium (tajuk, L1 menang dengan anak panah ≤ 10 s) | D12, H3, H4 | agen | 10 Nov | URL pementasan 200 + noindex (gerbang); 2 tangkapan (WebKit iPhone 13, desktop) dalam `gambar`; e2e asap lulus | ⬜ |
