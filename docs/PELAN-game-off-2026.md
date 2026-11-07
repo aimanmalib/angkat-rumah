@@ -37,7 +37,9 @@ semasa runtime, tiada imej AI, tiada lebih 10 level, tiada muat naik itch atau r
   artikel FAKTA, bayanihan kekal Wikipedia kerana D17 (D-38). Pementasan dideploy semula dengan versi ini.
   Baikan penyemak P6: petunjuk disembunyikan (ruang kekal) semasa kad menang, supaya kad tidak memotongnya di desktop (D-39; e2e
   `h4.spec.ts` menyemak kotak kad tidak bersilang petunjuk kelihatan, saiz peranti + 1440 × 900, kedua-dua enjin).
-  **Seterusnya P7** (gerbang seronok S3: notify pemilik SEKALI; rupa fps sebenar di iPhone pemilik).
+- **P7 ✅ (7 Nov, hos).** Gerbang seronok S3: pementasan = HEAD P6 (`0dfcb70`), e2e rupa + asap + H4 16/16 terhadap pementasan hidup;
+  SATU notify dihantar 7 Nov 18:33 UTC (D-40). Diam hingga 17 Nov = teruskan; suara pilihan sebelum 20 Nov (S4).
+  **Seterusnya P8** (pembetulan dari maklum balas pemilik + penalaan; S4 suara: semak FILE DROP, tiada = kekal CC0/sintesis).
 
 ## Peraturan setiap potongan
 
@@ -70,7 +72,7 @@ semasa runtime, tiada imej AI, tiada lebih 10 level, tiada muat naik itch atau r
 | P4b | Pilih level (10 kad berturutan), Langkau (90 s atau 2 mula semula, ambang dalam config), menang level, kad penamat kenduri, kad tradisi dengan 3 sumber FAKTA §8 + pautan repo, simpan kemajuan localStorage (try/catch) | §3.2, §4.3, §4.4, D7, D14, D17 | agen | 15 Nov | vitest Langkau/simpan; teks hanya dalam i18n; tiada nama game lain | ✅ |
 | P5 | Audio: SFX CC0 buatan manusia (Kenney/OpenGameArt, muat turun tanpa akaun) atau sintesis Web Audio sebagai sandaran, gelung muzik ≤ 20 s, buka kunci AudioContext pada gerakan pertama, senyap kekal; `CREDITS.md` setiap fail; pariti i18n penuh + ujian grep literal UI; tetapan (bunyi, skrin penuh, bahasa, kurangkan gerakan) | §4.5, H5, H7, D8, D13 | agen | 15 Nov | ujian pariti + grep hijau; ≥ 6 SFX + 1 gelung; `CREDITS.md` lesen + URL setiap fail audio | ✅ |
 | P6 | [hos] Juice §4.4 (gerak 120 ms, pusing 180 ms + goyang 3°, debu, menang), kurangkan gerakan, prestasi (rAF ≥ 50 fps iPhone 13), e2e penuh H4 (papan kekunci + sentuhan, tiada ralat konsol, skrin penuh/senyap/jeda/bahasa, tiada tatal mendatar, `AudioContext.state === 'running'`) | §4.4, H1, H4, H7, D19 | agen | 16 Nov | 5/5 e2e berturut melalui `ujian-pelayar.sh` (log dalam `ringkasan`); fps diukur; tajuk ≤ 2 s Fast 3G | ✅ |
-| P7 | [hos] **Gerbang seronok (S3):** deploy versi penuh ke pementasan; SATU `~/bin/notify.sh "<5 baris>" warn` kepada pemilik: URL pementasan, main L1 hingga L5, "balas `batal <nombor kerja ini>` untuk tarik diri; diam hingga 17 Nov = teruskan"; tangkapan dalam `gambar` | §9 P7, S3, §7 | agen | 17 Nov | URL hidup versi penuh (gerbang); notify dihantar (`NOTIFY_KOD_KELUAR=1`, rc 0); baris S3 dalam `docs/02-DECISIONS.md` dengan tarikh | ⬜ |
+| P7 | [hos] **Gerbang seronok (S3):** deploy versi penuh ke pementasan; SATU `~/bin/notify.sh "<5 baris>" warn` kepada pemilik: URL pementasan, main L1 hingga L5, "balas `batal <nombor kerja ini>` untuk tarik diri; diam hingga 17 Nov = teruskan"; tangkapan dalam `gambar` | §9 P7, S3, §7 | agen | 17 Nov | URL hidup versi penuh (gerbang); notify dihantar (`NOTIFY_KOD_KELUAR=1`, rc 0); baris S3 dalam `docs/02-DECISIONS.md` dengan tarikh | ✅ |
 | P8 | [hos] Pembetulan dari maklum balas pemilik (nota FILE DROP / jawapan flag), penalaan level (penyelesai kekal hijau); suara pemilik jika ada di FILE DROP sebelum 20 Nov (normalisasi -16 LUFS, OGG + MP3; S4: tiada = sintesis/CC0) | §4.5, S4, D16 | agen | 22 Nov | `pnpm test` + e2e hijau semula; D-n S4 direkod (ada/tiada suara, tahap borang AI most/all) | ⬜ |
 | P9 | [hos] Kit hantar §8: `pnpm shots` (kulit 630×500, 3 hingga 5 tangkapan 1280×720, GIF 10 s ≤ 3 MB), README penuh, `CREDITS.md`, `docs/HANTAR.md`, `docs/AWAM.md`, topik D21; teks lulus `~/gilap` gaya + `gilap topik`; `~/legasi/bin/legasi semak --kandidat <folder bahan>` keluar 0 | §8, H8, D16, D21 | agen | 25 Nov | fail wujud; gilap lulus; legasi rc 0 (keluar 1/2 = berhenti TERSEKAT); bahan di FILE DROP untuk pemilik baca | ⬜ |
 | P10 | [hos] Beku: tag `v1.0.0` (push), `pnpm zip` dari tag → `dist/angkat-rumah-web.zip` + semakan zip (buka, layan dari subfolder, tiada 404), hash zip dalam `docs/HANTAR.md`; zip ke FILE DROP | D15, H9 | agen | 26 Nov | `git ls-remote --tags origin v1.0.0`; zip lulus semakan; tiada ciri baharu selepas tag | ⬜ |
@@ -84,7 +86,7 @@ semasa runtime, tiada imej AI, tiada lebih 10 level, tiada muat naik itch atau r
 |---|---|---|---|---|
 | S1 | Tajuk | tidak | jawapan flag mana-mana / nota | **Angkat Rumah** |
 | S2 | Rupa (tangkapan tajuk + L3) | ya, oleh pelari | kad ⏸ rupa pelari selepas P3 (projek pameran); **dijawab 7 Nov: "ok, teruskan rupa ini"** | rupa pembina diteruskan selepas `reka_pemilik_hari` pelari (3 hari; PRD menyebut 7, pelari memendekkannya, jadual lebih longgar) |
-| S3 | Seronok: teruskan atau tarik diri | tidak | notify P7 (Telegram); tarik diri = `batal <kerja>` | teruskan |
+| S3 | Seronok: teruskan atau tarik diri | tidak | notify P7 (Telegram), **dihantar 7 Nov (D-40)**; tarik diri = `batal 1439` | teruskan |
 | S4 | Suara pemilik (FILE DROP sebelum 20 Nov) | tidak | NEXT.md + notify P7 menyebutnya | tiada suara: sintesis/CC0; borang AI ikut D16 |
 | S5 | Repo awam | **ya** | baris P11 Siapa = pemilik → TERSEKAT → flag AP-T | tiada lalai; entri tidak sah tanpanya |
 | S6 | Akaun itch + hantar | **ya** | baris P12 Siapa = pemilik → TERSEKAT → flag AP-T | tiada lalai |
