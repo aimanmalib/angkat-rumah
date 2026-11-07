@@ -1,6 +1,6 @@
-# Kemajuan P1 (7 Nov 2026)
+# Kemajuan P1 (7 Nov 2026) — SIAP
 
-- Siap: orientasi, `pnpm install`, gerbang tempatan P0 hijau (lint, tsc, vitest, build 5.8 kB).
-- Sedang: enjin peraturan `src/rules/` (jenis, grid, tapak, sah, keadaan/undo, level, penyelesai BFS).
-- Seterusnya: `tools/selesai.ts` + `pnpm levels:par`, L1 hingga L3, ujian ≥ 40, PELAN/NEXT/02-DECISIONS, hasil.json.
-- Halangan: tiada.
+- Siap: `src/rules/` (7 modul tulen), `tools/selesai.ts` + `pnpm levels:par`/`levels:semak`, L1 hingga L3 (par 4, 5, 9; semua
+  syarat PRD §4.6 + jarak kembali ≤ 3), 98 ujian vitest (66 peraturan), gerbang tempatan LULUS, klon bersih LULUS.
+- Dokumen: PELAN ⭐ + P1 ✅, NEXT → P2a, D-6 hingga D-9, README.
+- Halangan: tiada. Hasil dalam `.autopilot/hasil.json`.

@@ -1,0 +1,13 @@
+{
+  "status": "SIAP",
+  "potongan": "P1 enjin peraturan + penyelesai + L1 hingga L3",
+  "komit": ["3e8b146", "0141c7f", "29598f8"],
+  "deploy": [],
+  "ringkasan": "Otak permainan sudah siap: peraturan mengangkat rumah (gerak, pusing, apa yang boleh dilalui, undo, menang) ditulis dan diuji dengan 98 ujian, penyelesai automatik mengira par setiap level, dan tiga level pertama (lurus, melintasi pagar, lencong kebun kelapa dengan ayam) lulus semua syarat reka bentuk. Belum ada apa-apa untuk dilihat di skrin lagi; potongan seterusnya melukis papan kelabu dan kawalan.",
+  "sebab": "",
+  "gambar": [],
+  "pilihan": [],
+  "perlu_pemilik": "",
+  "lalai": "",
+  "catatan": "Gerbang tempatan LULUS (lint, tsc, 98 vitest, pnpm levels:semak, build 5.8 kB, tiada URL luar, pariti i18n 13 kunci) dan suite lulus dalam klon bersih git archive HEAD. Depot CI dan pagar dijalankan pelari. Kebergantungan baharu: tsx (MIT) untuk CLI penyelesai (D-6)."
+}
