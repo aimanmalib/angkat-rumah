@@ -63,3 +63,19 @@ describe('semakConfig tradition sources (D17)', () => {
     expect(semakConfig(url).join()).toMatch(/tradisi\.sumber\[1\]/);
   });
 });
+
+describe('semakConfig motion values (P6)', () => {
+  it('flags a missing juice block, a bad juice number and a bad leaf colour', () => {
+    const tiada = structuredClone(configFail) as { juice?: unknown };
+    delete tiada.juice;
+    expect(semakConfig(tiada).join()).toMatch(/juice tiada/);
+    const rosak = structuredClone(configFail) as { juice: { debu_ms: number; daun_warna: string[] }; masa_ms: { pusing: number } };
+    rosak.juice.debu_ms = 0;
+    rosak.juice.daun_warna = ['green'];
+    rosak.masa_ms.pusing = -1;
+    const s = semakConfig(rosak).join();
+    expect(s).toMatch(/juice\.debu_ms/);
+    expect(s).toMatch(/juice\.daun_warna/);
+    expect(s).toMatch(/masa_ms\.pusing/);
+  });
+});

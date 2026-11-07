@@ -22,11 +22,11 @@ export function buatKonteks(g: CanvasRenderingContext2D, cfg: ConfigGame, masa: 
 }
 
 /** Soft cast shadow, falling to the lower right (PRD §4.4), as an ellipse. */
-export function bayang(k: Konteks, x: number, y: number, rx: number, ry: number, kuat = 0.32): void {
+export function bayang(k: Konteks, x: number, y: number, rx: number, ry: number, kuat = 0.32, putar = 0): void {
   const { g } = k;
   g.fillStyle = alfa(k.cfg.seni.isyarat.bayang, kuat * (1 - k.masa * 0.25));
   g.beginPath();
-  g.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2);
+  g.ellipse(x, y, rx, ry, putar, 0, Math.PI * 2);
   g.fill();
 }
 

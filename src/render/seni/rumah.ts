@@ -23,6 +23,12 @@ export interface PilihanRumah {
   langkah: 0 | 1 | null;
   /** Extra tilt in radians (rotation wobble, P6). */
   condong?: number;
+  /** Drawing angle in radians, overriding `orientasi` while a turn is tweened (P6). */
+  sudut?: number;
+  /** Height factor 0..1: 1 = carried, 0 = set down (win animation, P6). Default 1. */
+  angkat?: number;
+  /** 0..1: bearers step out from under the set-down house and turn to face it (win, P6). */
+  kumpul?: number;
   /** True once the house stands on its new plot (feast scene): on the ground, no poles, no bearers. */
   berdiri?: boolean;
 }
@@ -42,12 +48,17 @@ export function titikTiang(sz: number): { x: number; y: number }[] {
 function bingkai(k: Konteks, o: PilihanRumah, angkat: number): void {
   const { g } = k;
   g.translate(o.cx, o.cy - angkat);
-  if (o.orientasi === 'menegak') g.rotate(Math.PI / 2);
-  if (o.condong) g.rotate(o.condong);
+  g.rotate(sudutRumah(o) + (o.condong ?? 0));
+}
+
+function sudutRumah(o: PilihanRumah): number {
+  return o.sudut ?? (o.orientasi === 'menegak' ? Math.PI / 2 : 0);
 }
 
 function pengusung(k: Konteks, o: PilihanRumah): void {
   const { g } = k;
+  const kumpul = o.kumpul ?? 0;
+  const keluar = kumpul * o.sz * k.cfg.juice.kumpul_jarak;
   const sz = o.sz;
   const n = o.perKaki * 2;
   // Bearers alternate sides of the pole, so people on one side stand 4·sz/n apart; size them to fit shoulder to shoulder.
@@ -67,7 +78,13 @@ function pengusung(k: Konteks, o: PilihanRumah): void {
       const kiri = i % 2 === 0;
       lukisOrang(
         k,
-        { x: cx + (kiri ? -1 : 1) * saiz * 0.42, y, hadap: kiri ? 0 : Math.PI, benih: sisi * 31 + i * 7 },
+        {
+          x: cx + (kiri ? -1 : 1) * saiz * 0.42 + sisi * keluar,
+          y,
+          // Gathered bearers turn to face the house they have just set down.
+          hadap: kumpul > 0.5 ? (sisi > 0 ? Math.PI : 0) : kiri ? 0 : Math.PI,
+          benih: sisi * 31 + i * 7,
+        },
         saiz,
         o.langkah === null ? null : ((o.langkah + i) % 2) as 0 | 1,
       );
@@ -191,12 +208,10 @@ function atap(k: Konteks, o: PilihanRumah): void {
 
 export function lukisRumah(k: Konteks, o: PilihanRumah): void {
   const { g, cfg } = k;
-  const angkat = o.berdiri ? 0 : o.sz * cfg.seni.angkat_rumah;
+  const angkat = o.berdiri ? 0 : o.sz * cfg.seni.angkat_rumah * (o.angkat ?? 1);
   const b = ofsetBayang(k);
   // Ground shadow of the house, offset to the lower right; shorter once it stands on the ground.
-  const panjang = o.orientasi === 'mendatar' ? o.sz * 2 : o.sz;
-  const lebar = o.orientasi === 'mendatar' ? o.sz : o.sz * 2;
-  bayang(k, o.cx + b.x + angkat * 0.4, o.cy + b.y + angkat * 0.4, panjang * 0.98, lebar * 0.98, o.berdiri ? 0.2 : 0.28);
+  bayang(k, o.cx + b.x + angkat * 0.4, o.cy + b.y + angkat * 0.4, o.sz * 2 * 0.98, o.sz * 0.98, o.berdiri ? 0.2 : 0.28, sudutRumah(o));
   if (!o.berdiri) {
     g.save();
     bingkai(k, o, 0);

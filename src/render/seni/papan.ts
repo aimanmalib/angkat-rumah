@@ -2,6 +2,7 @@ import type { ConfigGame } from '../../config';
 import { lantaiDiAtas, petakDi, saizTapak, type Grid, type Koordinat, type Tapak } from '../../rules';
 import type { Aliran } from '../../ui/aliran';
 import { pratontonPusing } from '../../ui/aliran';
+import type { Gerakan } from '../gerakan';
 import { asalGrid } from '../kanvas';
 import { buatKonteks, type Konteks } from './konteks';
 import {
@@ -19,6 +20,7 @@ import {
 import { lukisRumah, titikTiang } from './rumah';
 import { susunLukisan } from './susun';
 import { lukisCahaya, lukisLantaiGrid, lukisSawah } from './tanah';
+import { lukisDaun, lukisDebu, lukisLampionNaik, poseRumah } from './zarah';
 import { alfa } from './warna';
 
 /** Level board in the §4.4 art direction. The caller sets the DPR/letterbox transform; `t` is the animation clock. */
@@ -26,6 +28,8 @@ import { alfa } from './warna';
 export interface Pandangan {
   /** True while a rotate button is hovered, focused or held: draw the rotation destination (PRD §4.2). */
   sorotPusing: boolean;
+  /** Where the house is drawn this frame (tweens, wobble, win) and the particles (P6). */
+  gerakan: Gerakan;
 }
 
 function pusatTapak(o: Koordinat, s: number, t: Tapak): Koordinat {
@@ -79,13 +83,24 @@ function lukisRendah(k: Konteks, grid: Grid, o: Koordinat, tapak: Tapak): void {
   });
 }
 
-function lukisBerdiri(k: Konteks, grid: Grid, o: Koordinat, tapak: Tapak): void {
+function lukisBerdiri(k: Konteks, grid: Grid, o: Koordinat, tapak: Tapak, gerakan: Gerakan): void {
   const { s } = k;
   const tiang: Koordinat[] = [];
   for (const l of susunLukisan(grid, tapak)) {
     if (l.jenis === 'rumah') {
-      const c = pusatTapak(o, s, tapak);
-      lukisRumah(k, { cx: c.x, cy: c.y, orientasi: tapak.orientasi, sz: s, perKaki: 3, langkah: null });
+      const p = poseRumah(k, gerakan);
+      lukisRumah(k, {
+        cx: o.x + p.pusat.x * s,
+        cy: o.y + p.pusat.y * s,
+        orientasi: tapak.orientasi,
+        sz: s,
+        perKaki: 3,
+        langkah: p.langkah,
+        sudut: p.sudut,
+        condong: p.condong,
+        angkat: p.angkat,
+        kumpul: p.kumpul,
+      });
     } else if (l.jenis === 'jiran') lukisRumahJiran(k, o.x + l.x * s, o.y + l.y * s, l.lebar * s, l.tinggi * s);
     else {
       const px = o.x + l.x * s;
@@ -115,8 +130,11 @@ export function lukisPapan(g: CanvasRenderingContext2D, cfg: ConfigGame, a: Alir
   lukisLantaiGrid(k, grid, o);
   lukisSasaran(k, o, level.sasaran);
   lukisRendah(k, grid, o, tapak);
-  lukisBerdiri(k, grid, o, tapak);
+  lukisDebu(k, o, pandangan.gerakan);
+  lukisBerdiri(k, grid, o, tapak, pandangan.gerakan);
   lukisCahaya(k, lebar, tinggi);
+  lukisLampionNaik(k, o, pandangan.gerakan);
+  lukisDaun(k, lebar, tinggi, pandangan.gerakan);
   if (pandangan.sorotPusing && a.skrin === 'main') {
     const p = pratontonPusing(a.keadaan);
     garisTapak(k, o, p.tapak, p.sah ? isyarat.pratonton : isyarat.salah, p.sah ? 0.12 : 0.25);

@@ -162,6 +162,15 @@ html, body {
 #lapisan.bawah { justify-content: flex-end; background: transparent; }
 #lapisan.bawah #lapisan-kad { max-width: min(30rem, 100%); background: rgb(36 31 25 / 0.92); }
 
+/* Win: no dimming and a low card that fades in after the set-down (P6, --tunda from config juice.kad_menang_ms), so
+   the house, the gathering bearers and the lanterns stay in view. Opacity only: nothing blurred (WebKit). */
+#lapisan.menang { justify-content: flex-end; background: transparent; }
+#lapisan.menang #lapisan-kad { max-width: min(30rem, 100%); animation: kad-muncul 260ms ease-out var(--tunda, 0ms) both; }
+@keyframes kad-muncul {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
 /* Tradition: a page of reading, scrollable on short screens, with the three sources and the repository link. */
 #lapisan.tradisi #lapisan-kad { max-width: min(34rem, 100%); overflow-y: auto; overscroll-behavior: contain; text-align: left; }
 #lapisan.tradisi h2 { text-align: center; }

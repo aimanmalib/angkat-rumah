@@ -17,7 +17,7 @@ export type ButangKad = [string, Perintah] | [string, Perintah, boolean];
 
 export interface IsiKad {
   /** Extra class on the overlay: `bawah` keeps the scene visible, `tradisi` lays the long text out, `tetapan` stacks toggles. */
-  kelas: '' | 'bawah' | 'tradisi' | 'tetapan';
+  kelas: '' | 'bawah' | 'menang' | 'tradisi' | 'tetapan';
   tajuk: string;
   teks: string;
   sumber: Pautan[];
@@ -59,7 +59,7 @@ export function isiLapisan(a: Aliran, bahasa: Bahasa, tradisi: ConfigTradisi, ki
       return isiTetapan(a, bahasa, peranti);
     case 'menang':
       return {
-        kelas: '',
+        kelas: 'menang',
         tajuk: t(bahasa, 'menang.tajuk'),
         teks: tf(bahasa, 'menang.teks', { langkah: keadaan.langkah, par: keadaan.level.par }),
         sumber: [],

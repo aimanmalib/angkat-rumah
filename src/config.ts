@@ -89,11 +89,13 @@ export interface ConfigAudio {
 
 export interface ConfigGame {
   versi: number;
-  kanvas: { lebar: number; tinggi: number; petak: number };
+  /** `dpr_maks`: backing-store pixel ratio cap (P6, D-35): a 3× phone draws at 2×, 2.25× fewer pixels per frame. */
+  kanvas: { lebar: number; tinggi: number; petak: number; dpr_maks: number };
   grid: { lajur_maks: number; baris_maks: number; tapak: { panjang: number; lebar: number } };
   penyelesai: { had_keadaan: number };
   langkau: { saat: number; mula_semula: number };
   masa_ms: { gerak: number; pusing: number; goyang_darjah: number; tolak: number };
+  juice: ConfigJuice;
   lantai_alpha: number;
   lampu_mulai: number;
   sentuhan: { swipe_min_px: number; sasaran_min_px: number; jarak_min_px: number };
@@ -103,6 +105,29 @@ export interface ConfigGame {
   tradisi: ConfigTradisi;
   audio: ConfigAudio;
 }
+
+/** Motion polish (PRD §4.4): dust at the feet, the win (house set down, bearers gather, lanterns rise, leaf confetti). */
+export interface ConfigJuice {
+  debu_per_kaki: number;
+  debu_ms: number;
+  /** How far a dust puff drifts, in tiles. */
+  debu_jarak: number;
+  turun_ms: number;
+  kumpul_ms: number;
+  /** How far the bearers step out from their poles when they gather, in tiles. */
+  kumpul_jarak: number;
+  /** The win card fades in after this delay so the set-down is seen first (0 with reduced motion). */
+  kad_menang_ms: number;
+  lampion: number;
+  lampion_ms: number;
+  daun: number;
+  daun_ms: number;
+  daun_warna: string[];
+}
+
+const KUNCI_JUICE = [
+  'debu_per_kaki', 'debu_ms', 'debu_jarak', 'turun_ms', 'kumpul_ms', 'kumpul_jarak', 'kad_menang_ms', 'lampion', 'lampion_ms', 'daun', 'daun_ms',
+] as const;
 
 export const KUNCI_PALET: readonly (keyof Palet)[] = [
   'tanah', 'sawah', 'air', 'kayu', 'atap', 'pagar', 'daun', 'batu_alas', 'baju', 'langit',
@@ -133,6 +158,13 @@ function semakSeni(s: Partial<ConfigSeni> | undefined): string[] {
     const senarai = s[k];
     if (!Array.isArray(senarai) || senarai.length === 0 || !senarai.every(hex)) salah.push(`seni.${k} mesti senarai #rrggbb`);
   }
+  return salah;
+}
+
+function semakJuice(j: Partial<ConfigJuice> | undefined): string[] {
+  if (!j || typeof j !== 'object') return ['juice tiada'];
+  const salah: string[] = KUNCI_JUICE.filter((k) => !nomborPositif(j[k])).map((k) => `juice.${k} tidak sah`);
+  if (!Array.isArray(j.daun_warna) || j.daun_warna.length === 0 || !j.daun_warna.every(hex)) salah.push('juice.daun_warna mesti senarai #rrggbb');
   return salah;
 }
 
@@ -197,13 +229,16 @@ export function semakConfig(d: unknown): string[] {
   const c = d as Partial<ConfigGame> | null;
   if (!c || typeof c !== 'object') return ['config bukan objek'];
   if (c.versi !== 1) salah.push('versi mesti 1');
-  if (!c.kanvas || !nomborPositif(c.kanvas.lebar) || !nomborPositif(c.kanvas.tinggi) || !nomborPositif(c.kanvas.petak)) {
+  if (!c.kanvas || !nomborPositif(c.kanvas.lebar) || !nomborPositif(c.kanvas.tinggi) || !nomborPositif(c.kanvas.petak) || !nomborPositif(c.kanvas.dpr_maks)) {
     salah.push('kanvas tidak sah');
   }
   if (!c.grid || !nomborPositif(c.grid.lajur_maks) || !nomborPositif(c.grid.baris_maks)) salah.push('grid tidak sah');
   if (!c.langkau || !nomborPositif(c.langkau.saat) || !nomborPositif(c.langkau.mula_semula)) salah.push('langkau tidak sah');
   if (typeof c.lantai_alpha !== 'number' || c.lantai_alpha <= 0 || c.lantai_alpha > 1) salah.push('lantai_alpha 0..1');
-  if (!c.masa_ms || !nomborPositif(c.masa_ms.tolak)) salah.push('masa_ms.tolak tidak sah');
+  for (const k of ['gerak', 'pusing', 'goyang_darjah', 'tolak'] as const) {
+    if (!c.masa_ms || !nomborPositif(c.masa_ms[k])) salah.push(`masa_ms.${k} tidak sah`);
+  }
+  salah.push(...semakJuice(c.juice));
   if (!c.sentuhan || !nomborPositif(c.sentuhan.swipe_min_px) || !nomborPositif(c.sentuhan.sasaran_min_px)) {
     salah.push('sentuhan tidak sah');
   }
@@ -217,9 +252,20 @@ export function semakConfig(d: unknown): string[] {
   return salah;
 }
 
-/** Loads the config relative to the page (works under any subfolder). */
-export async function muatConfig(url = './config/game.json'): Promise<ConfigGame> {
-  const res = await fetch(url, { cache: 'no-cache' });
+const URL_CONFIG = './config/game.json';
+
+/** The download `public/awal.js` started before the bundle arrived (D-37); taken once, null when absent or failed. */
+async function ambilAwal(url: string): Promise<Response | null> {
+  const w = globalThis as { __configAwal?: Promise<Response | null> };
+  const awal = url === URL_CONFIG ? w.__configAwal : undefined;
+  w.__configAwal = undefined;
+  const res = await awal;
+  return res?.ok ? res : null;
+}
+
+/** Loads the config relative to the page (works under any subfolder), reusing the early download when there is one. */
+export async function muatConfig(url = URL_CONFIG): Promise<ConfigGame> {
+  const res = (await ambilAwal(url)) ?? (await fetch(url, { cache: 'no-cache' }));
   if (!res.ok) throw new Error(`config ${res.status}`);
   const d: unknown = await res.json();
   const salah = semakConfig(d);

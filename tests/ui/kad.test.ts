@@ -29,6 +29,11 @@ describe('overlay cards', () => {
     expect(isiLapisan(a, 'en', cfg.tradisi, 0)!.teks).toBe('2 steps · par 2');
   });
 
+  it('the win card is the low, undimmed kind so the win animation stays in view (P6)', () => {
+    const a = jalankan(jalankan(mulaAliran(LEVELS), { jenis: 'gerak', arah: 'kanan' }), { jenis: 'gerak', arah: 'kanan' });
+    expect(isiLapisan(a, 'en', cfg.tradisi, 0)!.kelas).toBe('menang');
+  });
+
   it('the tradition card lists exactly the configured sources plus the repository link, in both languages (D17)', () => {
     for (const bahasa of ['en', 'ms'] as const) {
       const isi = isiLapisan(mulaAliran(LEVELS, 0, 'tradisi'), bahasa, cfg.tradisi, 0)!;

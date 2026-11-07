@@ -2,6 +2,7 @@ import { EnjinAudio } from '../audio/enjin';
 import { bunyiPeralihan } from '../audio/peristiwa';
 import type { ConfigGame } from '../config';
 import { KAMUS, t, tf, type Bahasa } from '../i18n';
+import { kemasGerakan, mulaGerakan } from '../render/gerakan';
 import { saizKanvas, saizPenuh } from '../render/kanvas';
 import { lukisKenduri, type Pandang } from '../render/seni/kenduri';
 import { lukisPapan, type Pandangan } from '../render/seni/papan';
@@ -71,7 +72,7 @@ export function mulaPermainan(cfg: ConfigGame, levels: readonly Level[], bahasaM
     document.documentElement.dataset.audio = k;
   };
   enjin.setSenyap(aliran.senyap);
-  const pandangan: Pandangan = { sorotPusing: false };
+  const pandangan: Pandangan = { sorotPusing: false, gerakan: mulaGerakan(aliran.keadaan) };
   let jelma = { skala: 1, x: 0, y: 0 };
   /** Height of the feast card over the scene, in CSS px, measured when it is shown and kept for the tradition card. */
   let tutupKad = 0;
@@ -167,7 +168,7 @@ export function mulaPermainan(cfg: ConfigGame, levels: readonly Level[], bahasaM
   function saiz(): void {
     const r = papan.getBoundingClientRect();
     const kotak = { lebar: r.width, tinggi: r.height };
-    const dpr = Math.max(1, Math.min(3, window.devicePixelRatio || 1));
+    const dpr = Math.max(1, Math.min(cfg.kanvas.dpr_maks, window.devicePixelRatio || 1));
     jelma = SKRIN_PENUH.has(aliran.skrin) ? saizPenuh(kanvas, cfg, kotak, dpr) : { skala: saizKanvas(kanvas, cfg, kotak, dpr), x: 0, y: 0 };
     ukurTutup();
     lukis();
@@ -200,6 +201,7 @@ export function mulaPermainan(cfg: ConfigGame, levels: readonly Level[], bahasaM
     lapisan.hidden = !isi;
     if (!isi || (aliran.skrin === sebelum && aliran.skrin !== 'tetapan')) return;
     lapisan.className = isi.kelas;
+    lapisan.style.setProperty('--tunda', kurang() ? '0ms' : `${cfg.juice.kad_menang_ms}ms`);
     $('#lapisan-tajuk').textContent = isi.tajuk;
     $('#lapisan-teks').textContent = isi.teks;
     $('#lapisan-teks').hidden = !isi.teks;
@@ -243,6 +245,7 @@ export function mulaPermainan(cfg: ConfigGame, levels: readonly Level[], bahasaM
     aliran = jalankan(aliran, p, Date.now());
     enjin.setSenyap(aliran.senyap);
     for (const bunyi of bunyiPeralihan(sebelum, aliran, p)) enjin.main(bunyi);
+    pandangan.gerakan = kemasGerakan(pandangan.gerakan, sebelum, aliran, p, performance.now(), cfg);
     if (aliran.tolakan && aliran.tolakan !== sebelum.tolakan) {
       status.textContent = t(bahasa, 'status.tolak');
       window.clearTimeout(pemasaTolak);
