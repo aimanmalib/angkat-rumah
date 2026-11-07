@@ -1,3 +1,4 @@
+import { cpus, loadavg } from 'node:os';
 import { gzipSync } from 'node:zlib';
 import { expect, test, type Page, type Route } from '@playwright/test';
 
@@ -15,6 +16,16 @@ const KOS_MEDIAN_MS = 8;
 const KOS_P95_MS = 16;
 const FPS_MIN = 50;
 const UKUR_MS = 2000;
+
+// Timings are only meaningful when the host is not saturated by other sessions (measured 7 Nov: load 50 on 16 CPUs gave
+// WebKit 4.9 fps and a 2.1 s title on otherwise passing code). Above this the spec is skipped with the load recorded.
+const BEBAN_MAKS = cpus().length * 1.5;
+
+test.beforeEach(({ browserName }, info) => {
+  const beban = loadavg()[0]!;
+  info.annotations.push({ type: 'beban_hos', description: `${browserName} ${beban.toFixed(1)}` });
+  test.skip(beban > BEBAN_MAKS, `beban hos ${beban.toFixed(1)} > ${BEBAN_MAKS}: ukuran prestasi tidak sah`);
+});
 
 async function lambat3G(page: Page): Promise<void> {
   let taliBebas = 0;
