@@ -4,11 +4,27 @@
   "grid": { "lajur_maks": 12, "baris_maks": 9, "tapak": { "panjang": 4, "lebar": 2 } },
   "penyelesai": { "had_keadaan": 50000 },
   "langkau": { "saat": 90, "mula_semula": 2 },
-  "masa_ms": { "gerak": 120, "pusing": 180, "goyang_darjah": 3 },
+  "masa_ms": { "gerak": 120, "pusing": 180, "goyang_darjah": 3, "tolak": 450 },
   "lantai_alpha": 0.72,
   "lampu_mulai": 0.7,
   "sentuhan": { "swipe_min_px": 24, "sasaran_min_px": 44, "jarak_min_px": 8 },
   "had_dist_bait": 1572864,
+  "palet_kelabu": {
+    "latar": "#1f1f1f",
+    "tanah": "#5a5a5a",
+    "air": "#3a3f44",
+    "tinggi": "#262626",
+    "rendah": "#9a9a9a",
+    "titi": "#b4b4b4",
+    "garis": "#4c4c4c",
+    "kaki": "#d0d0d0",
+    "lantai": "#e6e6e6",
+    "pengusung": "#7a7a7a",
+    "garis_rumah": "#f5f5f5",
+    "sasaran": "#cfcfcf",
+    "pratonton": "#ffffff",
+    "salah": "#d23c3c"
+  },
   "palet": {
     "pagi": {
       "tanah": "#7d8a4a",

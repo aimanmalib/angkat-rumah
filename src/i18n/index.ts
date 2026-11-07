@@ -21,3 +21,8 @@ export function pilihBahasa(senarai: readonly string[] | undefined): Bahasa {
 export function t(bahasa: Bahasa, kunci: string): string {
   return KAMUS[bahasa][kunci] ?? KAMUS[BAHASA_LALAI][kunci] ?? kunci;
 }
+
+/** `t` with `{name}` placeholders filled from `nilai`. Unknown placeholders stay visible. */
+export function tf(bahasa: Bahasa, kunci: string, nilai: Record<string, string | number>): string {
+  return t(bahasa, kunci).replace(/\{(\w+)\}/g, (asal, nama: string) => (nama in nilai ? String(nilai[nama]) : asal));
+}

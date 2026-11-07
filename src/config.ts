@@ -12,18 +12,42 @@ export interface Palet {
   langit: string;
 }
 
+/** Flat greys for the P2a placeholder renderer (`src/render/papan.ts`); the §4.4 art uses `palet` instead. */
+export interface PaletKelabu {
+  latar: string;
+  tanah: string;
+  air: string;
+  tinggi: string;
+  rendah: string;
+  titi: string;
+  garis: string;
+  kaki: string;
+  lantai: string;
+  pengusung: string;
+  garis_rumah: string;
+  sasaran: string;
+  pratonton: string;
+  salah: string;
+}
+
+export const KUNCI_PALET_KELABU: readonly (keyof PaletKelabu)[] = [
+  'latar', 'tanah', 'air', 'tinggi', 'rendah', 'titi', 'garis', 'kaki', 'lantai', 'pengusung', 'garis_rumah', 'sasaran',
+  'pratonton', 'salah',
+];
+
 export interface ConfigGame {
   versi: number;
   kanvas: { lebar: number; tinggi: number; petak: number };
   grid: { lajur_maks: number; baris_maks: number; tapak: { panjang: number; lebar: number } };
   penyelesai: { had_keadaan: number };
   langkau: { saat: number; mula_semula: number };
-  masa_ms: { gerak: number; pusing: number; goyang_darjah: number };
+  masa_ms: { gerak: number; pusing: number; goyang_darjah: number; tolak: number };
   lantai_alpha: number;
   lampu_mulai: number;
   sentuhan: { swipe_min_px: number; sasaran_min_px: number; jarak_min_px: number };
   had_dist_bait: number;
   palet: { pagi: Palet; senja: Palet };
+  palet_kelabu: PaletKelabu;
 }
 
 export const KUNCI_PALET: readonly (keyof Palet)[] = [
@@ -48,6 +72,14 @@ export function semakConfig(d: unknown): string[] {
   if (!c.grid || !nomborPositif(c.grid.lajur_maks) || !nomborPositif(c.grid.baris_maks)) salah.push('grid tidak sah');
   if (!c.langkau || !nomborPositif(c.langkau.saat) || !nomborPositif(c.langkau.mula_semula)) salah.push('langkau tidak sah');
   if (typeof c.lantai_alpha !== 'number' || c.lantai_alpha <= 0 || c.lantai_alpha > 1) salah.push('lantai_alpha 0..1');
+  if (!c.masa_ms || !nomborPositif(c.masa_ms.tolak)) salah.push('masa_ms.tolak tidak sah');
+  if (!c.sentuhan || !nomborPositif(c.sentuhan.swipe_min_px) || !nomborPositif(c.sentuhan.sasaran_min_px)) {
+    salah.push('sentuhan tidak sah');
+  }
+  for (const k of KUNCI_PALET_KELABU) {
+    const v = c.palet_kelabu?.[k];
+    if (typeof v !== 'string' || !HEX.test(v)) salah.push(`palet_kelabu.${k} bukan #rrggbb`);
+  }
   for (const waktu of ['pagi', 'senja'] as const) {
     const p = c.palet?.[waktu];
     for (const k of KUNCI_PALET) {
