@@ -42,14 +42,15 @@ semasa, deploy semula, dan buktikan Perisai LULUS. Game, URL rahsia pementasan d
 Tiada yang sesuai untuk "dibina": pembaikan = menaik taraf imej rasmi hulu `nginx` (Docker Official Image, lesen BSD-2 nginx). Tiada kod baharu.
 
 ## ⭐ MULA DI SINI — keadaan
-P1 belum bermula. Mula di P1: pasang PELAN ini dari `ke-repo/` (perancang), sunting `deploy/compose.yaml` + `deploy/deploy.sh` ikut
-Keputusan 1–2, tambah D-xx dalam `docs/02-DECISIONS.md`, komit + push. Kemudian P2 [hos].
+P1 ✅ (10 Nov 2026): `compose.yaml` = `nginx:1.30.6-alpine`, `deploy.sh` cabang config-sama `up -d web` sebelum reload (D-42); BELUM
+dideploy — kontena masih 1.27, Perisai masih TIDAK LULUS. Seterusnya **P2 [hos]**: `df -h /` → `deploy/deploy.sh` dari tree bersih →
+semak imej + health → `bin/perisai imbas angkatrumah` → `gerbang` LULUS; isi tag + larian dalam D-42 + NEXT.md.
 
 ## Kemajuan
 
 | # | Potongan | Siapa | Bukti untuk SIAP | Status |
 |---|----------|-------|------------------|--------|
-| P1 | `deploy/compose.yaml` image → `nginx:1.30.6-alpine`; `deploy/deploy.sh` cabang config-sama menjalankan `$DC up -d web` sebelum reload (Keputusan 2); D-xx dalam `docs/02-DECISIONS.md`; `bash -n deploy/deploy.sh`; komit + push | agen | gerbang §3–§4 lulus; `git log` menunjukkan komit dalam `origin/main` | ⬜ |
+| P1 | `deploy/compose.yaml` image → `nginx:1.30.6-alpine`; `deploy/deploy.sh` cabang config-sama menjalankan `$DC up -d web` sebelum reload (Keputusan 2); D-xx dalam `docs/02-DECISIONS.md`; `bash -n deploy/deploy.sh`; komit + push | agen | gerbang §3–§4 lulus; `git log` menunjukkan komit dalam `origin/main` | ✅ 10 Nov 2026: `bash -n` OK; `nginx -t` atas 1.30.6 (token rekaan, `mktemp -d` dibuang) = `syntax is ok` / `test is successful`; `compose config` = `image: nginx:1.30.6-alpine`; D-42 |
 | P2 | [hos] `df -h /` (≥ 20 GB kosong) → `deploy/deploy.sh` (dari tree bersih) → `docker inspect -f '{{.Config.Image}}' angkat-rumah` = `nginx:1.30.6-alpine` → `cd ~/perisai && bin/perisai imbas angkatrumah` → `bin/perisai gerbang angkatrumah` = `LULUS · <tag baharu>`; rekod tag + larian dalam D-xx + NEXT.md; komit + push | agen | `deploy.sh --status` = `permainan 200 · akar 404`; Perisai `LULUS` atas tag `<sha HEAD>-<masa>` (bukan larian `20261110T124938Z-angkatrumah`); `perisai status` baris angkatrumah LULUS; triase angkatrumah tidak diubah | ⬜ |
 
 ## Perlu pemilik

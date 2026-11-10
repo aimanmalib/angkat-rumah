@@ -76,7 +76,9 @@ if ! cmp -s "$DIR/nginx/default.conf.baru" "$DIR/nginx/default.conf" || [ -z "$(
   $DC up -d --force-recreate web
 else
   rm -f "$DIR/nginx/default.conf.baru"
-  docker exec angkat-rumah nginx -s reload >/dev/null
+  lama=$($DC ps -q web)
+  $DC up -d web  # image/spec changed in compose.yaml → recreated (fresh nginx, no reload needed); no-op when identical (D-42)
+  [ "$($DC ps -q web)" != "$lama" ] || docker exec angkat-rumah nginx -s reload >/dev/null
 fi
 docker cp angkatrumah.traefik.yaml coolify-proxy:/traefik/dynamic/angkatrumah.yaml >/dev/null
 for _ in $(seq 20); do [ "$(docker inspect -f '{{.State.Health.Status}}' angkat-rumah)" = healthy ] && break; sleep 3; done
