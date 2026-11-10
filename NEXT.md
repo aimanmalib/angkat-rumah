@@ -9,4 +9,4 @@ normalisasi -16 LUFS, OGG + MP3, kredit dalam `CREDITS.md` + HANTAR §2; tiada =
 P9 sudah ✅ (kit hantar). P10 (beku `v1.0.0`, sasaran 26 Nov) hanya selepas P8 ✅; isi tag + sha256 zip dalam `docs/HANTAR.md`.
 Ingat D-20: zip P10 mesti membawa teks lesen OFL fon. fps iPhone hanya di telefon pemilik (D-36).
 
-Perisai #1767 (`docs/PELAN-perisai-tidak-lulus-angkatrumah-0dfcb70.md`): P1 ✅ imej `nginx:1.30.6-alpine` + `deploy.sh` (D-42); P2 [hos] deploy + imbas semula belum.
+Perisai #1767 (`docs/PELAN-perisai-tidak-lulus-angkatrumah-0dfcb70.md`): ✅ selesai 10 Nov 2026: pementasan `1b50cec-202611101329` atas `nginx:1.30.6-alpine`; Perisai LULUS (larian `20261110T132931Z-angkatrumah`, D-42).
