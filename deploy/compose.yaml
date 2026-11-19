@@ -3,7 +3,7 @@
 # silently keeps the old config after an edit (~/CLAUDE.md). The token path lives only in the generated host config.
 services:
   web:
-    image: nginx:1.30.6-alpine
+    image: nginx:1.30.7-alpine
     container_name: angkat-rumah
     restart: unless-stopped
     read_only: true
