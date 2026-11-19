@@ -9,4 +9,4 @@ normalisasi -16 LUFS, OGG + MP3, kredit dalam `CREDITS.md` + HANTAR §2; tiada =
 P9 sudah ✅ (kit hantar). P10 (beku `v1.0.0`, sasaran 26 Nov) hanya selepas P8 ✅; isi tag + sha256 zip dalam `docs/HANTAR.md`.
 Ingat D-20: zip P10 mesti membawa teks lesen OFL fon. fps iPhone hanya di telefon pemilik (D-36).
 
-Perisai/nginx #3003 (`docs/PELAN-naik-taraf-imej-nginx-laman-angkatrumah.md`): P1 ✅ 19 Nov 2026 compose `nginx:1.30.7-alpine` (CVE 18 Nov, D-43); seterusnya P2 deploy pementasan + imbas Perisai.
+Perisai/nginx #3003 (`docs/PELAN-naik-taraf-imej-nginx-laman-angkatrumah.md`): ✅ SELESAI 19 Nov 2026 — pementasan `2367f29-202611192204` atas `nginx:1.30.7-alpine` (healthy, 200·404); Perisai LULUS `20261119T220648Z-angkatrumah` (D-43).
