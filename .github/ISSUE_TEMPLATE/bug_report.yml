@@ -1,0 +1,40 @@
+name: Bug report
+description: Something in the game doesn't work or looks wrong
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: input
+    id: level
+    attributes:
+      label: Level (number or name), if it happened in a level
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: The keys or taps you used, in order, help most.
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser, device and operating system
+      placeholder: Safari on iPhone 13, iOS 18 · Firefox 140 on Windows 11
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where did you play?
+      options: [itch.io, a local build (pnpm dev or pnpm build), other]
+    validations:
+      required: true
+  - type: textarea
+    id: console
+    attributes:
+      label: Browser console errors, if any
+      render: text

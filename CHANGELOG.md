@@ -1,0 +1,38 @@
+# Changelog
+
+All notable changes to this project are documented here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+### Added
+
+- README in Malay (`README.ms.md`), a logo drawn as SVG, and community files: contributing guide, code of conduct,
+  security policy, issue and pull request templates. Documentation only; the game is unchanged.
+
+## [1.0.0] - 2026-11-20
+
+The version submitted to Game Off 2026. Built from 7 to 20 November 2026.
+
+### Added
+
+- Rules engine in pure TypeScript (`src/rules/`): a 4 by 2 house with carrier ends and a raised floor, moves, 90° turns,
+  unlimited undo, win on the four foundation stones.
+- Breadth-first solver (`pnpm levels:par`) that writes par into each level and checks it in the tests: the mechanic each
+  level teaches is required, and no dead end lies more than three steps from a shortest path.
+- Ten levels, from morning to dusk, with a total par of 128.
+- Art drawn in code with Canvas 2D: the kampung, the stilt house, twelve carriers, coconut palms, power poles, neighbours'
+  houses, bamboo fences, chickens, streams and footbridges, a title scene at dusk with twenty villagers and lanterns.
+- Animation: 120 ms moves, 180 ms turns with a 3° sway, dust at the carriers' feet, and a win where the house is set down
+  and the villagers gather. Reduced motion turns these off.
+- Level select, a Skip button after 90 seconds or two restarts, progress saved in the browser, the feast card after the
+  last level and a tradition card with three cited sources.
+- Audio: CC0 sound effects by Kenney, and a rooster crow and pentatonic music loop generated in code with Web Audio. Audio
+  starts only after the first input; mute with M.
+- Keyboard (arrows or WASD, Q and E, Z, R, Esc, M, F), swipe, an on-screen pad and turn buttons. Shift is never bound.
+- English and Malay text, following the browser language, switchable on the title screen.
+- `pnpm zip`: the itch.io zip built from a git tag in a clean export, with the same sha256 every time; `pnpm zip:semak`
+  serves it from a nested subfolder and plays it in WebKit and Chromium.
+
+[Unreleased]: https://github.com/aimanmalib/angkat-rumah/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/aimanmalib/angkat-rumah/releases/tag/v1.0.0
