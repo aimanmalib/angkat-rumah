@@ -2,6 +2,7 @@ import { mkdirSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { expect, test, type Page } from '@playwright/test';
 import { bacaLevel, kunciPar } from './jalan';
+import { pantauRalat } from './ralat';
 
 // Every level (PELAN P4a): play level 1 to the last with the par path computed from the game's own rules (e2e/jalan.ts).
 // Each win card must report exactly par steps; after the last level come the feast card and the tradition card (P4b), and
@@ -37,10 +38,7 @@ async function kadMuat(page: Page, bahagianMaks: number): Promise<void> {
 test('semua level selesai pada par, kemudian kenduri, kad tradisi dan pilih level penuh', async ({ page }, info) => {
   test.setTimeout(180_000);
   mkdirSync(folder, { recursive: true });
-  const ralat: string[] = [];
-  let dalamTangkapan = false; // WebKit screenshots inject a stylesheet the CSP refuses (see rupa.spec.ts)
-  page.on('console', (m) => m.type() === 'error' && !dalamTangkapan && ralat.push(m.text()));
-  page.on('pageerror', (e) => ralat.push(e.message));
+  const { ralat, tangkap } = pantauRalat(page);
   await page.goto('./');
   await expect(page.locator('#b-main')).not.toBeEmpty(); // config loaded, handlers attached
   await page.evaluate(() => document.fonts.ready);
@@ -53,12 +51,7 @@ test('semua level selesai pada par, kemudian kenduri, kad tradisi dan pilih leve
     await expect(page.locator('#hud-langkah')).toHaveText(teks('hud.langkah', { langkah: 0, par: level.par }));
     if (id >= 4) {
       await page.waitForTimeout(400);
-      dalamTangkapan = true;
-      try {
-        await page.screenshot({ path: join(folder, `p4a-l${id}-${info.project.name}.png`), caret: 'initial' });
-      } finally {
-        dalamTangkapan = false;
-      }
+      await tangkap(join(folder, `p4a-l${id}-${info.project.name}.png`));
     }
     for (const k of kunciPar(level)) await page.keyboard.press(k);
     await expect(page.locator('#lapisan')).toBeVisible();
@@ -70,12 +63,7 @@ test('semua level selesai pada par, kemudian kenduri, kad tradisi dan pilih leve
   await expect(page.locator('#lapisan-tajuk')).toHaveText(en['kenduri.tajuk']!);
   await page.waitForTimeout(400);
   await kadMuat(page, 0.5);
-  dalamTangkapan = true;
-  try {
-    await page.screenshot({ path: join(folder, `p4b-kenduri-${info.project.name}.png`), caret: 'initial' });
-  } finally {
-    dalamTangkapan = false;
-  }
+  await tangkap(join(folder, `p4b-kenduri-${info.project.name}.png`));
   await page.keyboard.press('Enter');
   await expect(page.locator('#lapisan-tajuk')).toHaveText(en['tradisi.tajuk']!);
   await expect(page.locator('#lapisan-sumber a')).toHaveCount(4);
@@ -84,12 +72,7 @@ test('semua level selesai pada par, kemudian kenduri, kad tradisi dan pilih leve
     expect(await a.getAttribute('rel')).toContain('noopener');
   }
   await kadMuat(page, 1);
-  dalamTangkapan = true;
-  try {
-    await page.screenshot({ path: join(folder, `p4b-tradisi-${info.project.name}.png`), caret: 'initial' });
-  } finally {
-    dalamTangkapan = false;
-  }
+  await tangkap(join(folder, `p4b-tradisi-${info.project.name}.png`));
   await page.keyboard.press('Enter');
   await expect(page.locator('#lapisan')).toBeHidden();
   await expect(page.locator('#pilih')).toBeVisible();

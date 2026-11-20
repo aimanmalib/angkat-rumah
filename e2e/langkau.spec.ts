@@ -2,6 +2,7 @@ import { mkdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { expect, test } from '@playwright/test';
 import { bacaLevel, kunciPar } from './jalan';
+import { pantauRalat } from './ralat';
 
 const en = JSON.parse(readFileSync(new URL('../src/i18n/en.json', import.meta.url), 'utf8')) as Record<string, string>;
 
@@ -12,9 +13,7 @@ const folder = process.env.AUTOPILOT_BUKTI_DIR ?? 'test-results/langkau';
 
 test('Langkau selepas 2 mula semula, kemajuan kekal selepas muat semula', async ({ page }, info) => {
   mkdirSync(folder, { recursive: true });
-  const ralat: string[] = [];
-  page.on('console', (m) => m.type() === 'error' && ralat.push(m.text()));
-  page.on('pageerror', (e) => ralat.push(e.message));
+  const { ralat, tangkap } = pantauRalat(page);
   await page.goto('./');
   await expect(page.locator('#b-main')).not.toBeEmpty(); // config loaded, handlers attached
   await page.locator('#b-main').click();
@@ -31,7 +30,7 @@ test('Langkau selepas 2 mula semula, kemajuan kekal selepas muat semula', async 
   await page.keyboard.press('r');
   await expect(langkau).toBeVisible();
   await page.waitForTimeout(300);
-  await page.screenshot({ path: join(folder, `p4b-langkau-${info.project.name}.png`), caret: 'initial' });
+  await tangkap(join(folder, `p4b-langkau-${info.project.name}.png`));
   await langkau.click();
   await expect(page.locator('#hud-nama')).toContainText('Level 2');
   // Finish level 2 on par, then reload: level 1 skipped, level 2 done, level 3 open.
@@ -44,7 +43,7 @@ test('Langkau selepas 2 mula semula, kemajuan kekal selepas muat semula', async 
   await expect(page.locator('.kad-level:disabled')).toHaveCount(7);
   await expect(page.locator('.kad-level.semasa')).toHaveAttribute('data-perintah', 'mainLevel:0');
   await page.waitForTimeout(300);
-  await page.screenshot({ path: join(folder, `p4b-pilih-${info.project.name}.png`), caret: 'initial' });
+  await tangkap(join(folder, `p4b-pilih-${info.project.name}.png`));
   // Pause menu from level 3 offers the level select; nothing overflows on a 320 px screen.
   await page.setViewportSize({ width: 320, height: 568 });
   await page.locator('[data-perintah="mainLevel:2"]').click();

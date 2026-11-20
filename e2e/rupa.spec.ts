@@ -2,25 +2,20 @@ import { mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { expect, test, type Page } from '@playwright/test';
 import { bacaLevel, kunciPar } from './jalan';
+import { pantauRalat } from './ralat';
 
 // Look check (PELAN P3): title and level 3 in the art direction, on WebKit iPhone 13 and Chromium 1440×900.
 // Screenshots go to $AUTOPILOT_BUKTI_DIR on the host (evidence for the owner's look review), else test-results/rupa.
 
 const folder = process.env.AUTOPILOT_BUKTI_DIR ?? 'test-results/rupa';
 
-// Playwright's WebKit screenshot injects its own stylesheet, which the staging CSP (D-15) refuses and logs. Console errors are
-// ignored only while a screenshot is being taken; everything the game itself logs still fails the test.
-let dalamTangkapan = false;
+// Console errors and the screenshot filter for the staging CSP: e2e/ralat.ts.
+type Tangkap = (laluan: string) => Promise<void>;
 
-async function tangkap(page: Page, nama: string, projek: string): Promise<void> {
+async function simpan(page: Page, tangkap: Tangkap, nama: string, projek: string): Promise<void> {
   mkdirSync(folder, { recursive: true });
   await page.waitForTimeout(400);
-  dalamTangkapan = true;
-  try {
-    await page.screenshot({ path: join(folder, `p3-${nama}-${projek}.png`), caret: 'initial' });
-  } finally {
-    dalamTangkapan = false;
-  }
+  await tangkap(join(folder, `p3-${nama}-${projek}.png`));
 }
 
 async function tiadaLimpahan(page: Page): Promise<void> {
@@ -45,15 +40,13 @@ async function papanBerpusatTanpaTajuk(page: Page): Promise<void> {
 }
 
 test('tajuk dan L3 dalam arah seni', async ({ page }, info) => {
-  const ralat: string[] = [];
-  page.on('console', (m) => m.type() === 'error' && !dalamTangkapan && ralat.push(m.text()));
-  page.on('pageerror', (e) => ralat.push(e.message));
+  const { ralat, tangkap } = pantauRalat(page);
   await page.goto('./');
   await expect(page.locator('#tajuk-nama')).toHaveText('Angkat Rumah');
   await expect(page.locator('#b-main')).toBeVisible();
   await page.evaluate(() => document.fonts.ready);
   await tiadaLimpahan(page);
-  await tangkap(page, 'tajuk', info.project.name);
+  await simpan(page, tangkap, 'tajuk', info.project.name);
 
   // Language toggle relabels the title without reload.
   await page.locator('[data-bahasa="ms"]').click();
@@ -75,11 +68,12 @@ test('tajuk dan L3 dalam arah seni', async ({ page }, info) => {
   const l3 = kunciPar(bacaLevel(3));
   for (const k of l3.slice(0, Math.ceil(l3.length / 2))) await page.keyboard.press(k);
   await tiadaLimpahan(page);
-  await tangkap(page, 'l3', info.project.name);
+  await simpan(page, tangkap, 'l3', info.project.name);
   expect(ralat).toEqual([]);
 });
 
 test('tajuk pada 320 px dan landskap telefon tidak melimpah', async ({ page }, info) => {
+  const { tangkap } = pantauRalat(page);
   for (const vp of [{ width: 320, height: 568 }, { width: 844, height: 390 }]) {
     await page.setViewportSize(vp);
     await page.goto('./');
@@ -87,17 +81,17 @@ test('tajuk pada 320 px dan landskap telefon tidak melimpah', async ({ page }, i
     await tiadaLimpahan(page);
     const kotak = await page.locator('#b-main').boundingBox();
     expect(kotak && kotak.y + kotak.height).toBeLessThanOrEqual(vp.height);
-    await tangkap(page, `tajuk-${vp.width}x${vp.height}`, info.project.name);
+    await simpan(page, tangkap, `tajuk-${vp.width}x${vp.height}`, info.project.name);
     // Level select at the same size must not overflow either, then into play: title buttons gone, board centred
     // (320 px portrait is the narrow-portrait CSS branch).
     await page.locator('#b-main').click();
     await expect(page.locator('#pilih')).toBeVisible();
     await tiadaLimpahan(page);
-    await tangkap(page, `pilih-${vp.width}x${vp.height}`, info.project.name);
+    await simpan(page, tangkap, `pilih-${vp.width}x${vp.height}`, info.project.name);
     await page.locator('[data-perintah="mainLevel:0"]').click();
     await expect(page.locator('#hud')).toBeVisible();
     await tiadaLimpahan(page);
     await papanBerpusatTanpaTajuk(page);
-    await tangkap(page, `main-${vp.width}x${vp.height}`, info.project.name);
+    await simpan(page, tangkap, `main-${vp.width}x${vp.height}`, info.project.name);
   }
 });
