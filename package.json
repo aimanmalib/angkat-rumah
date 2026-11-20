@@ -1,7 +1,7 @@
 {
   "name": "angkat-rumah",
   "private": true,
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Angkat Rumah: a turn-based grid puzzle about a village lifting a stilt house. Built during Game Off 2026.",
   "license": "MIT",
   "type": "module",
@@ -20,7 +20,9 @@
     "gerbang": "bash scripts/gerbang-ujian.sh",
     "levels:par": "tsx tools/selesai.ts --tulis",
     "levels:semak": "tsx tools/selesai.ts --semak",
-    "shots": "playwright test -c tools/shots/playwright.config.ts"
+    "shots": "playwright test -c tools/shots/playwright.config.ts",
+    "zip": "bash tools/zip/zip.sh",
+    "zip:semak": "bash tools/zip/semak.sh"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
