@@ -47,8 +47,11 @@ semasa runtime, tiada imej AI, tiada lebih 10 level, tiada muat naik itch atau r
   Kenney CC0 + sintesis kekal, borang AI **Most**), level tidak ditala (syarat §4.6 hijau). Pembetulan ujian: penapis ralat CSP
   tangkapan WebKit disatukan dalam `e2e/ralat.ts` (`langkau.spec` merah terhadap pementasan sebelum ini). e2e terhadap pementasan 28/28
   ujian fungsi lulus; prestasi tidak diukur semula kerana beban hos (D-44). Rupa tidak berubah: `pnpm shots` tidak perlu diulang.
-- **Seterusnya P10** (beku `v1.0.0`, sasaran 26 Nov): tag + push, `pnpm zip` dari tag, semakan zip (subfolder, tiada 404, lesen OFL
-  fon, D-20), sha256 dalam `docs/HANTAR.md`, zip ke FILE DROP. Jalankan e2e prestasi semula bila beban hos rendah sebelum tag.
+- **P10 ✅ (20 Nov, hos).** Tag `v1.0.0` = `96f290f` ditolak. `pnpm zip v1.0.0` → `dist/angkat-rumah-web.zip` (eksport bersih tag,
+  OFL di sebelah fon, sha256 boleh diulang), `pnpm zip:semak` lulus 14/14 dari subfolder bersarang tanpa 404; sha256 dalam
+  `docs/HANTAR.md`; zip di FILE DROP (D-45). e2e prestasi masih tidak bermakna kerana beban hos; kod pemapar tidak berubah sejak D-36.
+- **Seterusnya P11 (pemilik, 28 Nov):** repo awam ikut `docs/AWAM.md`; pembina menyemak `gh repo view … --json visibility` sahaja.
+  Kemudian P12 (pemilik hantar di itch, 28 hingga 29 Nov) dan P13. Tiada ciri baharu selepas tag (D15); pepijat = `v1.0.1` (D-45).
 
 ## Peraturan setiap potongan
 
@@ -84,7 +87,7 @@ semasa runtime, tiada imej AI, tiada lebih 10 level, tiada muat naik itch atau r
 | P7 | [hos] **Gerbang seronok (S3):** deploy versi penuh ke pementasan; SATU `~/bin/notify.sh "<5 baris>" warn` kepada pemilik: URL pementasan, main L1 hingga L5, "balas `batal <nombor kerja ini>` untuk tarik diri; diam hingga 17 Nov = teruskan"; tangkapan dalam `gambar` | §9 P7, S3, §7 | agen | 17 Nov | URL hidup versi penuh (gerbang); notify dihantar (`NOTIFY_KOD_KELUAR=1`, rc 0); baris S3 dalam `docs/02-DECISIONS.md` dengan tarikh | ✅ |
 | P8 | [hos] Pembetulan dari maklum balas pemilik (nota FILE DROP / jawapan flag), penalaan level (penyelesai kekal hijau); suara pemilik jika ada di FILE DROP sebelum 20 Nov (normalisasi -16 LUFS, OGG + MP3; S4: tiada = sintesis/CC0) | §4.5, S4, D16 | agen | 22 Nov | `pnpm test` + e2e hijau semula; D-n S4 direkod (ada/tiada suara, tahap borang AI most/all) | ✅ |
 | P9 | [hos] Kit hantar §8: `pnpm shots` (kulit 630×500, 3 hingga 5 tangkapan 1280×720, GIF 10 s ≤ 3 MB), README penuh, `CREDITS.md`, `docs/HANTAR.md`, `docs/AWAM.md`, topik D21; teks lulus `~/gilap` gaya + `gilap topik`; `~/legasi/bin/legasi semak --kandidat <folder bahan>` keluar 0 | §8, H8, D16, D21 | agen | 25 Nov | fail wujud; gilap lulus; legasi rc 0 (keluar 1/2 = berhenti TERSEKAT); bahan di FILE DROP untuk pemilik baca | ✅ |
-| P10 | [hos] Beku: tag `v1.0.0` (push), `pnpm zip` dari tag → `dist/angkat-rumah-web.zip` + semakan zip (buka, layan dari subfolder, tiada 404), hash zip dalam `docs/HANTAR.md`; zip ke FILE DROP | D15, H9 | agen | 26 Nov | `git ls-remote --tags origin v1.0.0`; zip lulus semakan; tiada ciri baharu selepas tag | ⬜ |
+| P10 | [hos] Beku: tag `v1.0.0` (push), `pnpm zip` dari tag → `dist/angkat-rumah-web.zip` + semakan zip (buka, layan dari subfolder, tiada 404), hash zip dalam `docs/HANTAR.md`; zip ke FILE DROP | D15, H9 | agen | 26 Nov | `git ls-remote --tags origin v1.0.0`; zip lulus semakan; tiada ciri baharu selepas tag | ✅ |
 | P11 | **Pemilik menjadikan repo awam** ikut `docs/AWAM.md` (S5: `ya paten v2` atau "repo game-off awam"). Pembina: bila sampai giliran, `gh repo view aimanmalib/angkat-rumah --json visibility`; `PUBLIC` = tanda ✅; jika tidak = TERSEKAT dengan langkah AWAM.md dalam bahasa biasa | §8, S5, D11 | pemilik | 28 Nov | `gh repo view` visibility PUBLIC | ⬜ |
 | P12 | **Pemilik muat naik zip dan hantar di itch** ikut `docs/HANTAR.md` (S6: log masuk GitHub, join jam sebelum 14 Nov). Pembina: tiada URL itch dalam jawapan = TERSEKAT; ada URL = `python3 ~/hackathon/entri.py status 2026-game-off-2026-github-tema-shift dihantar --url-projek <url>`, isi pautan "Play on itch" dalam README (teks sahaja, selepas tag) | §8, S6 | pemilik | 29 Nov | entri.json status `dihantar` + url | ⬜ |
 | P13 | [hos] Selepas hantar: SATU `~/bin/notify.sh` peringatan pemilik menilai 40 hingga 60 game pada 2 hingga 8 Dis (rating oleh AI dilarang); kemas NEXT.md | §9 P13 | agen | 29 Nov | notify rc 0; NEXT.md | ⬜ |

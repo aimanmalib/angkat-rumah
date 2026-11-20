@@ -96,5 +96,9 @@ README (P12). Menilai game lain (2 hingga 8 Dis) mesti dibuat sendiri; rating ol
 
 ## Zip (diisi P10)
 
-- Tag: belum
-- sha256 `angkat-rumah-web.zip`: belum
+- Tag: `v1.0.0` = komit `96f290f` (20 Nov 2026).
+- Bina semula: `pnpm zip v1.0.0` (eksport bersih tag, sha256 sama setiap kali), semak: `pnpm zip:semak`.
+- `angkat-rumah-web.zip`: 92,564 bait, 19 fail, `index.html` di akar, lesen fon `assets/OFL-YoungSerif.txt`.
+- sha256 `angkat-rumah-web.zip`: `7f31c7e20a1c3e53dec06d5c253d1fa5805a580d496c16ad119084441bcbb95e`
+- Di FILE DROP: `game-off-2026-angkat-rumah-web-v1.0.0.zip` (fail yang sama; nama ditukar ke `angkat-rumah-web.zip` semasa muat naik
+  tidak wajib).
