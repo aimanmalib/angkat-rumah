@@ -1,20 +1,38 @@
-# Angkat Rumah
+<p align="center"><img src="docs/readme/logo.svg" width="112" height="112" alt="Angkat Rumah logo: a stilt house carried on a pole by four villagers"></p>
 
-A turn-based browser puzzle: the whole village lifts a wooden stilt house, and you steer it across the yard to its new plot.
+<h1 align="center">Angkat Rumah</h1>
+
+<p align="center"><img src="https://img.shields.io/badge/Game%20Off-2026-f0b53c" alt="Game Off 2026"> <img src="https://img.shields.io/badge/theme-Shift-a5652e" alt="Theme: Shift"> <img src="https://img.shields.io/badge/plays%20in-the%20browser-3f8f8a" alt="Plays in the browser"> <img src="https://img.shields.io/badge/tag-v1.0.0-5e4a44" alt="Tag v1.0.0"> <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-informational" alt="Licence: MIT"></a></p>
+
+<p align="center"><b>The whole village lifts a wooden stilt house. You steer it, one tile at a time.</b> · <i>Sekampung mengangkat rumah panggung. Anda memandunya, petak demi petak.</i><br>
+<a href="#play-it">play</a> · <a href="#controls">controls</a> · <a href="#run-it-from-a-clean-clone">run it</a> · <a href="#tests-and-what-was-measured">tests</a> · <a href="CREDITS.md">credits</a> · <a href="CHANGELOG.md">changelog</a> · <a href="README.ms.md">Bahasa Melayu</a> · Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a></p>
 
 ![Level 6: the village carries the house past a low fence, turns it and sets it down on the new plot](docs/media/angkat-rumah.gif)
 
-**Play on itch:** link added after submission.
+In Malay and Bugis villages, neighbours once moved a whole house by lifting it on poles and carrying it together. Nobody
+owned a crane; a house moved because enough people turned up on the same morning. That picture is the whole game: a
+turn-based puzzle where twelve villagers carry a 4 by 2 tile stilt house across the yard to its new plot.
 
-Built during **Game Off 2026**, GitHub's game jam with the theme "Shift". This repository was created during the jam on
-7 Nov 2026; its first commit is `61ffb43`.
+The jam theme is Shift, and the game takes it literally: you shift a house. The raised floor in the middle passes over low
+fences and streams, but the carriers at the two ends need firm ground or a footbridge under their feet. Turning the house
+swings those ends to new tiles, so every turn is a small question of where the carriers will stand. Ten levels run from
+morning to dusk, each with a step count and a par, and the last one ends with a feast.
 
-## The idea
+Built for **Game Off 2026**, GitHub's annual game jam (November 2026), theme "Shift". This repository was created during the
+jam on 7 November 2026; its first commit is `61ffb43` and the history shows the order the work was done in.
 
-In Malay and Bugis villages, neighbours once moved a whole house by lifting it on poles and carrying it together. The game
-takes the theme literally: you shift a house. It is 4 by 2 tiles, carried by twelve villagers at its two ends. The raised
-floor in the middle passes over low fences and streams, but the carriers need firm ground or a footbridge under their feet.
-Ten levels, each with a step count and a par.
+[Bahasa Melayu: README.ms.md](README.ms.md)
+
+| | |
+|---|---|
+| ![Title screen at dusk: the house on the shoulders of twenty villagers](docs/media/shot-1-title.png) | ![Level 6 halfway: the house beside a low fence](docs/media/shot-2-level-6.png) |
+| ![Level 7 won: lanterns rise and leaves fall](docs/media/shot-3-level-won.png) | ![The feast after the last level](docs/media/shot-5-feast.png) |
+
+## Play it
+
+The game is published on itch.io as an HTML game that runs in the browser; the itch page link is added here once the entry
+is submitted. Until then, build it yourself in two commands (below). The release build is a 92,564 byte zip with 19 files
+that makes no network requests and runs from any subfolder of a web server.
 
 ## Controls
 
@@ -28,11 +46,43 @@ Ten levels, each with a step count and a par.
 | Mute | M | Settings |
 | Fullscreen | F | Settings |
 
-Enter and Space confirm menus. The game runs in English or Malay (Bahasa Melayu); it follows the browser language and can be
-switched on the title screen. Progress is saved in the browser. A Skip button appears after 90 seconds on one level or after
-two restarts, so nobody gets stuck.
+Enter and Space confirm menus. Shift is never bound, so holding it cannot open the Windows Sticky Keys prompt. The board
+always shows a faint outline of where the house would stand after a turn, drawn in red when that turn is not allowed, and a
+refused move marks the tiles that broke the rule. The game runs in English or Malay (Bahasa Melayu); it follows the browser language and can be switched on the title
+screen. Progress is saved in the browser. A Skip button appears after 90 seconds on one level or after two restarts, so
+nobody gets stuck.
 
-## Run it
+## The rules in one minute
+
+- The house covers 4 by 2 tiles. The two middle columns are the raised floor; the two end columns are where the carriers
+  walk.
+- Floor tiles may sit over low things: a bamboo fence, a bush, a chicken or a stream. A chicken crows and flaps when the
+  floor passes over it.
+- Carrier tiles must be firm ground or a plank footbridge. Tall things (coconut palms, power poles, neighbours' houses)
+  block the whole house.
+- A turn rotates the house 90° about its centre. A move and a turn each count as one step.
+- Win by setting the four corner posts on the four golden foundation stones.
+
+## The ten levels
+
+Par is the shortest solution, found by the solver and written into each level file by `pnpm levels:par`, never by hand.
+
+| # | Level | Malay name | Par | What it teaches |
+|---|---|---|---|---|
+| 1 | Straight ahead | Lurus ke depan | 4 | moving the house |
+| 2 | Over the fence | Melintasi pagar | 5 | the floor passes over a low fence |
+| 3 | Round the coconut grove | Lencong kebun kelapa | 9 | tall things block, find the way round |
+| 4 | Tight corner | Selekoh sempit | 11 | a turn is required |
+| 5 | The footbridge | Titi sungai | 9 | carriers cross water only on a footbridge |
+| 6 | Fence and turn | Pagar dan pusing | 12 | fences and turns together |
+| 7 | Two streams | Dua anak sungai | 16 | two crossings, six shortest routes |
+| 8 | Fence maze | Labirin pagar | 18 | reading a maze of fences |
+| 9 | Winding lane | Lorong berliku | 19 | a long lane of turns |
+| 10 | The last plot | Tapak terakhir | 25 | everything at once, then the feast |
+
+Total par for the game is 128.
+
+## Run it from a clean clone
 
 Requires Node 22 and pnpm.
 
@@ -40,46 +90,101 @@ Requires Node 22 and pnpm.
 pnpm i && pnpm dev
 ```
 
+Open the address Vite prints. Other commands:
+
 ```sh
 pnpm build                      # static build in dist/, works from any subfolder
-bash scripts/gerbang-ujian.sh   # lint, typecheck, tests, build, size and i18n checks
-pnpm levels:par                 # the solver writes par into levels/*.json (never by hand)
+bash scripts/gerbang-ujian.sh   # lint, typecheck, unit tests, solver, build, size, no external URLs, i18n parity
+pnpm levels:par                 # the solver writes par into levels/*.json
 pnpm e2e                        # Playwright: WebKit (iPhone 13) and Chromium
+pnpm zip v1.0.0                 # the itch zip, built from the tag in a clean export (same sha256 every time)
+pnpm zip:semak                  # unpacks the zip, serves it from a nested subfolder and plays it in both browsers
 pnpm shots                      # itch cover, screenshots and the GIF in docs/media/ (needs ffmpeg)
 ```
 
-Levels live in `levels/NN-slug.json`. The rules engine in `src/rules/` is pure TypeScript with no DOM; a breadth-first solver
-checks every level in `pnpm test` against its design rule (par range, the mechanic it teaches, and no dead end further than
-three steps from a shortest path).
+## How it meets the jam's rating categories
 
-## Screenshots
+Game Off entries are rated by other participants. This is where each category can be judged.
 
-| | |
+| Category | Where to look |
 |---|---|
-| ![Title screen at dusk: the house on the shoulders of twenty villagers](docs/media/shot-1-title.png) | ![Level 6 halfway: the house beside a low fence](docs/media/shot-2-level-6.png) |
-| ![Level 7 won: lanterns rise and leaves fall](docs/media/shot-3-level-won.png) | ![The feast after the last level](docs/media/shot-5-feast.png) |
+| Gameplay | Ten levels, each checked by a breadth-first solver: par, number of shortest solutions, the mechanic it must teach, and no dead end further than three steps from a shortest path. Unlimited undo and a Skip button keep it fair. |
+| Graphics | Every pixel is drawn in code with Canvas 2D (`src/render/seni/`): a top-down kampung from morning on level 1 to dusk on level 10, twenty villagers on the title screen, lanterns, a Malay roof with crossed gable ends. No image files, no image generator. |
+| Audio | Human-made CC0 sound effects by Kenney for footsteps, wood creaks and a three-beat drum on a win; the rooster and a pentatonic music loop are generated in code with Web Audio (`src/audio/gelung.ts`). Full list in `CREDITS.md`. |
+| Innovation | The house is the cursor. Its two kinds of tile (floor that passes over, ends that need ground) turn a plain grid into a puzzle about where twelve people put their feet. |
+| Theme interpretation | "Shift" read as a verb a whole village once did together: to shift house. The title screen says it: *shift (verb): to move house.* |
+| Overall | A short, finished game in two languages, playable on a phone or a desktop browser, with a tradition card that cites its sources. |
 
-## Built with
+## Tests and what was measured
 
-Vite, TypeScript and Canvas 2D. No game engine and no network requests at runtime: no CDN, no web fonts from elsewhere, no
-analytics. All graphics are drawn in code. The project was scaffolded by hand in the shape of the `vanilla-ts` Vite template
-(MIT).
+Measured on 20 November 2026. No file in `src/`, `levels/`, `public/`, `e2e/` or `tools/` has changed since the `v1.0.0` tag.
 
-## How it was made
+| Check | Command | Result |
+|---|---|---|
+| Lint and typecheck | `bash scripts/gerbang-ujian.sh` | clean |
+| Unit tests (rules engine, solver gates, render rules, audio, config, i18n) | same | 269 tests in 25 files passed, 5.6 s |
+| Every level solvable at its written par | `pnpm levels:semak` | 10 of 10; total par 128; 5 to 38 reachable states per level |
+| Build size | same | `dist/` 157,826 bytes, limit 1,572,864 (1.5 MB) |
+| No external URL in the build | same | none, apart from the tradition card's cited sources and the repository link |
+| English and Malay strings | same | 85 keys in each file, same keys |
+| End-to-end in real browser engines | `pnpm e2e --workers=2` | 30 of 30 passed: WebKit with the iPhone 13 profile and desktop Chromium |
+| Title screen on a throttled connection | part of `pnpm e2e` | 1.8 s on Fast 3G in both engines |
+| Itch zip is reproducible | `pnpm zip v1.0.0` | 92,564 bytes, 19 files, sha256 `7f31c7e20a1c3e53dec06d5c253d1fa5805a580d496c16ad119084441bcbb95e`, the same hash as when the tag was cut |
+
+The end-to-end suite plays every level at par and checks each win card's step count, then the feast, the tradition card
+and the level select. It also wins level 1 with the on-screen pad, drives touch, pause, mute, language and fullscreen,
+checks that Skip appears after two restarts and that progress survives a reload, that nothing scrolls sideways at 320 px
+wide or in landscape on a phone, that reduced motion shows the win card at once, that audio starts only after the first
+input, and that the console stays free of errors.
+
+### Tested with
+
+Node 22.23.5, pnpm 12.9.1, Vite 8.3.6, TypeScript 6.0.3, Vitest 5.1.0, Playwright 1.64.1 with its own WebKit and Chromium builds.
+
+## Limits and honest notes
+
+- **Not tested on a real phone by the automated suite.** It runs WebKit with the iPhone 13 screen and touch profile, which is
+  close to Safari on an iPhone but not the same thing.
+- **Frame rate numbers from the build server are not meaningful.** The suite measures frame times, but the shared server it
+  runs on was under heavy load on 20 November (load average 14 to 26 on 16 cores), and headless WebKit there drew the title
+  screen at about 13 frames per second while Chromium held 60. A fair frame rate figure needs a quiet machine or a real
+  phone.
+- **One timing flake under load.** With eight parallel workers on the same loaded server, one WebKit layout test hit its 30 s
+  timeout; with two workers the full suite passed.
+- **Levels are not tuned from player data.** No outside players had tried the game when it was frozen; the levels pass every
+  solver rule, and that is the only evidence of difficulty so far.
+- **No voice acting.** The planned "one, two, three, lift" call was not recorded, so the game has none.
+- **Deliberately out of scope:** a level editor, levels generated at runtime, real-time physics, moving animals, online
+  leaderboards, accounts, analytics, multiplayer, story or dialogue, a mobile app, AI-generated images, any AI service at
+  runtime, and more than ten levels. No features are added after the `v1.0.0` tag.
+
+## How the code is laid out
+
+| Path | What is in it |
+|---|---|
+| `src/rules/` | The rules engine: house footprint, move, turn, legality, win, undo. Pure TypeScript, no DOM. |
+| `tools/selesai.ts` | The breadth-first solver behind `pnpm levels:par` and the level tests. |
+| `levels/NN-slug.json` | One file per level: the grid, the start, the stones, the par. |
+| `src/render/seni/` | All the art, drawn in code: ground, house, villagers, objects, lanterns, the feast. |
+| `src/audio/` | Web Audio engine, the generated rooster and music loop. |
+| `public/config/game.json` | Every value that may change: palette, art and animation timings, Skip thresholds, swipe distances, audio files and music seed, size limit, tradition sources. Read at runtime and checked on load. |
+| `src/i18n/en.json`, `ms.json` | Every word on screen, in English and Malay. |
+| `e2e/` | Playwright tests for WebKit (iPhone 13) and Chromium. |
+
+## How AI is used
 
 - An AI coding agent (Claude, run by the author's own build pipeline) wrote the code, the level layouts, the in-code art and
   the English and Malay text.
-- A person chose the idea, approved the art direction and play-tested the game on a phone.
+- A person chose the idea and approved the art direction from screenshots of the title screen and level 3.
 - The sound effects are human-made CC0 recordings by Kenney; the rooster and the music loop are generated in code.
 - Every level was checked by a solver; no image in the game or this repository was made by an image generator.
-- The full decision log is in `docs/02-DECISIONS.md` and the commit history shows the order the work was done in.
-- Jam AI disclosure: most of the game was made with AI, with human-made audio (see `CREDITS.md`).
+- The commit history shows the order the work was done in; technical decisions are logged in `docs/02-DECISIONS.md` (in
+  Malay).
 
-## Deliberately out of scope
+### AI disclosure
 
-A level editor, levels generated at runtime, real-time physics, moving animals, online leaderboards, accounts, analytics,
-multiplayer, story or dialogue, a mobile app, AI-generated images, any AI service at runtime, and more than ten levels. No
-features are added after the `v1.0.0` tag.
+Jam AI disclosure: most of the game was made with AI, in code, art and text, with human-made audio (see `CREDITS.md`). The
+game uses no AI at runtime and sends nothing over the network.
 
 ## The tradition and sources
 
@@ -90,6 +195,28 @@ the Philippines. The game's tradition card links these sources:
 - detikProperti, 15 August 2023: [Mengenal Tradisi Angkat Rumah di Sulawesi & NTB, Budaya Unik Pindahan](https://www.detik.com/properti/berita/d-6877358/mengenal-tradisi-angkat-rumah-di-sulawesi-ntb-budaya-unik-pindahan)
 - Wikipedia: [Communal work (bayanihan)](https://en.wikipedia.org/wiki/Bayanihan)
 
+## Documentation
+
+| File | What it covers |
+|---|---|
+| [`CREDITS.md`](CREDITS.md) | Font, every sound file with its pack, URL and original name, and what is generated in code |
+| [`CHANGELOG.md`](CHANGELOG.md) | What went into `v1.0.0` |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md) | Setting up, the test gate, the rules for levels, text and art |
+| [`SECURITY.md`](SECURITY.md) | How to report a security problem privately |
+| [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) | Contributor Covenant 2.0 |
+
+## Built with
+
+Vite, TypeScript and Canvas 2D. No game engine and no network requests at runtime: no CDN, no web fonts from elsewhere, no
+analytics. The one bundled font is Young Serif (SIL Open Font License 1.1). The project was scaffolded by hand in the shape of
+the `vanilla-ts` Vite template (MIT).
+
 ## License
 
-Code: MIT, see `LICENSE`. Font, sound effects and their licences: `CREDITS.md`.
+Code: MIT, see [`LICENSE`](LICENSE). Font, sound effects and their licences: [`CREDITS.md`](CREDITS.md).
+
+## Work with Sasa Teguh
+
+I built this project. I run [Sasa Teguh](https://sasateguh.com), a studio in Malaysia that builds websites found on Google and in AI answers, and sets up systems like this one for businesses.
+
+[Book a call](https://sasateguh.com/book) · hello@sasateguh.com · [More from Sasa Teguh](https://github.com/sasateguh)
