@@ -50,6 +50,10 @@ semasa runtime, tiada imej AI, tiada lebih 10 level, tiada muat naik itch atau r
 - **P10 ✅ (20 Nov, hos).** Tag `v1.0.0` = `96f290f` ditolak. `pnpm zip v1.0.0` → `dist/angkat-rumah-web.zip` (eksport bersih tag,
   OFL di sebelah fon, sha256 boleh diulang), `pnpm zip:semak` lulus 14/14 dari subfolder bersarang tanpa 404; sha256 dalam
   `docs/HANTAR.md`; zip di FILE DROP (D-45). e2e prestasi masih tidak bermakna kerana beban hos; kod pemapar tidak berubah sejak D-36.
+- **Gilap akhir ✅ (20 Nov, penyelaras).** Lorong `readme` digabung `6bb5f6a` tanpa konflik: README juri + `README.ms.md`, logo SVG
+  `docs/readme/`, fail komuniti (CONTRIBUTING, CODE_OF_CONDUCT, SECURITY, CHANGELOG, templat isu/PR). Ayat "play-tested the game on a
+  phone" dibuang dari teks itch dalam `docs/HANTAR.md` supaya sama dengan README (D-46). `semak_hantar` = satu GAGAL sahaja (repo
+  PRIVATE, langkah pemilik P11); tiada deploy (dokumen sahaja). Entri dibekukan `entri.py beku`.
 - **Seterusnya P11 (pemilik, 28 Nov):** repo awam ikut `docs/AWAM.md`; pembina menyemak `gh repo view … --json visibility` sahaja.
   Kemudian P12 (pemilik hantar di itch, 28 hingga 29 Nov) dan P13. Tiada ciri baharu selepas tag (D15); pepijat = `v1.0.1` (D-45).
 

@@ -58,7 +58,7 @@ ditampal; bahagian bertanda **EN** ditampal dalam bahasa Inggeris.
 
 **Credits** (**EN**, di bawah huraian):
 
-> Code, in-code art, levels and text: made with an AI coding agent, directed and play-tested by the author.
+> Code, in-code art, levels and text: made with an AI coding agent, directed by the author.
 > Sound effects: Kenney (kenney.nl), CC0. Rooster and music loop: generated in code. Font: Young Serif, SIL Open Font
 > License 1.1. Full list with sources: the credits file in the repository.
 > Code (MIT): https://github.com/aimanmalib/angkat-rumah
@@ -66,7 +66,7 @@ ditampal; bahagian bertanda **EN** ditampal dalam bahasa Inggeris.
 **AI use** (**EN**, 4 baris, di bawah kredit):
 
 > AI use: an AI coding agent wrote the code, the level layouts, the art (drawn in code, no image generator) and the text.
-> A person chose the idea, approved the art direction and play-tested the game on a phone.
+> A person chose the idea and approved the art direction from screenshots of the title screen and level 3.
 > The sound effects are human-made CC0 recordings; the music loop and the rooster are generated in code.
 > Every level was checked by a solver; the full decision log is public in the repository.
 
@@ -74,12 +74,13 @@ ditampal; bahagian bertanda **EN** ditampal dalam bahasa Inggeris.
 
 | Soalan | Jawapan |
 |---|---|
-| Penggunaan AI, tahap | **Most** (PRD D16: ada kandungan buatan manusia dalam game, iaitu SFX CC0 Kenney, dan pemilik mengarah serta menguji) |
+| Penggunaan AI, tahap | **Most** (PRD D16: ada kandungan buatan manusia dalam game, iaitu SFX CC0 Kenney, dan pemilik mengarah) |
 | Bidang | **Code**, **Art** (seni dilukis kod), **Text** (teks UI EN dan BM) |
 | Repo | https://github.com/aimanmalib/angkat-rumah |
 
-Ayat "play-tested the game on a phone" (di sini dan dalam README) mesti benar: jika anda tidak bermain di pementasan
-sebelum hantar, beritahu autopilot supaya ayat itu ditukar sebelum beku (D16, kejujuran borang).
+Ayat "play-tested the game on a phone" dibuang pada 20 Nov 2026 (D-46): tiada bukti pemilik bermain (S3 ditutup ikut lalai, D-44), dan
+README sudah memakai ayat yang sama seperti di atas. Jika anda bermain game di telefon sebelum hantar, anda boleh menambahnya semula
+di sini dan dalam README (D16, kejujuran borang).
 
 S4 ditutup 20 Nov 2026 tanpa suara pemilik (D-44): kredit di atas kekal, tahap **Most**. Jika suara tetap dihantar sebelum beku,
 tahap kekal **Most** dan kredit menambah "voice: recorded by the author".
