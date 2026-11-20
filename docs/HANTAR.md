@@ -81,7 +81,8 @@ ditampal; bahagian bertanda **EN** ditampal dalam bahasa Inggeris.
 Ayat "play-tested the game on a phone" (di sini dan dalam README) mesti benar: jika anda tidak bermain di pementasan
 sebelum hantar, beritahu autopilot supaya ayat itu ditukar sebelum beku (D16, kejujuran borang).
 
-Jika suara pemilik ditambah sebelum beku (S4), tahap tetap **Most**; tambah "voice: recorded by the author" dalam kredit.
+S4 ditutup 20 Nov 2026 tanpa suara pemilik (D-44): kredit di atas kekal, tahap **Most**. Jika suara tetap dihantar sebelum beku,
+tahap kekal **Most** dan kredit menambah "voice: recorded by the author".
 
 ## 4. Repo GitHub (oleh pemilik semasa menjadikannya awam)
 

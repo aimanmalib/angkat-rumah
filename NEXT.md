@@ -1,12 +1,12 @@
 # NEXT
 
-Langkah seterusnya: **P8 [hos] pembetulan dari maklum balas pemilik**, tetapi tidak sebelum **20 Nov 2026 16:00 UTC** (S3 hingga
-17 Nov, suara S4 hingga 20 Nov; D-41). Sebelum itu, tanpa nota di FILE DROP atau jawapan flag: GAGAL dengan
-`cuba semula selepas 2026-11-20 16:00 UTC`. P8: tala level jika perlu (penyelesai hijau, `pnpm levels:par`); suara di FILE DROP =
-normalisasi -16 LUFS, OGG + MP3, kredit dalam `CREDITS.md` + HANTAR §2; tiada = kekal CC0/sintesis. Rekod D-n S4 (borang AI kekal
-**most**, D-41). Jika rupa berubah: `pnpm shots` semula.
+Langkah seterusnya: **P10 [hos] beku `v1.0.0`** (sasaran 26 Nov 2026). P8 ✅ 20 Nov (D-44): tiada maklum balas atau suara, S3 teruskan,
+S4 tiada suara, borang AI **Most**, rupa tidak berubah.
 
-P9 sudah ✅ (kit hantar). P10 (beku `v1.0.0`, sasaran 26 Nov) hanya selepas P8 ✅; isi tag + sha256 zip dalam `docs/HANTAR.md`.
-Ingat D-20: zip P10 mesti membawa teks lesen OFL fon. fps iPhone hanya di telefon pemilik (D-36).
+P10: sebelum tag, jalankan `pnpm e2e` penuh (termasuk prestasi) bila purata beban hos rendah (20 Nov prestasi tidak bermakna kerana
+beban, D-44). Kemudian tag `v1.0.0` + push, `pnpm zip` dari tag → `dist/angkat-rumah-web.zip`, semak zip (buka, layan dari subfolder,
+tiada 404), sha256 dalam `docs/HANTAR.md`, zip ke FILE DROP. Ingat D-20: zip mesti membawa teks lesen OFL fon. Tiada ciri baharu
+selepas tag (D15). Ayat "play-tested the game on a phone" kekal hanya jika pemilik tidak membantah (HANTAR §3). fps iPhone hanya di
+telefon pemilik (D-36).
 
-Perisai/nginx #3003 (`docs/PELAN-naik-taraf-imej-nginx-laman-angkatrumah.md`): ✅ SELESAI 19 Nov 2026 — pementasan `2367f29-202611192204` atas `nginx:1.30.7-alpine` (healthy, 200·404); Perisai LULUS `20261119T220648Z-angkatrumah` (D-43).
+Selepas P10: P11 (pemilik menjadikan repo awam, `docs/AWAM.md`) dan P12 (pemilik hantar di itch, `docs/HANTAR.md`).
