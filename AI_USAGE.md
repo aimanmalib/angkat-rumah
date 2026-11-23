@@ -19,7 +19,7 @@ repository: the code, `CREDITS.md`, the commit history and the decision log in `
 
 ## What a person did
 
-- Chose the idea: moving a house the way a village does it, *angkat rumah*, with the theme SHIFT.
+- Chose the idea: moving a house the way a village does it, *angkat rumah*.
 - Approved the art direction from screenshots of the title screen and level 3.
 - Decided the scope: what the game would and would not have (see "Limits and honest notes" in the README).
 

@@ -45,13 +45,18 @@ LICENSE, `docs/HANTAR.md` (tahap borang kekal **Most**), kod `~/hackathon`, `pia
 
 ## ⭐ MULA DI SINI — keadaan
 
-(Pembina: GANTI blok ini setiap potongan.) Belum bermula. Mula di P1.
+(Pembina: GANTI blok ini setiap potongan.) **P1 ✅ 23 Nov 2026.** `AI_USAGE.md` di akar + pautan README EN/BM + CHANGELOG +
+D-47. Bukti: `semak_hantar` `repo:ai_usage` LULUS "R5: ada: AI_USAGE.md", `repo:lesen` LULUS "R6: ada: LICENSE",
+`repo:pengisytiharan_ai` LULUS; `gilap readme` rc 0; `gilap sumbang --gaya AI_USAGE.md` rc 0 (selepas membuang "SHIFT" huruf besar);
+`legasi semak --kandidat` rc 0; gitleaks tiada temuan; pagar LULUS. Tiada potongan agen lagi: pelan HABIS. Menjadikan repo awam =
+P11 projek `game-off-2026-angkat-rumah` (pemilik), bukan projek ini.
+Pemerhatian: gerbang projek mencetak LULUS pada komit pertama walaupun `gilap sumbang --gaya` rc 1 ketika itu (perlu disemak penyelenggara gerbang).
 
 ## Kemajuan
 
 | # | Potongan | Siapa | Bukti untuk SIAP | Status |
 |---|----------|-------|------------------|--------|
-| P1 | [hos] **AI_USAGE.md** di akar (EN, ≤ ~70 baris). Bahagian: *Tools* (Claude Code, model Anthropic Claude; tiada penjana imej/suara/muzik), *What AI made* (kod TypeScript, susun atur level, seni Canvas dalam kod, teks EN + BM, ujian), *What a person did* (idea, kelulusan arah seni dari tangkapan skrin tajuk + level 3, keputusan skop; ayat SAMA dengan README, D-46), *Audio* (SFX CC0 buatan manusia Kenney, kokok + gelung muzik dijana kod; rujuk `CREDITS.md`), *How the work was checked* (penyelesai BFS untuk setiap level `pnpm levels:par`/ujian level, Vitest, Playwright WebKit iPhone 13 + Chromium; sesi semakan AI berasingan sebelum komit), *At runtime* (tiada AI, tiada rangkaian), *Jam form* (tahap **Most**), *Limits* (tiada semakan kod baris demi baris oleh manusia; JANGAN dakwa pemilik menguji di telefon, D-44/D-46). Setiap dakwaan mesti dapat disahkan dari README/CREDITS/`docs/02-DECISIONS.md`/`git log`. TIADA laluan rumah, "autopilot", nama PELAN, nama klien. README.md + README.ms.md: satu ayat memaut `[AI_USAGE.md](AI_USAGE.md)` dalam bahagian AI. `docs/02-DECISIONS.md` D-47 (termasuk "OG/PREVIEW_BOTS tidak terpakai: tiada hos" dan jalan undur). LICENSE tidak diubah. Ganti ⭐ | agen | `semak_hantar … --json`: `repo:ai_usage` dan `repo:lesen` LULUS (petik), `repo:pengisytiharan_ai` kekal LULUS; `gilap readme ~/angkat-rumah` rc 0; `gilap sumbang --gaya AI_USAGE.md` rc 0; `legasi semak --kandidat AI_USAGE.md` rc 0; `gitleaks git --redact` tiada temuan | ⬜ |
+| P1 | [hos] **AI_USAGE.md** di akar (EN, ≤ ~70 baris). Bahagian: *Tools* (Claude Code, model Anthropic Claude; tiada penjana imej/suara/muzik), *What AI made* (kod TypeScript, susun atur level, seni Canvas dalam kod, teks EN + BM, ujian), *What a person did* (idea, kelulusan arah seni dari tangkapan skrin tajuk + level 3, keputusan skop; ayat SAMA dengan README, D-46), *Audio* (SFX CC0 buatan manusia Kenney, kokok + gelung muzik dijana kod; rujuk `CREDITS.md`), *How the work was checked* (penyelesai BFS untuk setiap level `pnpm levels:par`/ujian level, Vitest, Playwright WebKit iPhone 13 + Chromium; sesi semakan AI berasingan sebelum komit), *At runtime* (tiada AI, tiada rangkaian), *Jam form* (tahap **Most**), *Limits* (tiada semakan kod baris demi baris oleh manusia; JANGAN dakwa pemilik menguji di telefon, D-44/D-46). Setiap dakwaan mesti dapat disahkan dari README/CREDITS/`docs/02-DECISIONS.md`/`git log`. TIADA laluan rumah, "autopilot", nama PELAN, nama klien. README.md + README.ms.md: satu ayat memaut `[AI_USAGE.md](AI_USAGE.md)` dalam bahagian AI. `docs/02-DECISIONS.md` D-47 (termasuk "OG/PREVIEW_BOTS tidak terpakai: tiada hos" dan jalan undur). LICENSE tidak diubah. Ganti ⭐ | agen | `semak_hantar … --json`: `repo:ai_usage` dan `repo:lesen` LULUS (petik), `repo:pengisytiharan_ai` kekal LULUS; `gilap readme ~/angkat-rumah` rc 0; `gilap sumbang --gaya AI_USAGE.md` rc 0; `legasi semak --kandidat AI_USAGE.md` rc 0; `gitleaks git --redact` tiada temuan | ✅ |
 
 ## Perlu pemilik
 
