@@ -9,6 +9,8 @@ All notable changes to this project are documented here. The format follows
 
 - README in Malay (`README.ms.md`), a logo drawn as SVG, and community files: contributing guide, code of conduct,
   security policy, issue and pull request templates. Documentation only; the game is unchanged.
+- `AI_USAGE.md`: how AI was used to make the game, its checks and its limits, linked from both READMEs. Documentation
+  only; the game is unchanged.
 
 ## [1.0.0] - 2026-11-20
 

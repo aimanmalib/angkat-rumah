@@ -178,6 +178,7 @@ Node 22.23.5, pnpm 12.9.1, Vite 8.3.6, TypeScript 6.0.3, Vitest 5.1.0, Playwrigh
 - A person chose the idea and approved the art direction from screenshots of the title screen and level 3.
 - The sound effects are human-made CC0 recordings by Kenney; the rooster and the music loop are generated in code.
 - Every level was checked by a solver; no image in the game or this repository was made by an image generator.
+- The full account, with tools, checks and limits, is in [`AI_USAGE.md`](AI_USAGE.md).
 - The commit history shows the order the work was done in; technical decisions are logged in `docs/02-DECISIONS.md` (in
   Malay).
 

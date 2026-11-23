@@ -155,6 +155,7 @@ Diukur pada 20 November 2026. Tiada fail dalam `src/`, `levels/`, `public/`, `e2
 - Seorang manusia memilih idea dan meluluskan arah seni daripada tangkapan skrin tajuk dan level 3.
 - Kesan bunyi ialah rakaman CC0 buatan manusia oleh Kenney; kokok ayam dan gelung muzik dijana kod.
 - Setiap level disemak penyelesai; tiada imej dalam game atau repo ini dibuat oleh penjana imej.
+- Butiran penuh (alat, semakan dan had) ada dalam [`AI_USAGE.md`](AI_USAGE.md) (bahasa Inggeris).
 - Sejarah komit menunjukkan urutan kerja; keputusan teknikal direkod dalam `docs/02-DECISIONS.md`.
 
 ### Pengisytiharan AI
