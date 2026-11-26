@@ -4,6 +4,10 @@
 > `sahkan bina`). PELAN ini memecah PRD §9 kepada potongan; **ia tidak mengubah keputusan PRD §5 atau gerbang PRD**. Setiap potongan
 > merujuk bahagian PRD. Rujukan luar repo (baca, jangan salin ke repo): `~/PASTE-GAME-OFF-2026-FABLE.md`, `~/PASTE-GAME-OFF-2026-FAKTA.md`,
 > `~/hackathon/entri/2026-game-off-2026-github-tema-shift/`.
+>
+> **Pindaan perancang #3936 (25 Nov 2026):** baris J1 hingga J9 (pembaikan pra-hantar v1.0.1) ditambah SELEPAS P11 dan SEBELUM P12,
+> dari `~/PASTE-GAME-OFF-2026-PRAHANTAR.md` §5.2 dan §6 (juri bebas peringkat 4). Nombor P kekal. Butiran setiap J = bahagian
+> "Pindaan pra-hantar v1.0.1" di bawah. PRD D15 kekal: pembetulan dan teks sahaja.
 
 ## Matlamat (bahasa pemilik)
 
@@ -21,41 +25,17 @@ semasa runtime, tiada imej AI, tiada lebih 10 level, tiada muat naik itch atau r
 
 (Pembina: GANTI blok ini setiap potongan; jangan tambah blok bertarikh.)
 
-- **P0 hingga P3 ✅ (7 Nov).** Rangka, enjin peraturan + penyelesai, pemapar + input + aliran, pementasan nginx + e2e asap, seni §4.4
-  dalam `src/render/seni/` + skrin tajuk. Butiran: sejarah git dan `docs/02-DECISIONS.md` D-1 hingga D-23. **S2 dijawab pemilik 7 Nov
-  ("ok, teruskan rupa ini")**: arah visual kekal.
-- **P4a ✅ (7 Nov).** L4 hingga L10 dalam `levels/`, par ditulis `pnpm levels:par` (jumlah 128), syarat §4.6 hijau (`pnpm test`); corak D-24.
-- **P4b ✅ (7 Nov, sesi cloud).** Pilih level, Langkau D7, simpanan D14, kad kenduri + adegan kenduri, kad tradisi 3 sumber
-  (D-26 hingga D-31; baikan penyemak: susun atur kenduri ikut kawasan kelihatan).
-- **P5 ✅ (7 Nov, sesi cloud).** Audio CC0 Kenney + kokok/gelung dijana kod, tetapan dari jeda (D-32 hingga D-34).
-- **P6 ✅ (7 Nov, hos).** Juice §4.4 dalam `src/render/gerakan.ts` tulen (D-35): tween gerak 120 ms / pusing 180 ms + goyang 3°,
-  debu di kaki, menang (rumah diturunkan, pengusung berkumpul, lampion naik, konfeti daun), kad menang rendah muncul selepas tunda;
-  kurangkan gerakan = keadaan akhir tanpa zarah; semua nilai dalam config `juice`. Prestasi (D-36): DPR maks 2 + cache lapisan tetap
-  (WebKit hos 15.5 → 31 fps rAF), gerbang kos bingkai median ≤ 8 ms / p95 ≤ 16 ms, Chromium rAF ≥ 50; Fast 3G tajuk 1.8 hingga 2.0 s
-  (D-37, `public/awal.js`). e2e H4 (`e2e/h4.spec.ts`: swipe, jeda, senyap, bahasa, skrin penuh, letterbox, tiada ralat konsol) +
-  prestasi; 5/5 berturut WebKit iPhone 13 + Chromium melalui `ujian-pelayar.sh`. Kad tradisi dibanding FAKTA §8: Bugis ditukar ke
-  artikel FAKTA, bayanihan kekal Wikipedia kerana D17 (D-38). Pementasan dideploy semula dengan versi ini.
-  Baikan penyemak P6: petunjuk disembunyikan (ruang kekal) semasa kad menang, supaya kad tidak memotongnya di desktop (D-39; e2e
-  `h4.spec.ts` menyemak kotak kad tidak bersilang petunjuk kelihatan, saiz peranti + 1440 × 900, kedua-dua enjin).
-- **P7 ✅ (7 Nov, hos).** Gerbang seronok S3: pementasan = HEAD P6 (`0dfcb70`), e2e 16/16 terhadap pementasan hidup; SATU notify
-  dihantar 7 Nov 18:33 UTC (D-40).
-- **P9 ✅ (7 Nov, hos), dibuat sebelum P8 (D-41).** `pnpm shots` (`tools/shots/`) menulis `docs/media/`: kulit 630×500, 5 tangkapan
-  1280×720, GIF 10 s L6 (2.3 MB). README penuh, `docs/HANTAR.md` (teks itch EN + BM, borang AI **most**, topik D21), `docs/AWAM.md`.
-  gilap gaya lulus (README, CREDITS, HANTAR, AWAM); `gilap topik` lima topik D21 lulus; `legasi semak` bahan kit rc 0 (`docs/` penuh
-  rc 2 pada istilah generik PRD, dilepaskan "paten tidak" P11). Bahan di FILE DROP untuk pemilik baca.
-- **P8 ✅ (20 Nov, hos).** Tetingkap S3/S4 tamat tanpa maklum balas atau suara untuk game ini: S3 = teruskan, S4 = tiada suara (SFX
-  Kenney CC0 + sintesis kekal, borang AI **Most**), level tidak ditala (syarat §4.6 hijau). Pembetulan ujian: penapis ralat CSP
-  tangkapan WebKit disatukan dalam `e2e/ralat.ts` (`langkau.spec` merah terhadap pementasan sebelum ini). e2e terhadap pementasan 28/28
-  ujian fungsi lulus; prestasi tidak diukur semula kerana beban hos (D-44). Rupa tidak berubah: `pnpm shots` tidak perlu diulang.
-- **P10 ✅ (20 Nov, hos).** Tag `v1.0.0` = `96f290f` ditolak. `pnpm zip v1.0.0` → `dist/angkat-rumah-web.zip` (eksport bersih tag,
-  OFL di sebelah fon, sha256 boleh diulang), `pnpm zip:semak` lulus 14/14 dari subfolder bersarang tanpa 404; sha256 dalam
-  `docs/HANTAR.md`; zip di FILE DROP (D-45). e2e prestasi masih tidak bermakna kerana beban hos; kod pemapar tidak berubah sejak D-36.
-- **Gilap akhir ✅ (20 Nov, penyelaras).** Lorong `readme` digabung `6bb5f6a` tanpa konflik: README juri + `README.ms.md`, logo SVG
-  `docs/readme/`, fail komuniti (CONTRIBUTING, CODE_OF_CONDUCT, SECURITY, CHANGELOG, templat isu/PR). Ayat "play-tested the game on a
-  phone" dibuang dari teks itch dalam `docs/HANTAR.md` supaya sama dengan README (D-46). `semak_hantar` = satu GAGAL sahaja (repo
-  PRIVATE, langkah pemilik P11); tiada deploy (dokumen sahaja). Entri dibekukan `entri.py beku`.
-- **Seterusnya P11 (pemilik, 28 Nov):** repo awam ikut `docs/AWAM.md`; pembina menyemak `gh repo view … --json visibility` sahaja.
-  Kemudian P12 (pemilik hantar di itch, 28 hingga 29 Nov) dan P13. Tiada ciri baharu selepas tag (D15); pepijat = `v1.0.1` (D-45).
+- **P0 hingga P10 ✅ (7 hingga 20 Nov).** Game siap, tag `v1.0.0` = `96f290f`, zip v1.0.0 di FILE DROP (sha256 dalam `docs/HANTAR.md`),
+  gilap akhir digabung, entri `beku` pada `03b7a1f`. Butiran: sejarah git, `docs/02-DECISIONS.md` D-1 hingga D-47.
+- **Pindaan #3936 (25 Nov):** juri bebas peringkat 4 (`~/PASTE-GAME-OFF-2026-PRAHANTAR.md`) mengukur v1.0.0: papan 512 × 288 dalam embed
+  960 × 540 (28 % bingkai), muzik −33.1 LUFS, puncak benar +0.2 dBFS, L9/L10 gelap (luminans 0.089 / 0.074), kulit dengan butang UI,
+  `HANTAR.md` memakai label borang yang tidak wujud ("Most"). Baris J1 hingga J9 membetulkannya sebagai **v1.0.1**, SELEPAS P11.
+- **Seterusnya P11 (pemilik):** repo masih PRIVATE (diukur 25 Nov). Selagi PRIVATE, `gerbang-hantar.sh` rc 1 dan setiap potongan
+  gagal gerbang, jadi tiada J boleh bermula. Pembina: `gh repo view aimanmalib/angkat-rumah --json visibility -q .visibility`;
+  `PUBLIC` = tanda P11 ✅ dan TERUS ke J1 dalam sesi yang sama; selain itu TERSEKAT dengan `tunggu_syarat` sedia ada.
+- **Selepas P11:** J1 → J2 → J3 → J4 → J5 → J6 → J8 → J9 → J7 (J7 SENGAJA terakhir: tag + zip + beku semula selepas semua teks
+  muktamad). Kemudian P12 (pemilik hantar) dan P13. Tarikh akhir keras mesin **1 Dis 2026 05:37 MYT** (gerbang menolak perubahan
+  `src/`, `public/`, `levels/` selepasnya).
 
 ## Peraturan setiap potongan
 
@@ -75,6 +55,9 @@ semasa runtime, tiada imej AI, tiada lebih 10 level, tiada muat naik itch atau r
    `.dockerignore`, `.nvmrc`, `.npmrc`, `.editorconfig`, `LICENSE`, `CREDITS.md`, `NEXT.md`; folder `src/ public/ levels/ tools/ tests/ e2e/
    scripts/ deploy/ docs/`. Fail lain di akar = luar skop (gerbang menolak).
 
+9. **Baris J (pindaan #3936):** lihat bahagian "Pindaan pra-hantar v1.0.1". Tiada fail baharu dalam `src/` atau `levels/`, tiada
+   mekanik baharu, tiada level ke-11 (PRD D15; gerbang menolak). Fail ujian baharu dalam `e2e/` atau `tests/` dibenarkan.
+
 ## Kemajuan
 
 | # | Potongan | PRD | Siapa | Sasaran | Bukti untuk SIAP | Status |
@@ -92,9 +75,78 @@ semasa runtime, tiada imej AI, tiada lebih 10 level, tiada muat naik itch atau r
 | P8 | [hos] Pembetulan dari maklum balas pemilik (nota FILE DROP / jawapan flag), penalaan level (penyelesai kekal hijau); suara pemilik jika ada di FILE DROP sebelum 20 Nov (normalisasi -16 LUFS, OGG + MP3; S4: tiada = sintesis/CC0) | §4.5, S4, D16 | agen | 22 Nov | `pnpm test` + e2e hijau semula; D-n S4 direkod (ada/tiada suara, tahap borang AI most/all) | ✅ |
 | P9 | [hos] Kit hantar §8: `pnpm shots` (kulit 630×500, 3 hingga 5 tangkapan 1280×720, GIF 10 s ≤ 3 MB), README penuh, `CREDITS.md`, `docs/HANTAR.md`, `docs/AWAM.md`, topik D21; teks lulus `~/gilap` gaya + `gilap topik`; `~/legasi/bin/legasi semak --kandidat <folder bahan>` keluar 0 | §8, H8, D16, D21 | agen | 25 Nov | fail wujud; gilap lulus; legasi rc 0 (keluar 1/2 = berhenti TERSEKAT); bahan di FILE DROP untuk pemilik baca | ✅ |
 | P10 | [hos] Beku: tag `v1.0.0` (push), `pnpm zip` dari tag → `dist/angkat-rumah-web.zip` + semakan zip (buka, layan dari subfolder, tiada 404), hash zip dalam `docs/HANTAR.md`; zip ke FILE DROP | D15, H9 | agen | 26 Nov | `git ls-remote --tags origin v1.0.0`; zip lulus semakan; tiada ciri baharu selepas tag | ✅ |
-| P11 | **Pemilik menjadikan repo awam** ikut `docs/AWAM.md` (S5: `ya paten v2` atau "repo game-off awam"). Pembina: bila sampai giliran, `gh repo view aimanmalib/angkat-rumah --json visibility`; `PUBLIC` = tanda ✅; jika tidak = TERSEKAT dengan langkah AWAM.md dalam bahasa biasa | §8, S5, D11 | pemilik | 28 Nov | `gh repo view` visibility PUBLIC | ⬜ |
-| P12 | **Pemilik muat naik zip dan hantar di itch** ikut `docs/HANTAR.md` (S6: log masuk GitHub, join jam sebelum 14 Nov). Pembina: tiada URL itch dalam jawapan = TERSEKAT; ada URL = `python3 ~/hackathon/entri.py status 2026-game-off-2026-github-tema-shift dihantar --url-projek <url>`, isi pautan "Play on itch" dalam README (teks sahaja, selepas tag) | §8, S6 | pemilik | 29 Nov | entri.json status `dihantar` + url | ⬜ |
-| P13 | [hos] Selepas hantar: SATU `~/bin/notify.sh` peringatan pemilik menilai 40 hingga 60 game pada 2 hingga 8 Dis (rating oleh AI dilarang); kemas NEXT.md | §9 P13 | agen | 29 Nov | notify rc 0; NEXT.md | ⬜ |
+| P11 | **Pemilik menjadikan repo awam** ikut `docs/AWAM.md` (S5: `ya paten v2` atau "repo game-off awam"). Pembina: bila sampai giliran, `gh repo view aimanmalib/angkat-rumah --json visibility`; `PUBLIC` = tanda ✅ dan terus ke J1 dalam sesi yang sama; jika tidak = TERSEKAT dengan langkah AWAM.md dalam bahasa biasa + `tunggu_syarat` `gh repo view aimanmalib/angkat-rumah --json visibility -q .visibility \| grep -x PUBLIC >/dev/null` (tunggu_siapa pemilik, had 1 Dis 05:37 MYT) | §8, S5, D11 | pemilik | 26 Nov | `gh repo view` visibility PUBLIC | ⬜ |
+| J1 | [hos] Papan dalam bingkai lebar (§J1 di bawah): `src/gaya.css` pertanyaan media susun atur sisi → `(orientation: landscape) and (max-height: 520px), (min-aspect-ratio: 5/3)`; e2e baharu dalam `e2e/` | §4.3, H4, D15 | agen | 27 Nov | e2e Chromium + WebKit (`ujian-pelayar.sh`): selepas klik tetikus pada Play, lebar `#kanvas` ≥ 620 px pada 960 × 540 dan ≥ 800 px pada 1152 × 648, tiada limpahan mendatar, 1440 × 900 sama seperti v1.0.0; `scripts/gerbang-ujian.sh` hijau | ⬜ |
+| J2 | [hos] Campuran audio, config sahaja (§J2): `public/config/game.json` `audio.volum_muzik` 0.28 → 0.9, `audio.volum_sfx` 0.8 → 0.5 | §4.5, D15 | agen | 27 Nov | rakaman bersenario sama (§J2): muzik sahaja −24 hingga −22 LUFS, puncak benar ≤ −1 dBFS; angka dalam D-n; ujian config dikemas jika ada julat | ⬜ |
+| J3 | [hos] Muzik berbentuk (§J3, PILIHAN): frasa pentatonik bermotif AABA 8 bar + bes akar/kelima + kompang lembut rentak 1 dan 3 dalam `src/audio/gelung.ts` (fail sedia ada; tiada fail audio baharu) | §4.5, D15 | agen | 28 Nov | ujian gelung dikemas dan hijau; LUFS diukur semula selepas J2 (muzik −24 hingga −22, puncak ≤ −1 dBFS); tidak siap dalam satu sesi = undur `gelung.ts`, D-n "J3 dipotong", tanda ✅ dengan nota | ⬜ |
+| J4 | Petunjuk ikut peranti + tema dalam teks (§J4): kunci i18n sentuhan EN + BM untuk L1 dan L4, dipilih ikut `(pointer: coarse)` atau input pertama sentuhan; L1 papan kekunci "Arrow keys move the house"; EN "Steps" → "Shifts" (HUD, kad menang, pilih level), BM kekal "langkah" | §4.3, H5, D15 | agen | 28 Nov | vitest pemilihan petunjuk (sentuh lawan papan kekunci) hijau; pariti i18n + ujian literal hijau; `en.json` ada "Shifts", `ms.json` tiada | ⬜ |
+| J5 | [hos] Level senja boleh dibaca (§J5): `masa_hari` L8 hingga L10 atau palet senja dalam config; tajuk dan kenduri kekal senja | §4.4, D15 | agen | 28 Nov | jadual luminans 10 level (tangkapan papan, kaedah §J5): purata ≥ 0.12 DAN p95:p5 ≥ 2.0 pada SETIAP level; tangkapan L9 + L10 dalam `gambar`; `pnpm test` hijau | ⬜ |
+| J6 | [hos] Kulit + tangkapan melalui `pnpm shots` (§J6), `docs/media/` sahaja | §8, D15 | agen | 29 Nov | `docs/media/cover-630x500.png` baharu tanpa butang UI, palet pagi, rumah + pengusung ±60 % bingkai, tajuk terbaca pada 315 × 250 (tangkapan kecil dalam `gambar`); tangkapan + GIF diulang selepas J1 dan J5; setiap GIF ≤ 3 MB | ⬜ |
+| J8 | [hos] Teks borang jujur (§J8): `docs/HANTAR.md`, `AI_USAGE.md`, `README.md` (+ `README.ms.md`) ikut PRAHANTAR §6 | §8, D16 | agen | 29 Nov | `HANTAR.md` ada lima medan borang jam dengan label sebenar + "Almost everything - predominantly AI-generated" + medan AI disclosure projek + viewport 1152 × 648 (v1.0.1) / 1024 × 520 (v1.0.0); tiada "declared as **Most**"; baris jadual tagline EN diikuti terus baris Classification kekal (penanda teks `hantar.json`; `gerbang-hantar.sh` LULUS `teks:penanda`); gilap gaya + `legasi semak --kandidat` rc 0 | ⬜ |
+| J9 | [hos] Tertib P12 dalam teks pemilik (§J9): `docs/HANTAR.md` §5 dan `NEXT.md` menyatakan pautan itch dikomit ke README DAHULU, kemudian entri ditanda dihantar | §8 | agen | 29 Nov | `HANTAR.md` §5 menyebut tertib itu; gilap gaya rc 0 | ⬜ |
+| J7 | [hos] Beku semula v1.0.1 (§J7): CHANGELOG 1.0.1, tag `v1.0.1` (push), `pnpm zip v1.0.1` + `pnpm zip:semak`, e2e penuh WebKit iPhone 13 + Chromium, sha256 + bait baharu dalam `HANTAR.md` dan README, zip ke FILE DROP; kemudian `entri.py beku` semula | D15, H9 | agen | 30 Nov | `git ls-remote --tags origin v1.0.1`; zip:semak lulus; e2e penuh lulus (log dalam `ringkasan`); FILE DROP ada `game-off-2026-angkat-rumah-web-v1.0.1.zip` (v1.0.0 kekal); sha256 dalam `HANTAR.md` = sha256 fail itu | ⬜ |
+| P12 | **Pemilik muat naik zip dan hantar di itch** ikut `docs/HANTAR.md` (teks PRAHANTAR §6; S6). Pembina, TERTIB WAJIB (J9): tiada URL itch dalam jawapan = TERSEKAT; ada URL = (1) isi pautan "Play on itch" dalam `README.md` + `README.ms.md`, (2) jalankan P13 (notify) dalam sesi yang sama, (3) tanda P12 + P13 ✅, kemas NEXT.md, komit + push, (4) BARU `python3 ~/hackathon/entri.py status 2026-game-off-2026-github-tema-shift dihantar --url-projek <url>`. Tiada komit selepas langkah 4 (dihantar membekukan repo di gilap) | §8, S6 | pemilik | 30 Nov | README ada pautan `itch.io`; entri.json status `dihantar` + url | ⬜ |
+| P13 | [hos] Dalam sesi P12, SEBELUM `dihantar`: SATU `~/bin/notify.sh` peringatan pemilik menilai sekurang-kurangnya 30 game pada 2 hingga 8 Dis (rating oleh AI dilarang) | §9 P13 | agen | 30 Nov | notify rc 0 (`NOTIFY_KOD_KELUAR=1`); ✅ dalam komit P12 | ⬜ |
+
+## Pindaan pra-hantar v1.0.1 (perancang #3936, 25 Nov 2026)
+
+Sumber: `~/PASTE-GAME-OFF-2026-PRAHANTAR.md` §5.2 (ukuran juri pada zip v1.0.0) dan §6 (teks borang). Fail itu di LUAR repo: baca, jangan
+salin ke repo. Angka di bawah DIUKUR juri; pembina mengukur semula hanya untuk bukti SIAP, bukan untuk memutuskan semula.
+Alat ukur juri (luar repo, boleh dijalankan atau dijadikan rujukan, jangan salin ke repo): `~/.local/state/hackathon-sesi/kerja/game-off-p4/skrip/`
+(`ukur_embed2.py` saiz papan dalam iframe, `rakam_audio2.py` rakaman Web Audio 52 s → `ffmpeg -af ebur128=peak=true`, `main_itch.py`
+tangkapan papan setiap level).
+
+**Kebersihan rekod entri (gagal = catat dalam `ringkasan`, jangan berhenti):** sebelum komit pertama J1
+`python3 ~/hackathon/entri.py beku 2026-game-off-2026-github-tema-shift --buka "juri p4: v1.0.1"`; selepas J7 (potongan agen terakhir
+sebelum P12) `python3 ~/hackathon/entri.py beku 2026-game-off-2026-github-tema-shift`.
+
+**Bukan skop pindaan ini:** mekanik kedua, level ke-11, fail baharu dalam `src/` atau `levels/` (PRD D15), apa-apa kerja lain untuk
+menutup jurang ke pesaing. PJ1 (§5.3 PRAHANTAR) hanya bila pemilik sendiri menghantar baris `buat` untuknya; tanpa itu = v1.0.1 sahaja.
+
+- **§J1 papan dalam bingkai lebar.** Tampalan satu baris, sudah diuji juri dalam klon (269 ujian unit kekal lulus):
+  `@media (orientation: landscape) and (max-height: 520px), (min-aspect-ratio: 5/3)` pada pertanyaan media susun atur sisi
+  (`src/gaya.css`, blok "Short landscape phones"; semak KEDUA-DUA blok `(orientation: landscape) and (max-height: 520px)` dan tukar
+  yang memindahkan kawalan ke sisi). Juri: papan 512 × 288 → 632 × 355 pada 960 × 540; 832 × 468 → 952 × 535 pada 1280 × 720;
+  1024 × 768 dan 1440 × 900 tidak berubah. e2e baharu (fail baharu dalam `e2e/` dibenarkan): klik tetikus pada Play, ukur
+  `#kanvas` getBoundingClientRect. Kesan sampingan yang diterima: pengguna tanpa tetikus pada 960 × 540 dapat 632 × 355 (dahulu 697 × 392).
+- **§J2 campuran audio.** Config sahaja. Juri: muzik −33.1 → −23.0 LUFS, puncak benar +0.2 → −2.1 dBFS, julat 15.2 → 3.6 LU. Jika
+  ujian config menyemak julat volum, kemas ujian itu (bukan longgarkan). Rekod D-n dengan angka sebelum/selepas.
+- **§J3 muzik berbentuk (pilihan).** Ganti jalan rawak dalam `src/audio/gelung.ts`: motif 2 bar diulang dengan variasi, AABA 8 bar,
+  bes pada akar dan kelima, ketukan kompang lembut pada rentak 1 dan 3 memakai fail kompang SEDIA ADA. Tiada fail audio baharu, tiada
+  muzik dari penjana AI. Pembina tidak boleh mendengar: bukti = LUFS + spektrum + ujian gelung (bentuk nota tentu, bukan rawak).
+- **§J4 petunjuk + tema.** Kini di telefon L1 berkata "Arrow keys lift the house" dan L4 "Q and E to rotate". Kunci baharu EN + BM
+  (L1 "Swipe or use the pad to move the house", L4 "Tap the turn buttons to rotate"; BM setara, ditulis gaya BM sedia ada), dipilih
+  bila `matchMedia('(pointer: coarse)')` atau input pertama ialah sentuhan. L1 papan kekunci → "Arrow keys move the house". EN sahaja:
+  "Steps" → "Shifts" (HUD, kad menang, pilih level); BM kekal "langkah". Teks hanya dalam `src/i18n/*.json`.
+- **§J5 senja boleh dibaca.** Kini L1 0.250 / 2.04, L9 0.089 / 1.71, L10 0.074 / 1.66 (purata luminans papan / nisbah p95:p5). Sasaran
+  SETIAP level ≥ 0.12 dan ≥ 2.0. Laras `masa_hari` L8 hingga L10 (fail level sedia ada) atau palet `senja` dalam `public/config/game.json`;
+  tajuk dan kenduri kekal senja (semak tangkapan). Kaedah: tangkapan kawasan papan sahaja (tanpa HUD), luminans relatif sRGB setiap
+  piksel. Jadual 10 level dalam D-n.
+- **§J6 kulit + tangkapan.** `pnpm shots` (konfigurasi `tools/shots/`) menulis `docs/media/`: kulit 630 × 500 TANPA butang (tiada Play,
+  EN/BM, Sound), latar pagi, rumah di bahu pengusung ±60 % bingkai, "Angkat Rumah" Young Serif besar, satu baris "shift (verb): to move
+  house."; semak terbaca pada 315 × 250. GIF L6 kekal tangkapan pertama; diulang selepas J1 + J5; ≤ 3 MB. Imej hanya dari kod game.
+- **§J8 teks borang.** Lima medan borang jam sebenar (GitHub repository URL · Game description · Theme interpreation (ejaan hos) · AI usage
+  kotak semak · Extent of AI usage) dengan label PRAHANTAR §6.3; tahap **Almost everything - predominantly AI-generated** (kecuali
+  pemilik menulis lain); medan AI disclosure halaman projek itch (§6.1: Code, Graphics, Sounds, Text); viewport 1152 × 648 untuk v1.0.1
+  dan 1024 × 520 untuk v1.0.0, JANGAN 960 × 540 dengan v1.0.0; buang "declared as **Most**" dari `AI_USAGE.md`; README "5 to 38 reachable
+  states" diterangkan sebagai kiraan hingga kedalaman par ATAU diganti kiraan penuh 7 hingga 40 (pilih satu, sahkan dengan `tools/selesai.ts`).
+  Kekalkan baris jadual `| Short description or tagline (**EN**) | … |` diikuti terus baris `| Classification` (penanda `hantar.json`).
+  Teks: tiada "play-tested", "players said" atau bilangan pemain; jangan dakwa bacaan "pindah rumah" satu-satunya/pertama; jangan sebut
+  nama game lain; jangan dakwa "shift house" English Malaysia; tiada URL/token pementasan. `gilap` gaya + `legasi semak --kandidat` rc 0.
+- **§J9 tertib P12.** Teks untuk pemilik (`HANTAR.md` §5, `NEXT.md`): selepas hantar, balas URL itch; mesin mengomit pautan ke README
+  DAHULU, kemudian baru menanda entri dihantar (status itu membekukan repo di gilap).
+- **§J7 beku v1.0.1.** CHANGELOG `1.0.1` (senarai J yang siap), tag `v1.0.1` + push, `pnpm zip v1.0.1` + `pnpm zip:semak`, e2e penuh
+  (`~/ops/autopilot/bin/ujian-pelayar.sh pnpm e2e`, WebKit iPhone 13 + Chromium), sha256 + bait baharu dalam `docs/HANTAR.md` dan README
+  (jadual ujian, lencana tag, ayat "since the v1.0.0 tag"), salin zip ke FILE DROP sebagai `game-off-2026-angkat-rumah-web-v1.0.1.zip`
+  (zip v1.0.0 kekal sebagai sandaran). Kemudian `entri.py beku` semula. Selepas 1 Dis 05:37 MYT tiada perubahan kod (gerbang menolak).
+
+**Garis potong (D-AP65: tiada langkah tak boleh undur berjalan sendiri):** J yang tidak hijau sebelum 30 Nov 12:00 MYT = undur perubahan
+itu, rekod D-n, teruskan ke J7 dengan yang sudah siap. J7 tidak hijau sebelum 1 Dis 05:37 MYT = zip v1.0.0 kekal pakej hantar
+(viewport 1024 × 520), catat dalam `ringkasan` dan NEXT.md. Tarik diri, membuang entri atau menghantar = pemilik sahaja.
+
+**Rujukan (jangan bina apa yang sudah ada):** pindaan ini pembetulan config/CSS/teks dalam kod sedia ada; tiada pustaka diperlukan.
+Ukuran kenyaringan = `ffmpeg` penapis `ebur128` (LGPL, sudah di hos, alat bukan kebergantungan repo). Tiada carian OSS lain: tiada
+masalah baharu untuk dipakejkan.
 
 ## Keputusan pemilik dan saluran
 
@@ -117,6 +169,13 @@ OpenGameArt CC0 (P5). BFS penyelesai ialah algoritma buku teks (~100 baris), tid
 dan starter; scaffold `pnpm create vite --template vanilla-ts` (MIT) dibenarkan dan diisytihar dalam README.
 
 ## Perlu pemilik (ringkas)
+
+- **Sekarang:** jadikan repo awam (P11, `docs/AWAM.md`). Tanpanya tiada J boleh berjalan dan entri tidak sah.
+- Main game 10 minit di telefon; PJ1 (mekanik kedua, PRAHANTAR §5.3) hanya melalui baris `buat` pemilik sendiri. Diam = tiada PJ1, v1.0.1.
+- Hantar di itch dengan teks + tetapan PRAHANTAR §6 (P12): viewport 1152 × 648 dengan v1.0.1, tahap AI "Almost everything".
+- Nilai ≥ 30 game sendiri 2 hingga 8 Dis.
+
+Sejarah (sudah lepas):
 
 - S6 join jam di itch dengan log masuk GitHub sebelum 14 Nov (pemilik sendiri).
 - S5 putuskan repo awam sebelum 28 Nov (menyekat P11).
