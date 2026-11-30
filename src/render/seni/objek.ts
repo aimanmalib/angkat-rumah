@@ -297,3 +297,87 @@ export function lukisBatuAlas(k: Konteks, x: number, y: number, r: number): void
   g.fillStyle = alfa(teduh(p.batu_alas, -0.5), 0.8);
   bulat(g, x - r * 0.3, y - r * 0.3, r * 0.3);
 }
+
+/**
+ * Sleeping water buffalo (v1.1.0), seen from above: lying down, head to the left with horns swept back, breathing slowly,
+ * two small "z"s drifting up. Colours are `seni.isyarat.kerbau` / `tanduk`; (px, py) is the tile's top left, which may be
+ * between tiles while a push slides it.
+ */
+export function lukisKerbau(k: Konteks, px: number, py: number): void {
+  const { g, s, cfg } = k;
+  const w = cfg.seni.isyarat;
+  const nafas = 1 + 0.025 * ayun(k, 2600);
+  const cx = px + s * 0.54;
+  const cy = py + s * 0.55;
+  bayang(k, cx + 2, cy + s * 0.07, s * 0.42, s * 0.25, 0.34);
+  g.fillStyle = teduh(w.kerbau, 0.3);
+  for (const [fx, fy] of [[-0.2, 0.2], [0.17, 0.21], [-0.15, -0.19], [0.2, -0.18]] as const) {
+    g.beginPath();
+    g.ellipse(cx + s * fx, cy + s * fy, s * 0.075, s * 0.05, 0, 0, Math.PI * 2);
+    g.fill();
+  }
+  g.strokeStyle = teduh(w.kerbau, 0.2);
+  g.lineWidth = Math.max(1, s * 0.03);
+  g.lineCap = 'round';
+  g.beginPath();
+  g.moveTo(cx + s * 0.32, cy);
+  g.quadraticCurveTo(cx + s * 0.44, cy + s * 0.05, cx + s * 0.41, cy + s * 0.17);
+  g.stroke();
+  g.fillStyle = w.kerbau;
+  g.beginPath();
+  g.ellipse(cx, cy, s * 0.34 * nafas, s * 0.23 * nafas, 0, 0, Math.PI * 2);
+  g.fill();
+  g.fillStyle = alfa(teduh(w.kerbau, -0.28), 0.75);
+  g.beginPath();
+  g.ellipse(cx + s * 0.03, cy - s * 0.07, s * 0.23, s * 0.06, 0, 0, Math.PI * 2);
+  g.fill();
+  const hx = cx - s * 0.33;
+  const hy = cy - s * 0.02;
+  g.strokeStyle = w.tanduk;
+  g.lineWidth = Math.max(1.5, s * 0.055);
+  for (const sisi of [-1, 1]) {
+    g.beginPath();
+    g.moveTo(hx + s * 0.02, hy + sisi * s * 0.06);
+    g.quadraticCurveTo(hx + s * 0.02, hy + sisi * s * 0.21, hx + s * 0.17, hy + sisi * s * 0.2);
+    g.stroke();
+  }
+  g.fillStyle = teduh(w.kerbau, 0.12);
+  g.beginPath();
+  g.ellipse(hx, hy, s * 0.12, s * 0.1, 0, 0, Math.PI * 2);
+  g.fill();
+  g.fillStyle = teduh(w.kerbau, -0.3);
+  g.beginPath();
+  g.ellipse(hx - s * 0.09, hy, s * 0.055, s * 0.065, 0, 0, Math.PI * 2);
+  g.fill();
+  g.fillStyle = teduh(w.kerbau, 0.15);
+  for (const sisi of [-1, 1]) {
+    g.beginPath();
+    g.ellipse(hx + s * 0.05, hy + sisi * s * 0.11, s * 0.05, s * 0.025, sisi * 0.6, 0, Math.PI * 2);
+    g.fill();
+  }
+  g.strokeStyle = alfa(teduh(w.kerbau, 0.6), 0.85);
+  g.lineWidth = Math.max(1, s * 0.018);
+  for (const sisi of [-1, 1]) {
+    g.beginPath();
+    g.arc(hx - s * 0.005, hy + sisi * s * 0.045, s * 0.024, 0.25, Math.PI - 0.25);
+    g.stroke();
+  }
+  // Two "z"s rising from the head (static with reduced motion).
+  g.strokeStyle = alfa(w.pratonton, 0.85);
+  g.lineWidth = Math.max(1, s * 0.022);
+  g.lineJoin = 'round';
+  const naik = k.gerak ? (k.t / 2200) % 1 : 0.35;
+  for (const [i, uk] of [[0, 0.07], [1, 0.05]] as const) {
+    const u = (naik + i * 0.5) % 1;
+    const zx = hx + s * (0.05 + 0.12 * i) + s * 0.04 * u;
+    const zy = hy - s * (0.2 + 0.18 * u);
+    g.globalAlpha = 1 - u * 0.8;
+    g.beginPath();
+    g.moveTo(zx, zy);
+    g.lineTo(zx + s * uk, zy);
+    g.lineTo(zx, zy + s * uk);
+    g.lineTo(zx + s * uk, zy + s * uk);
+    g.stroke();
+    g.globalAlpha = 1;
+  }
+}

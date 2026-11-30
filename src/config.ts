@@ -22,9 +22,12 @@ export interface Isyarat {
   garis: string;
   ayam: string;
   jengger: string;
+  /** Sleeping buffalo hide and horns (v1.1.0). */
+  kerbau: string;
+  tanduk: string;
 }
 
-export const KUNCI_ISYARAT: readonly (keyof Isyarat)[] = ['pratonton', 'salah', 'bayang', 'malam', 'lampu', 'garis', 'ayam', 'jengger'];
+export const KUNCI_ISYARAT: readonly (keyof Isyarat)[] = ['pratonton', 'salah', 'bayang', 'malam', 'lampu', 'garis', 'ayam', 'jengger', 'kerbau', 'tanduk'];
 
 export interface ConfigSeni {
   /** Time of day (0 morning .. 1 dusk) of the title screen. */

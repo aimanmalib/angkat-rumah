@@ -34,6 +34,8 @@ export interface Gerakan {
   debu: Debu[];
   /** Clock (ms) when the win animation starts (after the last move has landed); null while playing. */
   menang: number | null;
+  /** Buffaloes moved by the last move or undo (v1.1.0), each one tile; they slide with the house's tween. */
+  kerbauGerak?: readonly { dari: Koordinat; ke: Koordinat }[];
 }
 
 export interface Pose {
@@ -87,7 +89,45 @@ export function titikKaki(t: Tapak): Koordinat[] {
 }
 
 export function mulaGerakan(k: Keadaan): Gerakan {
-  return { levelId: k.level.id, mulaSemula: k.mulaSemula, pusat: pusatTapak(k.tapak), sudut: sudutAsal(k.tapak), peralihan: null, debu: [], menang: null };
+  return {
+    levelId: k.level.id,
+    mulaSemula: k.mulaSemula,
+    pusat: pusatTapak(k.tapak),
+    sudut: sudutAsal(k.tapak),
+    peralihan: null,
+    debu: [],
+    menang: null,
+    kerbauGerak: [],
+  };
+}
+
+/** Pairs each buffalo that left a tile with the neighbouring tile it went to (a push, or an undo of one). */
+export function pasanganKerbau(dahulu: readonly Koordinat[], kini: readonly Koordinat[]): { dari: Koordinat; ke: Koordinat }[] {
+  const kunci = (p: Koordinat): string => `${p.x},${p.y}`;
+  const lama = new Set(dahulu.map(kunci));
+  const baru = new Set(kini.map(kunci));
+  const pergi = dahulu.filter((p) => !baru.has(kunci(p)));
+  const tiba = kini.filter((p) => !lama.has(kunci(p)));
+  const hasil: { dari: Koordinat; ke: Koordinat }[] = [];
+  for (const d of pergi) {
+    const k = tiba.find((t) => Math.abs(t.x - d.x) + Math.abs(t.y - d.y) === 1);
+    if (k) hasil.push({ dari: d, ke: k });
+  }
+  return hasil;
+}
+
+/** Where to draw each buffalo at `kini` (tiles, maybe between two while sliding). `gerak` false = end positions. */
+export function posisiKerbau(g: Gerakan, kerbau: readonly Koordinat[], kini: number, gerak: boolean): Koordinat[] {
+  const p = g.peralihan;
+  const pasangan = g.kerbauGerak ?? [];
+  if (!gerak || !p || pasangan.length === 0) return [...kerbau];
+  const u = had((kini - p.mula) / p.tempoh);
+  if (u >= 1) return [...kerbau];
+  const e = lepas(u);
+  return kerbau.map((b) => {
+    const m = pasangan.find((q) => q.ke.x === b.x && q.ke.y === b.y);
+    return m ? { x: m.dari.x + (m.ke.x - m.dari.x) * e, y: m.dari.y + (m.ke.y - m.dari.y) * e } : b;
+  });
 }
 
 const had = (u: number): number => Math.min(1, Math.max(0, u));
@@ -124,6 +164,7 @@ export function kemasGerakan(g: Gerakan, sebelum: Aliran, selepas: Aliran, p: Pe
       sudut: g.sudut + (pusing ? (arahPusing(p, g) * Math.PI) / 2 : 0),
       peralihan: { dari: kini_.pusat, sudutDari: kini_.sudut, mula: kini, tempoh, pusing },
       debu,
+      kerbauGerak: sebelum.keadaan.kerbau === k.kerbau ? [] : pasanganKerbau(sebelum.keadaan.kerbau, k.kerbau),
     };
   }
   if (selepas.skrin === 'menang' && sebelum.skrin !== 'menang') {

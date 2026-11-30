@@ -154,3 +154,31 @@ describe('win (PRD §4.4: bearers gather, lanterns rise, leaf confetti)', () => 
     expect(kemasGerakan(g, a, b, { jenis: 'sahkan' }, 5000, cfg)).toEqual(mulaGerakan(b.keadaan));
   });
 });
+
+describe('buffalo slide (v1.1.0)', () => {
+  it('pairs each buffalo with the neighbouring tile it moved to, for a push and for its undo', async () => {
+    const { pasanganKerbau } = await import('../../src/render/gerakan');
+    expect(pasanganKerbau([{ x: 5, y: 1 }, { x: 2, y: 4 }], [{ x: 2, y: 4 }, { x: 6, y: 1 }])).toEqual([{ dari: { x: 5, y: 1 }, ke: { x: 6, y: 1 } }]);
+    expect(pasanganKerbau([{ x: 6, y: 1 }], [{ x: 5, y: 1 }])).toEqual([{ dari: { x: 6, y: 1 }, ke: { x: 5, y: 1 } }]);
+    expect(pasanganKerbau([{ x: 1, y: 1 }], [{ x: 1, y: 1 }])).toEqual([]);
+  });
+
+  it('draws a pushed buffalo between its tiles during the tween, at its tile after it, and snaps with reduced motion', async () => {
+    const { posisiKerbau } = await import('../../src/render/gerakan');
+    const g = {
+      levelId: 1,
+      mulaSemula: 0,
+      pusat: { x: 0, y: 0 },
+      sudut: 0,
+      peralihan: { dari: { x: 0, y: 0 }, sudutDari: 0, mula: 1000, tempoh: 100, pusing: false },
+      debu: [],
+      menang: null,
+      kerbauGerak: [{ dari: { x: 5, y: 1 }, ke: { x: 6, y: 1 } }],
+    };
+    const tengah = posisiKerbau(g, [{ x: 6, y: 1 }], 1050, true)[0]!;
+    expect(tengah.x).toBeGreaterThan(5);
+    expect(tengah.x).toBeLessThan(6);
+    expect(posisiKerbau(g, [{ x: 6, y: 1 }], 1200, true)).toEqual([{ x: 6, y: 1 }]);
+    expect(posisiKerbau(g, [{ x: 6, y: 1 }], 1050, false)).toEqual([{ x: 6, y: 1 }]);
+  });
+});

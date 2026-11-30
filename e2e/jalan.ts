@@ -1,18 +1,12 @@
 import { readFileSync, readdirSync } from 'node:fs';
-import { bfs, buatGrid, cubaAksi, kunciTapak, mulaKeadaan, PILIHAN_LALAI, type Aksi, type Level } from '../src/rules';
+import { jalanPar, PILIHAN_LALAI, type Arah, type Level } from '../src/rules';
 
 /**
- * Test helper: a shortest key sequence for a level, read from levels/ and solved with the game's own rules.
- * Moves are reversible, so a BFS from the goal gives every footprint's distance; walking downhill from the start is a par path.
+ * Test helper: a shortest key sequence for a level, read from levels/ and solved with the game's own rules. The search
+ * runs forward from the start over the house and the buffaloes (v1.1.0), because a push cannot be walked back.
  */
 
-const AKSI: [Aksi, string][] = [
-  [{ jenis: 'gerak', arah: 'atas' }, 'ArrowUp'],
-  [{ jenis: 'gerak', arah: 'bawah' }, 'ArrowDown'],
-  [{ jenis: 'gerak', arah: 'kiri' }, 'ArrowLeft'],
-  [{ jenis: 'gerak', arah: 'kanan' }, 'ArrowRight'],
-  [{ jenis: 'pusing', arah: 'jam' }, 'e'],
-];
+const KEKUNCI: Record<Arah, string> = { atas: 'ArrowUp', bawah: 'ArrowDown', kiri: 'ArrowLeft', kanan: 'ArrowRight' };
 
 export function bacaLevel(id: number): Level {
   const folder = new URL('../levels/', import.meta.url);
@@ -22,17 +16,7 @@ export function bacaLevel(id: number): Level {
 }
 
 export function kunciPar(level: Level): string[] {
-  const grid = buatGrid(level.baris);
-  const jarak = bfs(grid, level.sasaran, { x: -99, y: -99, orientasi: 'mendatar' }, PILIHAN_LALAI).jarak;
-  let k = mulaKeadaan(level);
-  const kunci: string[] = [];
-  for (let d = jarak.get(kunciTapak(k.tapak)); d !== undefined && d > 0; d--) {
-    const langkah = AKSI.map(([a, key]) => ({ baru: cubaAksi(k, a), key })).find(
-      ({ baru }) => baru && jarak.get(kunciTapak(baru.tapak)) === d - 1,
-    );
-    if (!langkah?.baru) throw new Error(`tiada langkah turun dari jarak ${d}`);
-    k = langkah.baru;
-    kunci.push(langkah.key);
-  }
-  return kunci;
+  const jalan = jalanPar(level, PILIHAN_LALAI);
+  if (!jalan) throw new Error(`level ${level.id} tidak boleh diselesaikan`);
+  return jalan.map((a) => (a.jenis === 'gerak' ? KEKUNCI[a.arah] : 'e'));
 }
