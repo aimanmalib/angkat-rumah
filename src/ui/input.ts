@@ -99,3 +99,9 @@ export function kunciPetunjuk(levelId: number, sentuh: boolean, ada: (kunci: str
   if (sentuh && ada(`${asas}.sentuh`)) return `${asas}.sentuh`;
   return ada(asas) ? asas : null;
 }
+
+/** The hint line during play: the dead-end warning after a push that blocked the plot (v1.2.0), else the level's hint. */
+export function kunciPetunjukMain(levelId: number, buntu: boolean, sentuh: boolean, ada: (kunci: string) => boolean): string | null {
+  if (buntu) return sentuh && ada('petunjuk.buntu.sentuh') ? 'petunjuk.buntu.sentuh' : 'petunjuk.buntu';
+  return kunciPetunjuk(levelId, sentuh, ada);
+}

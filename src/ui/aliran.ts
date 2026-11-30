@@ -1,8 +1,10 @@
 import {
+  bfs,
   bolehUndo,
   cubaAksi,
   mulaKeadaan,
   mulaSemula,
+  PILIHAN_LALAI,
   semakAksi,
   sudahMenang,
   undo,
@@ -46,6 +48,10 @@ export interface Aliran {
   langkau: HadLangkau;
   /** Every level can be started from the level select (config `semua_level_dibuka`, v1.2.0). */
   semuaDibuka: boolean;
+  /** A push has left no way to the plot (v1.2.0): proved by a search of at most `hadBuntu` states. Undo clears it. */
+  buntu: boolean;
+  /** Budget of that search (config `penyelesai.had_buntu`); 0 = no check. */
+  hadBuntu: number;
 }
 
 export interface PilihanAliran {
@@ -53,6 +59,7 @@ export interface PilihanAliran {
   kini?: number;
   langkau?: HadLangkau;
   semuaDibuka?: boolean;
+  hadBuntu?: number;
 }
 
 /** Without thresholds from config the skip never appears. */
@@ -73,12 +80,25 @@ export function mulaAliran(levels: readonly Level[], indeks = 0, skrin: Skrin = 
     mulaMs: pilihan.kini ?? 0,
     langkau: pilihan.langkau ?? LANGKAU_TIADA,
     semuaDibuka: pilihan.semuaDibuka ?? false,
+    buntu: false,
+    hadBuntu: pilihan.hadBuntu ?? 0,
   };
+}
+
+/**
+ * True when no sequence of moves can bring the house to its plot any more (v1.2.0). Only pushes can cause this: every
+ * other move can be walked back, so the answer only changes when the buffaloes move. "Unknown" (the budget ran out)
+ * counts as false, so the warning never shows without proof.
+ */
+export function semakBuntu(k: Keadaan, had: number): boolean {
+  if (had <= 0 || k.kerbau.length === 0) return false;
+  const r = bfs(k.grid, k.tapak, k.level.sasaran, { ...PILIHAN_LALAI, hadKeadaan: had }, k.kerbau);
+  return r.par === null && !r.terhad;
 }
 
 function keLevel(a: Aliran, indeks: number, kini: number): Aliran {
   return {
-    ...mulaAliran(a.levels, indeks, 'main', { kemajuan: a.kemajuan, kini, langkau: a.langkau, semuaDibuka: a.semuaDibuka }),
+    ...mulaAliran(a.levels, indeks, 'main', { kemajuan: a.kemajuan, kini, langkau: a.langkau, semuaDibuka: a.semuaDibuka, hadBuntu: a.hadBuntu }),
     senyap: a.senyap,
     kurangGerak: a.kurangGerak,
   };
@@ -106,8 +126,11 @@ function cuba(a: Aliran, aksi: Aksi): Aliran {
     const { tapak, petakSalah } = semakAksi(a.keadaan.grid, a.keadaan.tapak, a.keadaan.kerbau, aksi);
     return { ...a, tolakan: { tapak, petakSalah } };
   }
-  if (!sudahMenang(baru)) return { ...a, keadaan: baru, tolakan: null, skrin: 'main' };
-  return { ...a, keadaan: baru, tolakan: null, skrin: 'menang', kemajuan: catatSelesai(a.kemajuan, baru.level.id, baru.langkah) };
+  if (!sudahMenang(baru)) {
+    const buntu = baru.kerbau === a.keadaan.kerbau ? a.buntu : semakBuntu(baru, a.hadBuntu);
+    return { ...a, keadaan: baru, tolakan: null, skrin: 'main', buntu };
+  }
+  return { ...a, keadaan: baru, tolakan: null, skrin: 'menang', buntu: false, kemajuan: catatSelesai(a.kemajuan, baru.level.id, baru.langkah) };
 }
 
 function semasaMain(a: Aliran, p: Perintah, kini: number): Aliran {
@@ -116,10 +139,13 @@ function semasaMain(a: Aliran, p: Perintah, kini: number): Aliran {
       return cuba(a, { jenis: 'gerak', arah: p.arah });
     case 'pusing':
       return cuba(a, { jenis: 'pusing', arah: p.arah });
-    case 'undo':
-      return bolehUndo(a.keadaan) ? { ...a, keadaan: undo(a.keadaan), tolakan: null } : a;
+    case 'undo': {
+      if (!bolehUndo(a.keadaan)) return a;
+      const baru = undo(a.keadaan);
+      return { ...a, keadaan: baru, tolakan: null, buntu: baru.kerbau === a.keadaan.kerbau ? a.buntu : semakBuntu(baru, a.hadBuntu) };
+    }
     case 'mulaSemula':
-      return { ...a, keadaan: mulaSemula(a.keadaan), tolakan: null };
+      return { ...a, keadaan: mulaSemula(a.keadaan), tolakan: null, buntu: false };
     case 'jeda':
       return { ...a, skrin: 'jeda', tolakan: null };
     case 'langkau':
@@ -154,7 +180,7 @@ export function jalankan(a: Aliran, p: Perintah, kini = 0): Aliran {
       return semasaMain(a, p, kini);
     case 'jeda':
       if (p.jenis === 'jeda' || p.jenis === 'sahkan') return { ...a, skrin: 'main' };
-      if (p.jenis === 'mulaSemula') return { ...a, skrin: 'main', keadaan: mulaSemula(a.keadaan), tolakan: null };
+      if (p.jenis === 'mulaSemula') return { ...a, skrin: 'main', keadaan: mulaSemula(a.keadaan), tolakan: null, buntu: false };
       if (p.jenis === 'langkau') return langkau(a, kini);
       if (p.jenis === 'pilihLevel') return { ...a, skrin: 'pilih' };
       if (p.jenis === 'tetapan') return { ...a, skrin: 'tetapan' };
@@ -163,7 +189,7 @@ export function jalankan(a: Aliran, p: Perintah, kini = 0): Aliran {
       return p.jenis === 'jeda' || p.jenis === 'sahkan' ? { ...a, skrin: 'jeda' } : a;
     case 'menang':
       if (p.jenis === 'sahkan') return seterusnya(a, kini);
-      if (p.jenis === 'mulaSemula') return { ...a, skrin: 'main', keadaan: mulaSemula(a.keadaan), tolakan: null };
+      if (p.jenis === 'mulaSemula') return { ...a, skrin: 'main', keadaan: mulaSemula(a.keadaan), tolakan: null, buntu: false };
       if (p.jenis === 'pilihLevel') return { ...a, skrin: 'pilih' };
       return a;
     case 'kenduri':

@@ -9,7 +9,7 @@ import { lukisPapan, type Pandangan } from '../render/seni/papan';
 import { lukisTajuk } from '../render/seni/tajuk';
 import type { Level } from '../rules';
 import { bolehLangkau, jalankan, mulaAliran, padamTolakan, type Aliran, type Skrin } from './aliran';
-import { kunciPetunjuk, arahSwipe, perintahKekunci, perintahDariData, type Perintah } from './input';
+import { kunciPetunjukMain, arahSwipe, perintahKekunci, perintahDariData, type Perintah } from './input';
 import { isiLapisan, type ButangKad, type Peranti } from './kad';
 import { pasangKad, senaraiKad } from './pilih';
 import { bacaSimpanan, tulisSimpanan, type Stor } from './simpan';
@@ -58,7 +58,7 @@ export function mulaPermainan(cfg: ConfigGame, levels: readonly Level[], bahasaM
   const simpanan = bacaSimpanan(stor);
   let bahasa = simpanan.bahasa ?? bahasaMula;
   let aliran: Aliran = {
-    ...mulaAliran(levels, 0, 'tajuk', { kemajuan: simpanan, kini: Date.now(), langkau: cfg.langkau, semuaDibuka: cfg.semua_level_dibuka }),
+    ...mulaAliran(levels, 0, 'tajuk', { kemajuan: simpanan, kini: Date.now(), langkau: cfg.langkau, semuaDibuka: cfg.semua_level_dibuka, hadBuntu: cfg.penyelesai.had_buntu }),
     senyap: simpanan.senyap ?? false,
     kurangGerak: simpanan.kurangGerak ?? null,
   };
@@ -224,8 +224,9 @@ export function mulaPermainan(cfg: ConfigGame, levels: readonly Level[], bahasaM
     const { level, langkah } = aliran.keadaan;
     $('#hud-nama').textContent = `${tf(bahasa, 'level.nombor', { n: level.id })} · ${t(bahasa, level.nama_kunci)}`;
     $('#hud-langkah').textContent = tf(bahasa, 'hud.langkah', { langkah, par: level.par });
-    const kunci = kunciPetunjuk(level.id, sentuh, (k) => KAMUS[bahasa][k] !== undefined);
+    const kunci = kunciPetunjukMain(level.id, aliran.buntu, sentuh, (k) => KAMUS[bahasa][k] !== undefined);
     petunjuk.textContent = kunci ? t(bahasa, kunci) : '';
+    petunjuk.classList.toggle('buntu', aliran.buntu);
     kemasLangkau();
   }
 
@@ -259,6 +260,7 @@ export function mulaPermainan(cfg: ConfigGame, levels: readonly Level[], bahasaM
       }, cfg.masa_ms.tolak);
     }
     if (aliran.senyap !== sebelum.senyap) status.textContent = t(bahasa, aliran.senyap ? 'status.senyap' : 'status.bunyi');
+    if (aliran.buntu && !sebelum.buntu) status.textContent = t(bahasa, sentuh ? 'petunjuk.buntu.sentuh' : 'petunjuk.buntu');
     if (aliran.kemajuan !== sebelum.kemajuan || aliran.senyap !== sebelum.senyap || aliran.kurangGerak !== sebelum.kurangGerak) simpan();
     if (aliran.skrin === 'main' && sebelum.skrin !== 'main') kanvas.focus({ preventScroll: true });
     if (aliran.skrin !== sebelum.skrin) kemasSkrin();

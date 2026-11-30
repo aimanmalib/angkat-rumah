@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { Level } from '../../src/rules';
+import { jalanPar, type Level } from '../../src/rules';
 import { bolehLangkau, jalankan, mulaAliran, padamTolakan, pratontonPusing, type Aliran } from '../../src/ui/aliran';
 import { KEMAJUAN_KOSONG } from '../../src/ui/kemajuan';
 import type { Perintah } from '../../src/ui/input';
@@ -221,3 +221,51 @@ describe('sleeping buffalo in the flow (v1.1.0)', () => {
     expect(p.petakSalah).toEqual([{ x: 2, y: 4 }]);
   });
 });
+
+describe('dead-end warning after a push (v1.2.0)', () => {
+  // Frozen fixture found by search: solvable from the start (par 10); moving down then right pushes the buffalo into
+  // the plot, where no later move can clear it.
+  const KB: Level = {
+    id: 9,
+    nama_kunci: 'level.9.nama',
+    baris: ['........', '........', '....K...', '........'],
+    mula: { x: 0, y: 0, orientasi: 'mendatar' },
+    sasaran: { x: 4, y: 2, orientasi: 'mendatar' },
+    par: 10,
+    konsep: 'kerbau',
+    masa_hari: 0,
+  };
+  const bawah: Perintah = { jenis: 'gerak', arah: 'bawah' };
+  const atas: Perintah = { jenis: 'gerak', arah: 'atas' };
+  const undo: Perintah = { jenis: 'undo' };
+  const mula = (): Aliran => mulaAliran([KB], 0, 'main', { hadBuntu: 8000 });
+
+  it('a push that blocks the plot raises it; plain moves and their undo keep it; undoing the push clears it', () => {
+    const a1 = siri(mula(), bawah);
+    expect(a1.buntu).toBe(false);
+    const a2 = siri(a1, kanan);
+    expect(a2.keadaan.kerbau).toEqual([{ x: 5, y: 2 }]);
+    expect(a2.buntu).toBe(true);
+    const a3 = siri(a2, atas);
+    expect(a3.keadaan.kerbau).toBe(a2.keadaan.kerbau);
+    expect(a3.buntu).toBe(true);
+    expect(siri(a3, undo).buntu).toBe(true);
+    expect(siri(a3, undo, undo).buntu).toBe(false);
+    expect(siri(a2, { jenis: 'mulaSemula' }).buntu).toBe(false);
+  });
+
+  it('a push along a shortest route does not warn, and a win clears the flag', () => {
+    let a = mula();
+    for (const aksi of jalanPar(KB)!) {
+      const p: Perintah = aksi.jenis === 'gerak' ? { jenis: 'gerak', arah: aksi.arah } : { jenis: 'pusing', arah: aksi.arah };
+      a = jalankan(a, p);
+      expect(a.buntu).toBe(false);
+    }
+    expect(a.skrin).toBe('menang');
+  });
+
+  it('never warns without a search budget', () => {
+    expect(siri(mulaAliran([KB]), bawah, kanan).buntu).toBe(false);
+  });
+});
+

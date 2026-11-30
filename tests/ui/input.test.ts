@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { arahSwipe, kunciPetunjuk, perintahDariData, perintahKekunci } from '../../src/ui/input';
+import { arahSwipe, kunciPetunjuk, kunciPetunjukMain, perintahDariData, perintahKekunci } from '../../src/ui/input';
 
 describe('perintahKekunci (PRD §3.3)', () => {
   it('maps arrows and WASD to moves', () => {
@@ -93,3 +93,14 @@ describe('kunciPetunjuk (J4: hints follow the device)', () => {
     expect(kunciPetunjuk(3, false, ada)).toBeNull();
   });
 });
+
+describe('kunciPetunjukMain (v1.2.0: the dead-end warning replaces the level hint)', () => {
+  const ada = (k: string): boolean => ['petunjuk.l7', 'petunjuk.buntu', 'petunjuk.buntu.sentuh'].includes(k);
+  it('shows the warning for the device while the way is blocked, the level hint otherwise', () => {
+    expect(kunciPetunjukMain(7, true, false, ada)).toBe('petunjuk.buntu');
+    expect(kunciPetunjukMain(7, true, true, ada)).toBe('petunjuk.buntu.sentuh');
+    expect(kunciPetunjukMain(7, false, true, ada)).toBe('petunjuk.l7');
+    expect(kunciPetunjukMain(3, false, false, ada)).toBeNull();
+  });
+});
+

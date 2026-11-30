@@ -95,7 +95,9 @@ export interface ConfigGame {
   /** `dpr_maks`: backing-store pixel ratio cap (P6, D-35): a 3× phone draws at 2×, 2.25× fewer pixels per frame. */
   kanvas: { lebar: number; tinggi: number; petak: number; dpr_maks: number };
   grid: { lajur_maks: number; baris_maks: number; tapak: { panjang: number; lebar: number } };
-  penyelesai: { had_keadaan: number };
+  /** `had_buntu` (v1.2.0): state budget of the in-game dead-end check after a push; a dead end is only reported when
+   *  the search proves it within this many states. */
+  penyelesai: { had_keadaan: number; had_buntu: number };
   langkau: { saat: number; mula_semula: number };
   /** true (v1.2.0): every level can be started from the level select; Play still goes to the first unfinished level.
    *  false: levels open one after another (PRD D7). */
@@ -244,6 +246,7 @@ export function semakConfig(d: unknown): string[] {
   if (!c.grid || !nomborPositif(c.grid.lajur_maks) || !nomborPositif(c.grid.baris_maks)) salah.push('grid tidak sah');
   if (!c.langkau || !nomborPositif(c.langkau.saat) || !nomborPositif(c.langkau.mula_semula)) salah.push('langkau tidak sah');
   if (typeof c.semua_level_dibuka !== 'boolean') salah.push('semua_level_dibuka mesti true atau false');
+  if (!c.penyelesai || !nomborPositif(c.penyelesai.had_keadaan) || !nomborPositif(c.penyelesai.had_buntu)) salah.push('penyelesai tidak sah');
   if (typeof c.lantai_alpha !== 'number' || c.lantai_alpha <= 0 || c.lantai_alpha > 1) salah.push('lantai_alpha 0..1');
   for (const k of ['gerak', 'pusing', 'goyang_darjah', 'tolak'] as const) {
     if (!c.masa_ms || !nomborPositif(c.masa_ms[k])) salah.push(`masa_ms.${k} tidak sah`);

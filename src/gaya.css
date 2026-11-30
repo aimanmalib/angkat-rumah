@@ -93,6 +93,9 @@ html, body {
   font-size: 0.95rem;
 }
 
+/* v1.2.0: a push has blocked the way to the plot; the hint turns into the undo warning. */
+#petunjuk.buntu { color: var(--emas); font-weight: 700; }
+
 .kawalan { display: grid; gap: var(--jarak); }
 
 #dpad {

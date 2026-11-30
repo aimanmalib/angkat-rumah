@@ -15,7 +15,8 @@
     }
   },
   "penyelesai": {
-    "had_keadaan": 50000
+    "had_keadaan": 50000,
+    "had_buntu": 8000
   },
   "langkau": {
     "saat": 90,
