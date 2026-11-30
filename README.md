@@ -16,7 +16,7 @@ turn-based puzzle where twelve villagers carry a 4 by 2 tile stilt house across 
 The jam theme is Shift, and the game takes it literally: you shift a house. The raised floor in the middle passes over low
 fences and streams, but the carriers at the two ends need firm ground or a footbridge under their feet. Turning the house
 swings those ends to new tiles, so every turn is a small question of where the carriers will stand. Ten levels run from
-morning to dusk, each with a step count and a par, and the last one ends with a feast.
+morning to dusk, each with a shift count and a par, and the last one ends with a feast.
 
 Built for **Game Off 2026**, GitHub's annual game jam (November 2026), theme "Shift". This repository was created during the
 jam on 7 November 2026; its first commit is `61ffb43` and the history shows the order the work was done in.
@@ -42,16 +42,16 @@ that makes no network requests and runs from any subfolder of a web server; it i
 | Action | Keyboard | Touch and mouse |
 |---|---|---|
 | Move the house one tile | Arrow keys or WASD | Swipe, or the on-screen pad |
-| Turn 90° | Q (anticlockwise), E (clockwise) | Turn buttons in the bottom bar |
+| Turn 90° | Q (anticlockwise), E (clockwise) | On-screen turn buttons |
 | Undo (no limit) | Z | Undo button |
 | Restart the level | R | Restart button |
 | Pause | Esc | Pause button |
 | Mute | M | Settings |
 | Fullscreen | F | Settings |
 
-Enter and Space confirm menus. Shift is never bound, so holding it cannot open the Windows Sticky Keys prompt. The board
-always shows a faint outline of where the house would stand after a turn, drawn in red when that turn is not allowed, and a
-refused move marks the tiles that broke the rule. The game runs in English or Malay (Bahasa Melayu); it follows the browser language and can be switched on the title
+Enter and Space confirm menus. Shift is never bound, so holding it cannot open the Windows Sticky Keys prompt. While a turn
+button is hovered or focused, the board shows a faint outline of where the house would stand after that turn, drawn in red
+when the turn is not allowed, and a refused move marks the tiles that broke the rule. The game runs in English or Malay (Bahasa Melayu); it follows the browser language and can be switched on the title
 screen. Progress is saved in the browser. A Skip button appears after 90 seconds on one level or after two restarts, so
 nobody gets stuck.
 
@@ -63,7 +63,7 @@ nobody gets stuck.
   floor passes over it.
 - Carrier tiles must be firm ground or a plank footbridge. Tall things (coconut palms, power poles, neighbours' houses)
   block the whole house.
-- A turn rotates the house 90° about its centre. A move and a turn each count as one step.
+- A turn rotates the house 90° about its centre. A move and a turn each count as one shift.
 - Win by setting the four corner posts on the four golden foundation stones.
 
 ## The ten levels
@@ -134,7 +134,7 @@ Measured on 30 November 2026 (UTC) on the code of the `v1.0.1` tag; since the ta
 | Title screen on a throttled connection | part of `pnpm e2e` | under 2 s on Fast 3G in both engines |
 | Itch zip is reproducible | `pnpm zip v1.0.1` | 92,767 bytes, 19 files, sha256 `e4954985f1574285dcf2dd309eb260b7769526d7fc5526fc4bef1d1bd2ce9e9c`, the same hash on two builds |
 
-The end-to-end suite plays every level at par and checks each win card's step count, then the feast, the tradition card
+The end-to-end suite plays every level at par and checks each win card's shift count, then the feast, the tradition card
 and the level select. It also wins level 1 with the on-screen pad, drives touch, pause, mute, language and fullscreen,
 checks that Skip appears after two restarts and that progress survives a reload, that nothing scrolls sideways at 320 px
 wide or in landscape on a phone, that reduced motion shows the win card at once, that audio starts only after the first

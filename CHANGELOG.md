@@ -16,7 +16,7 @@ The version submitted to Game Off 2026. Fixes from an independent review of v1.0
 - `AI_USAGE.md`: how AI was used to make the game, its checks and its limits, linked from both READMEs. Documentation
   only; the game is unchanged.
 - Continuous integration on GitHub Actions running the same gate as the local and Depot gates; a GitHub Pages copy of
-  the v1.0.0 build, unpacked from the itch zip; the v1.0.0 release with that zip. Repository only; the game is unchanged.
+  the release build, unpacked from the itch zip; a GitHub release with the zip for each version. Repository only; the game is unchanged.
 
 ### Changed
 

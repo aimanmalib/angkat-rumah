@@ -1,8 +1,7 @@
 # Hantar ke itch.io: Angkat Rumah (Game Off 2026)
 
-Untuk pemilik. Teks di bawah sedia untuk ditampal; bahagian bertanda **EN** ditampal dalam bahasa Inggeris. Mesin boleh mengisi
-halaman projek dan borang jam melalui pelayar pandu hingga butang terakhir; menekan **Submit** = pemilik (atau kata «go»).
-Label medan borang jam dibaca dari halaman entri awam (`~/PASTE-GAME-OFF-2026-PRAHANTAR.md` §1, §6; 24 Nov 2026).
+Untuk pemilik. Teks di bawah sedia untuk ditampal; bahagian bertanda **EN** ditampal dalam bahasa Inggeris. Menekan **Submit** = pemilik.
+Label medan borang jam dibaca dari halaman entri awam jam (24 Nov 2026).
 
 ## 0. Sebelum mula
 
@@ -21,8 +20,9 @@ Label medan borang jam dibaca dari halaman entri awam (`~/PASTE-GAME-OFF-2026-PR
 | Classification | Games |
 | Kind of project | HTML |
 | Uploads | zip v1.0.1, tanda **This file will be played in the browser** |
-| Viewport dimensions | **1152 × 648** dengan zip v1.0.1. Dengan zip v1.0.0: 1024 × 520, jangan 960 × 540. |
-| Frame options | Mobile friendly: ya (orientation Default) · Fullscreen button: ya · Automatically start: tidak · Enable scrollbars: tidak |
+| Viewport dimensions | **960 × 540** dengan zip v1.0.1: butang Play kelihatan tanpa tatal pada laptop 1366 × 768, papan 632 × 355. 1152 × 648 memberi papan 824 × 463 tetapi butang Play jatuh di bawah lipatan pada skrin 768 px (D-52). Dengan zip v1.0.0: 1024 × 520. |
+| Frame options | Mobile friendly: ya (orientation **Landscape**) · Fullscreen button: ya · Automatically start: tidak · Enable scrollbars: tidak |
+| Banner (Edit theme) | Tiada: banner menolak bingkai game ke bawah dan menyembunyikan butang Play |
 | Genre | Puzzle |
 | Tags | `game-off-2026`, `puzzle`, `turn-based`, `malaysia`, `cozy`, `short` |
 | AI disclosure (medan halaman projek) | Ya, ada kandungan dijana AI: **Code, Graphics, Sounds, Text**. Seni dan gelung muzik ditulis sebagai kod oleh ejen; kesan bunyi = rakaman CC0 buatan manusia. |
