@@ -12,7 +12,8 @@ repository: the code, `CREDITS.md`, the commit history and the decision log in `
 ## What AI made
 
 - The TypeScript code: the rules engine, the renderer, input, audio playback and the menus.
-- The layouts of the ten levels.
+- The layouts of the ten levels. Levels 7 to 10 (v1.1.0) were found by a search over small edits to the earlier layouts,
+  scored with the game's own solver, and then checked by hand in the browser.
 - All the art. It is drawn in code with Canvas 2D at runtime; there are no image files in the game.
 - The English and Malay text in the game and in the documentation.
 - The tests: unit tests, the level solver and the end-to-end browser tests.

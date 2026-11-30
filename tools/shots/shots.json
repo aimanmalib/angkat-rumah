@@ -28,7 +28,7 @@
   },
   "gif": {
     "fail": "angkat-rumah.gif",
-    "level": 6,
+    "level": 7,
     "jeda_kunci_ms": 520,
     "tunggu_awal_ms": 900,
     "tunggu_akhir_ms": 3400,

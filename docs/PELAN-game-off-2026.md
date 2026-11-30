@@ -28,6 +28,8 @@ semasa runtime, tiada imej AI, tiada lebih 10 level, tiada muat naik itch atau r
 - **P0 hingga P11 ✅, J1 hingga J9 ✅ (J3 dilangkau, J5 separa; D-48 hingga D-51).** Pakej hantar = tag `v1.0.1` (`c5a3b2f`), zip
   92,767 bait, sha256 `e4954985…` di FILE DROP (`game-off-2026-angkat-rumah-web-v1.0.1.zip`) dan Release v1.0.1; cermin Pages
   https://aimanmalib.github.io/angkat-rumah/ = v1.0.1. Autopilot #1439 dihentikan 1 Dis 03:35 MYT atas arahan pemilik; J8, J9, J7 dibuat sesi 67c8a408.
+- **PJ1 (mekanik kedua) dibina 30 Nov UTC atas keputusan pemilik (D-53):** kerbau tidur + L7–L10 dibina semula, v1.1.0. Tarikh beku
+  kod dianjak ke 1 Dis 21:37 MYT. Belum: pemilik main L7–L10 di telefon.
 - **Seterusnya P12 (pemilik hantar di itch ikut `docs/HANTAR.md`)**, kemudian tertib J9 (pautan itch ke README DAHULU, baru `dihantar`) dan P13.
   Tarikh keras kod 1 Dis 05:37 MYT sudah lepas atau hampir: TIADA perubahan `src/`, `public/`, `levels/` lagi.
 

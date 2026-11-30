@@ -11,7 +11,8 @@
 
 In Malay and Bugis villages, neighbours once moved a whole house by lifting it on poles and carrying it together. Nobody
 owned a crane; a house moved because enough people turned up on the same morning. That picture is the whole game: a
-turn-based puzzle where twelve villagers carry a 4 by 2 tile stilt house across the yard to its new plot.
+turn-based puzzle where twelve villagers carry a 4 by 2 tile stilt house across the yard to its new plot, nudging a
+sleeping water buffalo out of the way when one lies in their path.
 
 The jam theme is Shift, and the game takes it literally: you shift a house. The raised floor in the middle passes over low
 fences and streams, but the carriers at the two ends need firm ground or a footbridge under their feet. Turning the house
@@ -64,6 +65,9 @@ nobody gets stuck.
 - Carrier tiles must be firm ground or a plank footbridge. Tall things (coconut palms, power poles, neighbours' houses)
   block the whole house.
 - A turn rotates the house 90° about its centre. A move and a turn each count as one shift.
+- From level 7 a sleeping water buffalo lies on some tiles. A carrier who walks into it nudges it one tile on, if that tile
+  is open ground with no other buffalo; the floor cannot pass over a buffalo, and a turn cannot land on one. Undo puts a
+  nudged buffalo back.
 - Win by setting the four corner posts on the four golden foundation stones.
 
 ## The ten levels
@@ -78,9 +82,9 @@ Par is the shortest solution, found by the solver and written into each level fi
 | 4 | Tight corner | Selekoh sempit | 11 | a turn is required |
 | 5 | The footbridge | Titi sungai | 9 | carriers cross water only on a footbridge |
 | 6 | Fence and turn | Pagar dan pusing | 12 | fences and turns together |
-| 7 | Two streams | Dua anak sungai | 16 | two crossings, six shortest routes |
-| 8 | Fence maze | Labirin pagar | 18 | reading a maze of fences |
-| 9 | Winding lane | Lorong berliku | 19 | a long lane of turns |
+| 7 | The sleeping buffalo | Kerbau tidur | 12 | a buffalo lies on the new plot: nudge it off |
+| 8 | Fence maze | Labirin pagar | 28 | fences and two buffaloes, one shortest route |
+| 9 | Buffalo in the lane | Kerbau di lorong | 19 | a buffalo asleep in the only gap |
 | 10 | The last plot | Tapak terakhir | 25 | everything at once, then the feast |
 
 Total par for the game is 128.
@@ -111,10 +115,10 @@ Game Off entries are rated by other participants. This is where each category ca
 
 | Category | Where to look |
 |---|---|
-| Gameplay | Ten levels, each checked by a breadth-first solver: par, number of shortest solutions, the mechanic it must teach, and no dead end further than three steps from a shortest path. Unlimited undo and a Skip button keep it fair. |
+| Gameplay | Ten levels, each checked by a breadth-first solver: par, number of shortest solutions and the mechanic it must teach. Levels 1 to 6 have no dead end further than three steps from a shortest path. Levels 7 to 10 add a sleeping buffalo the carriers can nudge, so the house and the buffaloes are searched together: up to 1,526 positions within par moves, one or two shortest solutions. A nudge cannot be walked back, so unlimited undo and a Skip button keep it fair. |
 | Graphics | Every pixel is drawn in code with Canvas 2D (`src/render/seni/`): a top-down kampung from morning on level 1 to dusk on level 10, twenty villagers on the title screen, lanterns, a Malay roof with crossed gable ends. No image files, no image generator. |
 | Audio | Human-made CC0 sound effects by Kenney for footsteps, wood creaks and a three-beat drum on a win; the rooster and a pentatonic music loop are generated in code with Web Audio (`src/audio/gelung.ts`). Full list in `CREDITS.md`. |
-| Innovation | The house is the cursor. Its two kinds of tile (floor that passes over, ends that need ground) turn a plain grid into a puzzle about where twelve people put their feet. |
+| Innovation | The house is the cursor. Its two kinds of tile (floor that passes over, ends that need ground) turn a plain grid into a puzzle about where twelve people put their feet. A sleeping buffalo that only the carriers can nudge adds pushing: the floor that passes over fences cannot pass over it. |
 | Theme interpretation | "Shift" read as a verb a whole village once did together: to shift house. The title screen says it: *shift (verb): to move house.* |
 | Overall | A short, finished game in two languages, playable on a phone or a desktop browser, with a tradition card that cites its sources. |
 
@@ -159,7 +163,8 @@ Node 22.23.1, pnpm 12.9.1, Vite 8.3.6, TypeScript 6.0.3, Vitest 5.1.0, Playwrigh
 - **No voice acting.** The planned "one, two, three, lift" call was not recorded, so the game has none.
 - **Deliberately out of scope:** a level editor, levels generated at runtime, real-time physics, moving animals, online
   leaderboards, accounts, analytics, multiplayer, story or dialogue, a mobile app, AI-generated images, any AI service at
-  runtime, and more than ten levels. No features were added after the `v1.0.0` tag; `v1.0.1` holds fixes only.
+  runtime, and more than ten levels. `v1.0.1` holds fixes only. `v1.1.0` adds one mechanic, the sleeping buffalo, after an
+  independent review of v1.0.0 named puzzle depth as the main gap; levels 7 to 10 were rebuilt for it (decision D-53).
 
 ## How the code is laid out
 

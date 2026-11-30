@@ -12,7 +12,7 @@
 Di kampung Melayu dan Bugis, jiran tetangga pernah mengalihkan sebuah rumah dengan mengangkatnya beramai-ramai di atas kayu
 usung. Tiada kren; rumah berpindah kerana cukup ramai orang datang pada pagi yang sama. Gambaran itulah seluruh game ini:
 teka-teki bergilir di mana dua belas orang kampung mengusung rumah panggung 4 kali 2 petak merentasi halaman ke tapak
-baharunya.
+baharunya, sambil menolak kerbau yang sedang tidur bila ia berbaring di laluan.
 
 Tema jam ialah Shift, dan game ini mengambilnya secara harfiah: anda mengalihkan rumah. Lantai yang tinggi di tengah melepasi
 pagar rendah dan anak sungai, tetapi pengusung di kedua-dua hujung perlukan tanah keras atau titi di bawah kaki mereka.
@@ -63,6 +63,9 @@ pada satu level atau selepas dua kali mula semula, supaya tiada siapa tersangkut
 - Petak pengusung mesti tanah keras atau titi papan. Benda tinggi (pokok kelapa, tiang elektrik, rumah jiran) menghalang
   seluruh rumah.
 - Pusingan memutar rumah 90° pada pusatnya. Satu gerakan dan satu pusingan masing-masing dikira satu langkah.
+- Mulai level 7, kerbau yang sedang tidur berbaring di beberapa petak. Pengusung yang melangkah ke arahnya menolaknya satu
+  petak ke depan, jika petak itu tanah lapang tanpa kerbau lain; lantai tidak boleh melepasi kerbau, dan pusingan tidak boleh
+  mendarat di atasnya. Undur memulangkan kerbau yang ditolak.
 - Menang bila empat tiang bucu mendarat di atas empat batu alas emas.
 
 ## Sepuluh level
@@ -78,9 +81,9 @@ pernah dengan tangan.
 | 4 | Selekoh sempit | 11 | pusingan diwajibkan |
 | 5 | Titi sungai | 9 | pengusung menyeberang air hanya di atas titi |
 | 6 | Pagar dan pusing | 12 | pagar dan pusingan bersama |
-| 7 | Dua anak sungai | 16 | dua lintasan, enam laluan terpendek |
-| 8 | Labirin pagar | 18 | membaca labirin pagar |
-| 9 | Lorong berliku | 19 | lorong panjang penuh pusingan |
+| 7 | Kerbau tidur | 12 | kerbau berbaring di tapak baharu: tolak ia keluar |
+| 8 | Labirin pagar | 28 | pagar dan dua ekor kerbau, satu laluan terpendek |
+| 9 | Kerbau di lorong | 19 | kerbau tidur di satu-satunya celah |
 | 10 | Tapak terakhir | 25 | semuanya sekali gus, kemudian kenduri |
 
 Jumlah par seluruh game ialah 128.
@@ -111,10 +114,10 @@ Entri Game Off dinilai oleh peserta lain. Di sinilah setiap kategori boleh dinil
 
 | Kategori | Di mana melihatnya |
 |---|---|
-| Gameplay | Sepuluh level, setiap satu disemak penyelesai carian luas: par, bilangan penyelesaian terpendek, mekanik yang mesti diajar, dan tiada jalan mati lebih tiga langkah dari laluan terpendek. Undur tanpa had dan butang Langkau menjadikannya adil. |
+| Gameplay | Sepuluh level, setiap satu disemak penyelesai carian luas: par, bilangan penyelesaian terpendek dan mekanik yang mesti diajar. Level 1 hingga 6 tiada jalan mati lebih tiga langkah dari laluan terpendek. Level 7 hingga 10 menambah kerbau tidur yang boleh ditolak pengusung, jadi rumah dan kerbau dicari bersama: sehingga 1,526 kedudukan dalam langkah par, satu atau dua penyelesaian terpendek. Tolakan tidak boleh diundur dengan berjalan, jadi Undur tanpa had dan butang Langkau menjadikannya adil. |
 | Grafik | Setiap piksel dilukis kod dengan Canvas 2D (`src/render/seni/`): kampung dilihat dari atas, dari pagi di level 1 hingga senja di level 10, dua puluh orang kampung di skrin tajuk, lampion, atap Melayu dengan silang gunting. Tiada fail imej, tiada penjana imej. |
 | Audio | Kesan bunyi CC0 buatan manusia oleh Kenney untuk langkah kaki, keriut kayu dan tiga pukulan gendang bila menang; kokok ayam dan gelung muzik pentatonik dijana kod dengan Web Audio (`src/audio/gelung.ts`). Senarai penuh dalam `CREDITS.md`. |
-| Inovasi | Rumah itulah kursor. Dua jenis petaknya (lantai yang melepasi, hujung yang perlukan tanah) mengubah grid biasa menjadi teka-teki tentang di mana dua belas orang meletakkan kaki. |
+| Inovasi | Rumah itulah kursor. Dua jenis petaknya (lantai yang melepasi, hujung yang perlukan tanah) mengubah grid biasa menjadi teka-teki tentang di mana dua belas orang meletakkan kaki. Kerbau tidur yang hanya boleh ditolak pengusung menambah unsur tolak: lantai yang melepasi pagar tidak boleh melepasinya. |
 | Tafsiran tema | "Shift" dibaca sebagai kata kerja yang pernah dibuat sekampung bersama: mengalihkan rumah. Skrin tajuk menyebutnya: *shift (verb): to move house.* |
 | Keseluruhan | Game pendek yang siap, dalam dua bahasa, boleh dimainkan di telefon atau pelayar desktop, dengan kad tradisi yang memetik sumbernya. |
 
@@ -148,7 +151,9 @@ Diukur pada 30 November 2026 (UTC) atas kod tag `v1.0.1`; sejak tag itu, hanya d
 - **Tiada suara.** Laungan "satu, dua, tiga, angkat" yang dirancang tidak dirakam.
 - **Sengaja di luar skop:** penyunting level, level dijana semasa main, fizik masa nyata, haiwan bergerak, papan pendahulu
   dalam talian, akaun, analitik, berbilang pemain, cerita atau dialog, aplikasi mudah alih, imej janaan AI, sebarang
-  perkhidmatan AI semasa main, dan lebih daripada sepuluh level. Tiada ciri baharu selepas tag `v1.0.0`; `v1.0.1` hanya membawa pembetulan.
+  perkhidmatan AI semasa main, dan lebih daripada sepuluh level. `v1.0.1` hanya membawa pembetulan. `v1.1.0`
+  menambah satu mekanik, kerbau tidur, selepas semakan bebas v1.0.0 menamakan kedalaman teka-teki sebagai jurang utama; level 7
+  hingga 10 dibina semula untuknya (keputusan D-53).
 
 ## Cara AI dipakai
 

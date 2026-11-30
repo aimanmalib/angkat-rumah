@@ -6,8 +6,8 @@ import { expect, test, type Browser, type Page } from '@playwright/test';
 import { bacaLevel, kunciPar } from '../../e2e/jalan';
 
 /**
- * `pnpm shots` (PRD §8, H8): the itch cover (630×500), five 1280×720 screenshots and a 10 s GIF of level 6 (crossing a fence,
- * rotating, winning). Every size, file name, level and timing lives in tools/shots/shots.json. Output goes to docs/media/.
+ * `pnpm shots` (PRD §8, H8): the itch cover (630×500), five 1280×720 screenshots and a 10 s GIF of level 7 (crossing the streams,
+ * nudging the sleeping buffalo off the new plot, winning). Every size, file name, level and timing lives in tools/shots/shots.json. Output goes to docs/media/.
  */
 
 interface Cubaan {

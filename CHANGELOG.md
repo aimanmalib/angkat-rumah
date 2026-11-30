@@ -5,9 +5,27 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-11-30
+
+The version submitted to Game Off 2026. One new mechanic, the sleeping buffalo, after an independent review of v1.0.0 named
+puzzle depth as the main gap.
+
+### Added
+
+- Sleeping water buffaloes, drawn in code. A carrier who walks into one nudges it one tile on, if that tile is open ground
+  with no other buffalo; the floor cannot pass over a buffalo and a turn cannot land on one. A nudged buffalo slides with the
+  house and comes back on undo; a blocked nudge marks the buffalo in red.
+- The solver searches the house and the buffaloes together and proves that each buffalo level needs a nudge.
+
+### Changed
+
+- Levels 7 to 10 rebuilt around the buffalo: The sleeping buffalo (par 12), Fence maze (par 28, one shortest route),
+  Buffalo in the lane (par 19, one shortest route) and The last plot (par 25). Total par is 134.
+- The GIF shows level 7, the buffalo nudged off the new plot.
+
 ## [1.0.1] - 2026-11-30
 
-The version submitted to Game Off 2026. Fixes from an independent review of v1.0.0; no new mechanics or levels.
+Fixes from an independent review of v1.0.0; no new mechanics or levels.
 
 ### Added
 
@@ -52,6 +70,7 @@ The first frozen build, made from 7 to 20 November 2026.
 - `pnpm zip`: the itch.io zip built from a git tag in a clean export, with the same sha256 every time; `pnpm zip:semak`
   serves it from a nested subfolder and plays it in WebKit and Chromium.
 
-[Unreleased]: https://github.com/aimanmalib/angkat-rumah/compare/v1.0.1...HEAD
+[Unreleased]: https://github.com/aimanmalib/angkat-rumah/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/aimanmalib/angkat-rumah/compare/v1.0.1...v1.1.0
 [1.0.1]: https://github.com/aimanmalib/angkat-rumah/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/aimanmalib/angkat-rumah/releases/tag/v1.0.0
