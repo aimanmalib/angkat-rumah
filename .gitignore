@@ -8,3 +8,7 @@ playwright-report/
 .env.*
 !.env.example
 .DS_Store
+
+# Internal working notes for the build agents: kept on disk, never in the public repo (D-48)
+/CLAUDE.md
+/NEXT.md
