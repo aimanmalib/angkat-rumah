@@ -29,6 +29,10 @@ export interface HasilBfs {
   par: number | null;
   /** Number of distinct shortest state paths (rotations collapse to one edge, since both land on the same tiles). */
   bilanganPar: number;
+  /**
+   * States within `par` moves of the start; every reachable state when the goal cannot be reached. (Before v1.2.0 this
+   * also counted states one move past par that the search touched before it reached the goal.)
+   */
   keadaanDicapai: number;
   /** True when the state budget was hit, so `par` may be wrong. */
   terhad: boolean;
@@ -152,7 +156,12 @@ export function bfs(
     const awalan = kunciTapak(sasaran);
     for (const [k, d] of jarak) if (d === par && (k === awalan || k.startsWith(`${awalan}|`))) bilanganPar += bilangan.get(k) ?? 0;
   }
-  return { par, bilanganPar, keadaanDicapai: jarak.size, terhad, jarak };
+  let keadaanDicapai = jarak.size;
+  if (par !== null) {
+    keadaanDicapai = 0;
+    for (const d of jarak.values()) if (d <= par) keadaanDicapai++;
+  }
+  return { par, bilanganPar, keadaanDicapai, terhad, jarak };
 }
 
 /** One shortest action sequence from the level start to the goal (forward search; pushes cannot be undone by moving). */
