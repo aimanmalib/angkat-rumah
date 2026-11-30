@@ -121,8 +121,8 @@
   },
   "audio": {
     "laluan": "./audio/",
-    "volum_sfx": 0.8,
-    "volum_muzik": 0.28,
+    "volum_sfx": 0.5,
+    "volum_muzik": 0.9,
     "sfx": {
       "langkah": ["langkah-1.mp3", "langkah-2.mp3", "langkah-3.mp3"],
       "pusing": ["pusing-1.mp3", "pusing-2.mp3"],
