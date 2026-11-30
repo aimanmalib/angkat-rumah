@@ -6,3 +6,4 @@ export * from './sah';
 export * from './keadaan';
 export * from './level';
 export * from './penyelesai';
+export * from './buntu';

@@ -96,7 +96,7 @@ export interface ConfigGame {
   kanvas: { lebar: number; tinggi: number; petak: number; dpr_maks: number };
   grid: { lajur_maks: number; baris_maks: number; tapak: { panjang: number; lebar: number } };
   /** `had_buntu` (v1.2.0): state budget of the in-game dead-end check after a push; a dead end is only reported when
-   *  the search proves it within this many states. */
+   *  the search proves it within this many states. v1.2.1: 100,000, above every shipped level's whole state space. */
   penyelesai: { had_keadaan: number; had_buntu: number };
   langkau: { saat: number; mula_semula: number };
   /** true (v1.2.0): every level can be started from the level select; Play still goes to the first unfinished level.

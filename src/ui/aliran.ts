@@ -1,10 +1,9 @@
 import {
-  bfs,
   bolehUndo,
+  buntuPantas,
   cubaAksi,
   mulaKeadaan,
   mulaSemula,
-  PILIHAN_LALAI,
   semakAksi,
   sudahMenang,
   undo,
@@ -87,13 +86,13 @@ export function mulaAliran(levels: readonly Level[], indeks = 0, skrin: Skrin = 
 
 /**
  * True when no sequence of moves can bring the house to its plot any more (v1.2.0). Only pushes can cause this: every
- * other move can be walked back, so the answer only changes when the buffaloes move. "Unknown" (the budget ran out)
- * counts as false, so the warning never shows without proof.
+ * other move can be walked back, so the answer only changes when the buffaloes move. Since v1.2.1 the fast search in
+ * `src/rules/buntu.ts` answers it; "unknown" (more than `had` positions) counts as false, so the warning never shows
+ * without proof, and `had` covers every position of the shipped levels (tests/rules/buntu.test.ts).
  */
 export function semakBuntu(k: Keadaan, had: number): boolean {
   if (had <= 0 || k.kerbau.length === 0) return false;
-  const r = bfs(k.grid, k.tapak, k.level.sasaran, { ...PILIHAN_LALAI, hadKeadaan: had }, k.kerbau);
-  return r.par === null && !r.terhad;
+  return buntuPantas(k.grid, k.tapak, k.level.sasaran, k.kerbau, had) === true;
 }
 
 function keLevel(a: Aliran, indeks: number, kini: number): Aliran {
