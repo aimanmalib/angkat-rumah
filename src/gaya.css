@@ -240,6 +240,21 @@ html, body {
 .kad-level.selesai .nombor { color: var(--emas); }
 .kad-level.semasa { background: var(--butang-aktif); }
 .kad-level:disabled { opacity: 0.45; cursor: default; }
+/* v1.2.1: "New: the buffalo" on the first buffalo level, sitting on the card's top edge so the grid does not move. */
+.kad-level { position: relative; }
+.kad-level .lencana {
+  position: absolute;
+  top: -0.45rem;
+  right: 0.5rem;
+  padding: 0.05rem 0.45rem;
+  border-radius: 999px;
+  background: var(--emas);
+  color: var(--latar);
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1.3;
+  pointer-events: none;
+}
 
 /* Canvas-only layouts: level select over the title scene, the feast and tradition cards over the feast scene. */
 #pentas.di-pilih, #pentas.di-kenduri {

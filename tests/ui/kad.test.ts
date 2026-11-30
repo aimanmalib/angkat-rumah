@@ -77,6 +77,15 @@ describe('level select cards', () => {
     expect(kad.map((k) => k.semasa)).toEqual([true, false]);
   });
 
+  it('tags the first buffalo level, and only that card (v1.2.1)', () => {
+    const kerbau = (id: number, konsep: Level['konsep']): Level => ({ ...LEVELS[0]!, id, nama_kunci: `level.${id}.nama`, konsep });
+    const tiga = [LEVELS[0]!, kerbau(2, 'kerbau'), kerbau(3, 'kerbau')];
+    const kad = senaraiKad(mulaAliran(tiga, 0, 'pilih', { semuaDibuka: true }), 'en');
+    expect(kad.map((k) => k.lencana)).toEqual([null, en['pilih.lencana_kerbau'], null]);
+    expect(kad[1]!.label).toContain(en['pilih.lencana_kerbau']);
+    expect(senaraiKad(mulaAliran(LEVELS, 0, 'pilih'), 'ms').every((k) => k.lencana === null)).toBe(true);
+  });
+
   it('shows best steps and skipped state', () => {
     const kad = senaraiKad(mulaAliran(LEVELS, 0, 'pilih', { kemajuan: { selesai: { '1': 3 }, dilangkau: [2] } }), 'ms');
     expect(kad.map((k) => k.status)).toEqual(['selesai', 'dilangkau']);

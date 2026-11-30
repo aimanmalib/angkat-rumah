@@ -410,16 +410,16 @@ export function lukisKerbau(k: Konteks, px: number, py: number, jaga: Jaga | nul
       g.fillStyle = alfa(w.pratonton, 0.75 * (1 - u));
       for (const sisi of [-1, 1]) bulat(g, hx - s * (0.18 + 0.22 * u), hy + sisi * s * (0.035 + 0.07 * u), s * (0.035 + 0.06 * u));
     }
-    // A small "!" pops up over the head, so the wake reads even on a small board.
+    // A "!" pops up over the head, so the wake reads even on a small board (v1.2.1: 1.6 times the v1.2.0 size).
     if (jaga.lalu < 820) {
-      const skala = Math.min(1, jaga.lalu / 90);
+      const skala = 1.6 * Math.min(1, jaga.lalu / 90);
       const x = hx + s * 0.02;
-      const y = hy - s * 0.3;
+      const y = hy - s * 0.34;
       g.globalAlpha = jaga.lalu < 620 ? 1 : 1 - (jaga.lalu - 620) / 200;
       g.lineCap = 'round';
       for (const [warna, lebar] of [[teduh(w.kerbau, 0.5), 0.085], [w.pratonton, 0.05]] as const) {
         g.strokeStyle = warna;
-        g.lineWidth = Math.max(1.5, s * lebar);
+        g.lineWidth = Math.max(1.5, s * lebar * skala);
         g.beginPath();
         g.moveTo(x, y - s * 0.2 * skala);
         g.lineTo(x, y - s * 0.075 * skala);

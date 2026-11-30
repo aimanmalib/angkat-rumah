@@ -261,6 +261,7 @@ export function mulaPermainan(cfg: ConfigGame, levels: readonly Level[], bahasaM
     }
     if (aliran.senyap !== sebelum.senyap) status.textContent = t(bahasa, aliran.senyap ? 'status.senyap' : 'status.bunyi');
     if (aliran.buntu && !sebelum.buntu) status.textContent = t(bahasa, sentuh ? 'petunjuk.buntu.sentuh' : 'petunjuk.buntu');
+    else if (!aliran.buntu && sebelum.buntu) status.textContent = '';
     if (aliran.kemajuan !== sebelum.kemajuan || aliran.senyap !== sebelum.senyap || aliran.kurangGerak !== sebelum.kurangGerak) simpan();
     if (aliran.skrin === 'main' && sebelum.skrin !== 'main') kanvas.focus({ preventScroll: true });
     if (aliran.skrin !== sebelum.skrin) kemasSkrin();

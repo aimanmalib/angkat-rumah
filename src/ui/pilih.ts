@@ -18,11 +18,14 @@ export interface KadLevel {
   label: string;
   /** The card that Enter would start: the first open, unfinished level. */
   semasa: boolean;
+  /** A small tag on the first buffalo level (v1.2.1), so a voter in a hurry finds the second mechanic; null elsewhere. */
+  lencana: string | null;
 }
 
 /** Pure description of every card, so the select is unit tested without a DOM. */
 export function senaraiKad(a: Aliran, bahasa: Bahasa): KadLevel[] {
   const semasa = indeksSemasa(a.kemajuan, a.levels);
+  const kerbauPertama = a.levels.findIndex((l) => l.konsep === 'kerbau');
   return a.levels.map((level, indeks) => {
     const nama = t(bahasa, level.nama_kunci);
     let status: StatusKad = 'terkunci';
@@ -37,7 +40,9 @@ export function senaraiKad(a: Aliran, bahasa: Bahasa): KadLevel[] {
       status = 'belum';
       teks = t(bahasa, 'pilih.belum');
     }
-    return { indeks, id: level.id, nama, status, teks, label: tf(bahasa, 'pilih.kad_label', { n: level.id, nama, status: teks }), semasa: indeks === semasa };
+    const lencana = indeks === kerbauPertama ? t(bahasa, 'pilih.lencana_kerbau') : null;
+    const label = tf(bahasa, 'pilih.kad_label', { n: level.id, nama, status: teks });
+    return { indeks, id: level.id, nama, status, teks, label: lencana ? `${label}. ${lencana}` : label, semasa: indeks === semasa, lencana };
   });
 }
 
@@ -51,7 +56,8 @@ export function pasangKad(kotak: HTMLElement, senarai: KadLevel[], hantar: (p: P
     b.dataset.perintah = `mainLevel:${kad.indeks}`;
     b.disabled = kad.status === 'terkunci';
     b.setAttribute('aria-label', kad.label);
-    for (const [kelas, isi] of [['nombor', String(kad.id)], ['nama', kad.nama], ['status', kad.teks]] as const) {
+    for (const [kelas, isi] of [['nombor', String(kad.id)], ['nama', kad.nama], ['status', kad.teks], ['lencana', kad.lencana]] as const) {
+      if (isi === null) continue;
       const span = document.createElement('span');
       span.className = kelas;
       span.textContent = isi;
