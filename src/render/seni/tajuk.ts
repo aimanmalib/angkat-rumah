@@ -1,14 +1,15 @@
 import type { ConfigGame } from '../../config';
 import { ayun, bulat, buatKonteks, type Konteks } from './konteks';
 import { lampion } from './lampion';
-import { lukisAyam, lukisKelapa, lukisPagar, lukisSemak } from './objek';
+import { lukisAyam, lukisKelapa, lukisKerbau, lukisPagar, lukisSemak } from './objek';
 import { lukisRumah } from './rumah';
 import { lukisCahaya, lukisSawah } from './tanah';
 import { alfa, rawak, teduh } from './warna';
 
 /**
  * Title scene (PRD §4.4): the house walking on the shoulders of `seni.pengusung_tajuk` bearers along a dirt track through
- * the paddy, at the dusk hour of `seni.masa_hari_tajuk`, with lanterns strung between two palms. Words live in the DOM.
+ * the paddy, at the dusk hour of `seni.masa_hari_tajuk`, with lanterns strung between two palms. A sleeping buffalo lies on
+ * the track ahead of the house (v1.2.0), so the second mechanic shows before the first level. Words live in the DOM.
  */
 
 const LANGKAH_MS = 420;
@@ -51,6 +52,8 @@ export function lukisTajuk(g: CanvasRenderingContext2D, cfg: ConfigGame, t: numb
   // Palms at the back, then the house, then palms in front (paint order by row).
   const kelapaBelakang: [number, number][] = [[1.0, 0.2], [lebar / s - 2.0, 0.0], [5.4, -0.4], [lebar / s - 6.2, -0.2]];
   for (const [x, y] of kelapaBelakang) lukisKelapa(k, Math.round(x), Math.round(y) + 11, x * s, y * s + s * 0.6);
+  // The buffalo, at the house's scale, inside the part of the scene that both a wide frame and a phone show.
+  lukisKerbau({ ...k, s: s * 1.5 }, lebar / 2 + s * 3.65, tengahY - s * 0.83);
   const naik = gerak ? Math.abs(ayun(k, LANGKAH_MS * 2)) * 2 : 0;
   const langkah = gerak ? ((Math.floor(t / LANGKAH_MS) % 2) as 0 | 1) : null;
   lukisRumah(k, {
