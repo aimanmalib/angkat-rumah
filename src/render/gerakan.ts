@@ -36,6 +36,14 @@ export interface Gerakan {
   menang: number | null;
   /** Buffaloes moved by the last move or undo (v1.1.0), each one tile; they slide with the house's tween. */
   kerbauGerak?: readonly { dari: Koordinat; ke: Koordinat }[];
+  /** Buffaloes woken by a push (v1.2.0): the tile each one lies on now, and the clock (ms) of the push. */
+  kerbauJaga?: readonly { di: Koordinat; mula: number }[];
+}
+
+/** A woken buffalo, for drawing: how awake it is (1 = eyes open, falling to 0 as it dozes off) and ms since the push. */
+export interface Jaga {
+  faktor: number;
+  lalu: number;
 }
 
 export interface Pose {
@@ -98,6 +106,7 @@ export function mulaGerakan(k: Keadaan): Gerakan {
     debu: [],
     menang: null,
     kerbauGerak: [],
+    kerbauJaga: [],
   };
 }
 
@@ -130,6 +139,34 @@ export function posisiKerbau(g: Gerakan, kerbau: readonly Koordinat[], kini: num
   });
 }
 
+/**
+ * Wakes after a move: keeps the wakes still running, drops those of buffaloes that just moved again, and wakes each buffalo
+ * a push moved. An undo moves a buffalo back without waking it.
+ */
+function jagaSelepas(
+  lama: readonly { di: Koordinat; mula: number }[],
+  pasangan: readonly { dari: Koordinat; ke: Koordinat }[],
+  tolak: boolean,
+  kini: number,
+  ms: number,
+): { di: Koordinat; mula: number }[] {
+  const pindah = (e: { di: Koordinat }): boolean => pasangan.some((q) => q.dari.x === e.di.x && q.dari.y === e.di.y);
+  const kekal = lama.filter((e) => kini - e.mula < ms && !pindah(e));
+  return tolak ? [...kekal, ...pasangan.map((q) => ({ di: q.ke, mula: kini }))] : kekal;
+}
+
+/** Each buffalo's wake at `kini`, in the order of `kerbau`; null while it sleeps. Awake for 70 % of `ms`, then dozing off. */
+export function jagaKerbau(g: Gerakan, kerbau: readonly Koordinat[], kini: number, ms: number): (Jaga | null)[] {
+  const jaga = g.kerbauJaga ?? [];
+  return kerbau.map((b) => {
+    const e = jaga.find((q) => q.di.x === b.x && q.di.y === b.y);
+    const lalu = e ? kini - e.mula : -1;
+    if (!e || lalu < 0 || lalu >= ms) return null;
+    const pudar = ms * 0.7;
+    return { faktor: lalu < pudar ? 1 : 1 - (lalu - pudar) / (ms - pudar), lalu };
+  });
+}
+
 const had = (u: number): number => Math.min(1, Math.max(0, u));
 const lepas = (u: number): number => 1 - (1 - u) ** 3;
 
@@ -158,13 +195,15 @@ export function kemasGerakan(g: Gerakan, sebelum: Aliran, selepas: Aliran, p: Pe
     const kini_ = pose(g, kini, true, cfg);
     const tempoh = pusing ? cfg.masa_ms.pusing : cfg.masa_ms.gerak;
     const debu = [...g.debu.filter((d) => kini - d.mula < cfg.juice.debu_ms), { titik: titikKaki(a), mula: kini }].slice(-DEBU_MAKS);
+    const pasangan = sebelum.keadaan.kerbau === k.kerbau ? [] : pasanganKerbau(sebelum.keadaan.kerbau, k.kerbau);
     baru = {
       ...g,
       pusat: pusatTapak(b),
       sudut: g.sudut + (pusing ? (arahPusing(p, g) * Math.PI) / 2 : 0),
       peralihan: { dari: kini_.pusat, sudutDari: kini_.sudut, mula: kini, tempoh, pusing },
       debu,
-      kerbauGerak: sebelum.keadaan.kerbau === k.kerbau ? [] : pasanganKerbau(sebelum.keadaan.kerbau, k.kerbau),
+      kerbauGerak: pasangan,
+      kerbauJaga: jagaSelepas(g.kerbauJaga ?? [], pasangan, p.jenis === 'gerak', kini, cfg.juice.kerbau_jaga_ms),
     };
   }
   if (selepas.skrin === 'menang' && sebelum.skrin !== 'menang') {

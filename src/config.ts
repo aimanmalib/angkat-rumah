@@ -97,6 +97,9 @@ export interface ConfigGame {
   grid: { lajur_maks: number; baris_maks: number; tapak: { panjang: number; lebar: number } };
   penyelesai: { had_keadaan: number };
   langkau: { saat: number; mula_semula: number };
+  /** true (v1.2.0): every level can be started from the level select; Play still goes to the first unfinished level.
+   *  false: levels open one after another (PRD D7). */
+  semua_level_dibuka: boolean;
   masa_ms: { gerak: number; pusing: number; goyang_darjah: number; tolak: number };
   juice: ConfigJuice;
   lantai_alpha: number;
@@ -126,10 +129,13 @@ export interface ConfigJuice {
   daun: number;
   daun_ms: number;
   daun_warna: string[];
+  /** How long a pushed buffalo stays awake (eyes open, a snort of breath) before it dozes off again (v1.2.0). */
+  kerbau_jaga_ms: number;
 }
 
 const KUNCI_JUICE = [
   'debu_per_kaki', 'debu_ms', 'debu_jarak', 'turun_ms', 'kumpul_ms', 'kumpul_jarak', 'kad_menang_ms', 'lampion', 'lampion_ms', 'daun', 'daun_ms',
+  'kerbau_jaga_ms',
 ] as const;
 
 export const KUNCI_PALET: readonly (keyof Palet)[] = [
@@ -237,6 +243,7 @@ export function semakConfig(d: unknown): string[] {
   }
   if (!c.grid || !nomborPositif(c.grid.lajur_maks) || !nomborPositif(c.grid.baris_maks)) salah.push('grid tidak sah');
   if (!c.langkau || !nomborPositif(c.langkau.saat) || !nomborPositif(c.langkau.mula_semula)) salah.push('langkau tidak sah');
+  if (typeof c.semua_level_dibuka !== 'boolean') salah.push('semua_level_dibuka mesti true atau false');
   if (typeof c.lantai_alpha !== 'number' || c.lantai_alpha <= 0 || c.lantai_alpha > 1) salah.push('lantai_alpha 0..1');
   for (const k of ['gerak', 'pusing', 'goyang_darjah', 'tolak'] as const) {
     if (!c.masa_ms || !nomborPositif(c.masa_ms[k])) salah.push(`masa_ms.${k} tidak sah`);

@@ -84,12 +84,12 @@ describe('bunyiPeralihan (PRD §4.5)', () => {
   });
 });
 
-describe('sleeping buffalo sound (v1.1.0)', () => {
-  it('a push rustles once, a plain step does not', () => {
+describe('sleeping buffalo sound (v1.1.0, snort v1.2.0)', () => {
+  it('a push snorts once, a plain step does not', () => {
     // House horizontal at (0,0); buffalo at (4,0) in front of the right-hand carriers, open ground behind it.
     const K = level(9, ['S...K...', '........', '......G.', '........'], { x: 0, y: 0, orientasi: 'mendatar' }, { x: 4, y: 2, orientasi: 'mendatar' });
     const [a1, bunyi1] = langkah(mulaAliran([K]), kanan);
-    expect(bunyi1).toEqual(['langkah', 'pagar']);
+    expect(bunyi1).toEqual(['langkah', 'dengus']);
     const [, bunyi2] = langkah(a1, bawah);
     expect(bunyi2).toEqual(['langkah']);
   });

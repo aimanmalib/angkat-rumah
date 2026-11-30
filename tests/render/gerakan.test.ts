@@ -182,3 +182,29 @@ describe('buffalo slide (v1.1.0)', () => {
     expect(posisiKerbau(g, [{ x: 6, y: 1 }], 1050, false)).toEqual([{ x: 6, y: 1 }]);
   });
 });
+
+describe('buffalo wakes when pushed (v1.2.0)', () => {
+  // House horizontal at (0,0); buffalo at (4,0) in front of the right-hand carriers, open ground behind it.
+  const KERBAU = level(3, ['S...K...', '........', '......G.', '........'], { x: 4, y: 2, orientasi: 'mendatar' });
+  const undo: Perintah = { jenis: 'undo' };
+
+  it('wakes the buffalo a push moved, then lets it doze off after kerbau_jaga_ms', async () => {
+    const { jagaKerbau } = await import('../../src/render/gerakan');
+    const { a, g } = main([KERBAU], [[kanan, 1000]]);
+    expect(a.keadaan.kerbau).toEqual([{ x: 5, y: 0 }]);
+    expect(jagaKerbau(g, a.keadaan.kerbau, 1100, j.kerbau_jaga_ms)).toEqual([{ faktor: 1, lalu: 100 }]);
+    const mengantuk = jagaKerbau(g, a.keadaan.kerbau, 1000 + j.kerbau_jaga_ms * 0.85, j.kerbau_jaga_ms)[0]!;
+    expect(mengantuk.faktor).toBeGreaterThan(0);
+    expect(mengantuk.faktor).toBeLessThan(1);
+    expect(jagaKerbau(g, a.keadaan.kerbau, 1000 + j.kerbau_jaga_ms, j.kerbau_jaga_ms)).toEqual([null]);
+  });
+
+  it('a plain step and an undo of a push wake no buffalo', async () => {
+    const { jagaKerbau } = await import('../../src/render/gerakan');
+    const langkah = main([KERBAU], [[bawah, 1000]]);
+    expect(jagaKerbau(langkah.g, langkah.a.keadaan.kerbau, 1100, j.kerbau_jaga_ms)).toEqual([null]);
+    const undur = main([KERBAU], [[kanan, 1000], [undo, 1200]]);
+    expect(undur.a.keadaan.kerbau).toEqual([{ x: 4, y: 0 }]);
+    expect(jagaKerbau(undur.g, undur.a.keadaan.kerbau, 1300, j.kerbau_jaga_ms)).toEqual([null]);
+  });
+});

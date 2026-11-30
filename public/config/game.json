@@ -21,6 +21,7 @@
     "saat": 90,
     "mula_semula": 2
   },
+  "semua_level_dibuka": true,
   "masa_ms": {
     "gerak": 120,
     "pusing": 180,
@@ -39,7 +40,8 @@
     "lampion_ms": 2600,
     "daun": 26,
     "daun_ms": 2200,
-    "daun_warna": ["#3f6b38", "#5f8a3c", "#8fae4a", "#d9a93a", "#2f5233"]
+    "daun_warna": ["#3f6b38", "#5f8a3c", "#8fae4a", "#d9a93a", "#2f5233"],
+    "kerbau_jaga_ms": 1400
   },
   "lantai_alpha": 0.72,
   "lampu_mulai": 0.7,

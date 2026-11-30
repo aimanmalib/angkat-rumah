@@ -33,6 +33,51 @@ function mainNot(ctx: BaseAudioContext, keluar: AudioNode, n: Not): void {
   osc.stop(n.mula + ekor + 0.05);
 }
 
+/** One second of white noise, the raw breath for the snort. */
+export function bufHingar(ctx: BaseAudioContext): AudioBuffer {
+  const buf = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
+  const d = buf.getChannelData(0);
+  for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  return buf;
+}
+
+/**
+ * The buffalo's snort (v1.2.0), generated in code like the rooster: a burst of breath (noise through a band that sweeps
+ * down) over a short low grunt (a sawtooth falling 110 → 70 Hz behind a lowpass). Starts at `t` on `ctx`'s clock.
+ */
+export function mainDengus(ctx: BaseAudioContext, keluar: AudioNode, t: number, hingar: AudioBuffer): void {
+  const ekor = 0.42;
+  const nafas = ctx.createBufferSource();
+  nafas.buffer = hingar;
+  const jalur = ctx.createBiquadFilter();
+  jalur.type = 'bandpass';
+  jalur.Q.value = 1.2;
+  jalur.frequency.setValueAtTime(900, t);
+  jalur.frequency.exponentialRampToValueAtTime(380, t + ekor);
+  const kuatNafas = ctx.createGain();
+  kuatNafas.gain.setValueAtTime(0.0001, t);
+  kuatNafas.gain.exponentialRampToValueAtTime(0.9, t + 0.02);
+  kuatNafas.gain.exponentialRampToValueAtTime(0.25, t + 0.12);
+  kuatNafas.gain.exponentialRampToValueAtTime(0.0001, t + ekor);
+  nafas.connect(jalur).connect(kuatNafas).connect(keluar);
+  nafas.start(t);
+  nafas.stop(t + ekor);
+  const dengkur = ctx.createOscillator();
+  dengkur.type = 'sawtooth';
+  dengkur.frequency.setValueAtTime(110, t);
+  dengkur.frequency.exponentialRampToValueAtTime(70, t + 0.3);
+  const lembut = ctx.createBiquadFilter();
+  lembut.type = 'lowpass';
+  lembut.frequency.value = 420;
+  const kuatDengkur = ctx.createGain();
+  kuatDengkur.gain.setValueAtTime(0.0001, t);
+  kuatDengkur.gain.exponentialRampToValueAtTime(0.5, t + 0.03);
+  kuatDengkur.gain.exponentialRampToValueAtTime(0.0001, t + 0.32);
+  dengkur.connect(lembut).connect(kuatDengkur).connect(keluar);
+  dengkur.start(t);
+  dengkur.stop(t + 0.35);
+}
+
 /** Renders the whole loop once; the result is looped seamlessly as a buffer. */
 export async function renderGelung(sampleRate: number, m: ConfigMuzik): Promise<AudioBuffer> {
   const tempoh = tempohGelung(m);
@@ -51,6 +96,7 @@ export class EnjinAudio {
   private busSfx: GainNode | null = null;
   private busMuzik: GainNode | null = null;
   private readonly buffer = new Map<string, AudioBuffer>();
+  private hingar: AudioBuffer | null = null;
   private senyap = false;
   /** Called with the context state whenever it changes (the DOM layer mirrors it for the e2e check, H7). */
   onKeadaan?: (keadaan: string) => void;
@@ -131,7 +177,10 @@ export class EnjinAudio {
   main(p: Peristiwa): void {
     if (!this.ctx || this.senyap) return;
     if (p === 'kokok') this.kokok(this.ctx);
-    else if (p === 'kompang') for (const ms of this.cfg.kompang_ketuk_ms) this.mainFail('kompang', this.ctx.currentTime + ms / 1000);
+    else if (p === 'dengus') {
+      this.hingar ??= bufHingar(this.ctx);
+      if (this.busSfx) mainDengus(this.ctx, this.busSfx, this.ctx.currentTime, this.hingar);
+    } else if (p === 'kompang') for (const ms of this.cfg.kompang_ketuk_ms) this.mainFail('kompang', this.ctx.currentTime + ms / 1000);
     else this.mainFail(p, this.ctx.currentTime);
   }
 

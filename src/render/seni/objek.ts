@@ -1,3 +1,4 @@
+import type { Jaga } from '../gerakan';
 import { ayun, bayang, bulat, ofsetBayang, segiBulat, type Konteks } from './konteks';
 import { alfa, campur, rawak, teduh } from './warna';
 
@@ -303,9 +304,15 @@ export function lukisBatuAlas(k: Konteks, x: number, y: number, r: number): void
  * two small "z"s drifting up. Colours are `seni.isyarat.kerbau` / `tanduk`; (px, py) is the tile's top left, which may be
  * between tiles while a push slides it.
  */
-export function lukisKerbau(k: Konteks, px: number, py: number): void {
+/**
+ * A sleeping water buffalo, top down, head to the left (v1.1.0). `jaga` = woken by a push (v1.2.0): it opens its eyes,
+ * flicks its ears and snorts a puff of breath, then dozes off again.
+ */
+export function lukisKerbau(k: Konteks, px: number, py: number, jaga: Jaga | null = null): void {
   const { g, s, cfg } = k;
   const w = cfg.seni.isyarat;
+  const bangun = jaga ? jaga.faktor : 0;
+  const kibas = jaga && k.gerak ? Math.sin(jaga.lalu / 55) * 0.45 * Math.max(0, 1 - jaga.lalu / 600) : 0;
   const nafas = 1 + 0.025 * ayun(k, 2600);
   const cx = px + s * 0.56;
   const cy = py + s * 0.55;
@@ -345,7 +352,7 @@ export function lukisKerbau(k: Konteks, px: number, py: number): void {
   g.fillStyle = teduh(w.kerbau, 0.15);
   for (const sisi of [-1, 1]) {
     g.beginPath();
-    g.ellipse(hx + s * 0.07, hy + sisi * s * 0.13, s * 0.06, s * 0.03, sisi * 0.5, 0, Math.PI * 2);
+    g.ellipse(hx + s * 0.07, hy + sisi * s * 0.13, s * 0.06, s * 0.03, sisi * (0.5 + kibas), 0, Math.PI * 2);
     g.fill();
   }
   g.fillStyle = teduh(w.kerbau, 0.08);
@@ -359,12 +366,22 @@ export function lukisKerbau(k: Konteks, px: number, py: number): void {
   g.fillStyle = teduh(w.kerbau, 0.5);
   bulat(g, hx - s * 0.125, hy - s * 0.025, s * 0.012);
   bulat(g, hx - s * 0.125, hy + s * 0.025, s * 0.012);
-  g.strokeStyle = alfa(teduh(w.kerbau, 0.65), 0.9);
-  g.lineWidth = Math.max(1, s * 0.018);
-  for (const sisi of [-1, 1]) {
-    g.beginPath();
-    g.arc(hx - s * 0.01, hy + sisi * s * 0.05, s * 0.025, 0.25, Math.PI - 0.25);
-    g.stroke();
+  if (bangun > 0.35) {
+    // Awake: round dark eyes with a glint.
+    for (const sisi of [-1, 1]) {
+      g.fillStyle = teduh(w.kerbau, 0.7);
+      bulat(g, hx - s * 0.01, hy + sisi * s * 0.05, s * 0.027);
+      g.fillStyle = alfa(w.pratonton, 0.9);
+      bulat(g, hx - s * 0.019, hy + sisi * s * 0.05 - s * 0.009, s * 0.009);
+    }
+  } else {
+    g.strokeStyle = alfa(teduh(w.kerbau, 0.65), 0.9);
+    g.lineWidth = Math.max(1, s * 0.018);
+    for (const sisi of [-1, 1]) {
+      g.beginPath();
+      g.arc(hx - s * 0.01, hy + sisi * s * 0.05, s * 0.025, 0.25, Math.PI - 0.25);
+      g.stroke();
+    }
   }
   // The buffalo's mark: wide crescent horns, sweeping out from the crown and back over the shoulders, darker tips.
   g.lineCap = 'round';
@@ -386,7 +403,35 @@ export function lukisKerbau(k: Konteks, px: number, py: number): void {
     g.lineTo(tx, ty);
     g.stroke();
   }
-  // Two "z"s rising from the head (static with reduced motion).
+  if (jaga && k.gerak) {
+    // A snort of breath from the muzzle just after the push.
+    if (jaga.lalu < 560) {
+      const u = jaga.lalu / 560;
+      g.fillStyle = alfa(w.pratonton, 0.75 * (1 - u));
+      for (const sisi of [-1, 1]) bulat(g, hx - s * (0.18 + 0.22 * u), hy + sisi * s * (0.035 + 0.07 * u), s * (0.035 + 0.06 * u));
+    }
+    // A small "!" pops up over the head, so the wake reads even on a small board.
+    if (jaga.lalu < 820) {
+      const skala = Math.min(1, jaga.lalu / 90);
+      const x = hx + s * 0.02;
+      const y = hy - s * 0.3;
+      g.globalAlpha = jaga.lalu < 620 ? 1 : 1 - (jaga.lalu - 620) / 200;
+      g.lineCap = 'round';
+      for (const [warna, lebar] of [[teduh(w.kerbau, 0.5), 0.085], [w.pratonton, 0.05]] as const) {
+        g.strokeStyle = warna;
+        g.lineWidth = Math.max(1.5, s * lebar);
+        g.beginPath();
+        g.moveTo(x, y - s * 0.2 * skala);
+        g.lineTo(x, y - s * 0.075 * skala);
+        g.stroke();
+        g.fillStyle = warna;
+        bulat(g, x, y, s * (lebar * 0.62) * skala);
+      }
+      g.globalAlpha = 1;
+    }
+  }
+  if (bangun >= 1) return;
+  // Two "z"s rising from the head (static with reduced motion), fading out while it is awake.
   g.strokeStyle = alfa(w.pratonton, 0.9);
   g.lineWidth = Math.max(1, s * 0.024);
   g.lineJoin = 'round';
@@ -395,7 +440,7 @@ export function lukisKerbau(k: Konteks, px: number, py: number): void {
     const u = (naik + i * 0.5) % 1;
     const zx = hx + s * (0.1 + 0.12 * i) + s * 0.05 * u;
     const zy = hy - s * (0.34 + 0.16 * u);
-    g.globalAlpha = 1 - u * 0.75;
+    g.globalAlpha = (1 - u * 0.75) * (1 - bangun);
     g.beginPath();
     g.moveTo(zx, zy);
     g.lineTo(zx + s * uk, zy);

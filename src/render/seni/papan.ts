@@ -2,7 +2,7 @@ import type { ConfigGame } from '../../config';
 import { lantaiDiAtas, petakDi, saizTapak, type Grid, type Koordinat, type Tapak } from '../../rules';
 import type { Aliran } from '../../ui/aliran';
 import { pratontonPusing } from '../../ui/aliran';
-import { posisiKerbau, type Gerakan } from '../gerakan';
+import { jagaKerbau, posisiKerbau, type Gerakan } from '../gerakan';
 import { asalGrid } from '../kanvas';
 import { buatKonteks, type Konteks } from './konteks';
 import {
@@ -131,7 +131,8 @@ export function lukisPapan(g: CanvasRenderingContext2D, cfg: ConfigGame, a: Alir
   lukisLantaiGrid(k, grid, o);
   lukisSasaran(k, o, level.sasaran);
   lukisRendah(k, grid, o, tapak);
-  for (const b of posisiKerbau(pandangan.gerakan, a.keadaan.kerbau, k.t, k.gerak)) lukisKerbau(k, o.x + b.x * k.s, o.y + b.y * k.s);
+  const jaga = k.gerak ? jagaKerbau(pandangan.gerakan, a.keadaan.kerbau, k.t, cfg.juice.kerbau_jaga_ms) : [];
+  posisiKerbau(pandangan.gerakan, a.keadaan.kerbau, k.t, k.gerak).forEach((b, i) => lukisKerbau(k, o.x + b.x * k.s, o.y + b.y * k.s, jaga[i] ?? null));
   lukisDebu(k, o, pandangan.gerakan);
   lukisBerdiri(k, grid, o, tapak, pandangan.gerakan);
   lukisCahaya(k, lebar, tinggi);
