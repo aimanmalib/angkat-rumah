@@ -1,0 +1,168 @@
+{
+  "versi": 1,
+  "kanvas": {
+    "lebar": 960,
+    "tinggi": 540,
+    "petak": 60,
+    "dpr_maks": 2
+  },
+  "grid": {
+    "lajur_maks": 12,
+    "baris_maks": 9,
+    "tapak": {
+      "panjang": 4,
+      "lebar": 2
+    }
+  },
+  "penyelesai": {
+    "had_keadaan": 50000
+  },
+  "langkau": {
+    "saat": 90,
+    "mula_semula": 2
+  },
+  "masa_ms": {
+    "gerak": 120,
+    "pusing": 180,
+    "goyang_darjah": 3,
+    "tolak": 450
+  },
+  "juice": {
+    "debu_per_kaki": 4,
+    "debu_ms": 460,
+    "debu_jarak": 0.32,
+    "turun_ms": 420,
+    "kumpul_ms": 700,
+    "kumpul_jarak": 0.95,
+    "kad_menang_ms": 950,
+    "lampion": 7,
+    "lampion_ms": 2600,
+    "daun": 26,
+    "daun_ms": 2200,
+    "daun_warna": ["#3f6b38", "#5f8a3c", "#8fae4a", "#d9a93a", "#2f5233"]
+  },
+  "lantai_alpha": 0.72,
+  "lampu_mulai": 0.7,
+  "sentuhan": {
+    "swipe_min_px": 24,
+    "sasaran_min_px": 44,
+    "jarak_min_px": 8
+  },
+  "had_dist_bait": 1572864,
+  "palet": {
+    "pagi": {
+      "tanah": "#7d8a4a",
+      "sawah": "#93a05c",
+      "air": "#3f8f8a",
+      "kayu": "#b9813f",
+      "atap": "#7a6a5c",
+      "pagar": "#e3d79a",
+      "daun": "#2f5233",
+      "batu_alas": "#d9a93a",
+      "baju": "#c4473a",
+      "langit": "#bcd3d6"
+    },
+    "senja": {
+      "tanah": "#6b5a35",
+      "sawah": "#80683e",
+      "air": "#2f6670",
+      "kayu": "#a5652e",
+      "atap": "#5e4a44",
+      "pagar": "#e0bf7c",
+      "daun": "#2a3a2a",
+      "batu_alas": "#f0b53c",
+      "baju": "#b8433c",
+      "langit": "#e8874a"
+    }
+  },
+  "seni": {
+    "masa_hari_tajuk": 0.74,
+    "masa_hari_kenduri": 1,
+    "angkat_rumah": 0.22,
+    "tinggi_objek": 0.6,
+    "pengusung_tajuk": 20,
+    "riak_ms": 2800,
+    "goyang_ms": 1600,
+    "isyarat": {
+      "pratonton": "#fff3d1",
+      "salah": "#e0473c",
+      "bayang": "#1c140b",
+      "malam": "#2b1d3d",
+      "lampu": "#ffd27a",
+      "garis": "#000000",
+      "ayam": "#f1e4c8",
+      "jengger": "#d8332a"
+    },
+    "kulit": [
+      "#8d5524",
+      "#c68642",
+      "#e0ac69",
+      "#6b3e26",
+      "#a8744f",
+      "#f1c27d",
+      "#5a3825"
+    ],
+    "rambut": [
+      "#1d1611",
+      "#2a1d14",
+      "#3b2a1e"
+    ],
+    "baju": [
+      "#c4473a",
+      "#2f6e9e",
+      "#e2b33c",
+      "#3f8a5a",
+      "#8a3f7a",
+      "#e07b39",
+      "#efe6d2",
+      "#264653",
+      "#b5523b"
+    ]
+  },
+  "audio": {
+    "laluan": "./audio/",
+    "volum_sfx": 0.8,
+    "volum_muzik": 0.28,
+    "sfx": {
+      "langkah": ["langkah-1.mp3", "langkah-2.mp3", "langkah-3.mp3"],
+      "pusing": ["pusing-1.mp3", "pusing-2.mp3"],
+      "tolak": ["tolak.mp3"],
+      "pagar": ["pagar.mp3"],
+      "kibar": ["kibar.mp3"],
+      "kompang": ["kompang.mp3"],
+      "butang": ["butang.mp3"],
+      "undo": ["undo.mp3"],
+      "kenduri": ["kenduri.mp3"]
+    },
+    "kompang_ketuk_ms": [0, 190, 380],
+    "muzik": {
+      "tempo_bpm": 100,
+      "bar": 8,
+      "rentak_setiap_bar": 4,
+      "gelung_maks_saat": 20,
+      "benih": 11,
+      "skala": [0, 2, 5, 7, 9],
+      "asas_hz": 220
+    }
+  },
+  "tradisi": {
+    "repo": "https://github.com/aimanmalib/angkat-rumah",
+    "sumber": [
+      {
+        "id": "perlis",
+        "nama": "The Borneo Post, 26 March 2015: Relocating house Perlis style",
+        "url": "https://www.pressreader.com/malaysia/the-borneo-post-sabah/20150326/281938836411320"
+      },
+      {
+        "id": "bugis",
+        "nama": "detikProperti, 15 August 2023: Mengenal Tradisi Angkat Rumah di Sulawesi & NTB, Budaya Unik Pindahan",
+        "url": "https://www.detik.com/properti/berita/d-6877358/mengenal-tradisi-angkat-rumah-di-sulawesi-ntb-budaya-unik-pindahan"
+      },
+      {
+        "id": "bayanihan",
+        "nama": "Wikipedia: Communal work (bayanihan)",
+        "url": "https://en.wikipedia.org/wiki/Bayanihan"
+      }
+    ]
+  }
+}
