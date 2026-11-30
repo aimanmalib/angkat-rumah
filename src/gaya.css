@@ -243,8 +243,8 @@ html, body {
 .di-pilih #hud, .di-pilih #petunjuk, .di-pilih #dpad, .di-pilih #aksi,
 .di-kenduri #hud, .di-kenduri #petunjuk, .di-kenduri #dpad, .di-kenduri #aksi { display: none !important; }
 
-/* Short landscape phones: controls go to the sides so the board keeps its height. */
-@media (orientation: landscape) and (max-height: 520px) {
+/* Short landscape phones and wide frames (16:9 embeds, fullscreen): controls go to the sides so the board keeps its height. */
+@media (orientation: landscape) and (max-height: 520px), (min-aspect-ratio: 5/3) {
   #pentas {
     /* Both side columns as wide as the D-pad so the board stays centred (the action column alone is one button narrower). */
     --sisi: calc(var(--sasaran) * 3 + var(--jarak) * 2);
