@@ -5,10 +5,28 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.2.1] - 2026-11-30
+
+The version submitted to Game Off 2026. It acts on an independent review of v1.2.0.
+
+### Fixed
+
+- The dead-end warning missed the likeliest dead end on level 8: the search gave up after 8,000 positions, and that lost
+  region holds 16,094. A dedicated search over the same rules now proves every lost position of every level, and it takes
+  milliseconds instead of the hundreds the old search spent inside the key press. It is checked move for move against the
+  rules engine on every reachable position of levels 7 to 10.
+- The status line no longer keeps the warning after Undo, a restart or a new level.
+- The level 8 hint says the house must turn first at the start, not for the whole level.
+
+### Changed
+
+- Level 7's card in the level select carries a small "New: the buffalo" tag.
+- The mark that pops up over a woken buffalo is larger.
+
 ## [1.2.0] - 2026-11-30
 
-The version submitted to Game Off 2026. It acts on an independent review of v1.1.0, which found no blocker but silent dead
-ends after a nudge, a difficulty spike at level 8 and a replay glitch.
+It acts on an independent review of v1.1.0, which found no blocker but silent dead ends after a nudge, a difficulty spike at
+level 8 and a replay glitch.
 
 ### Added
 
@@ -34,7 +52,8 @@ ends after a nudge, a difficulty spike at level 8 and a replay glitch.
 
 - Choosing the same level again from the level select after a win no longer shows the house already set down (since
   1.0.0).
-- The solver counts only the positions within par; it also counted some one move past it (level 9: 1,284, not 1,526).
+- The solver counts only the positions within par; it also counted some one move past it (level 8, the lane: 1,284, not
+  1,526).
 - README: total par 134 (it still said 128) and the GIF's description; `AI_USAGE.md` no longer says levels 7 to 10 were
   checked by hand.
 

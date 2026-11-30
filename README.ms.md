@@ -43,7 +43,7 @@ fail, tanpa sebarang permintaan rangkaian, dan berjalan dari mana-mana subfolder
 |---|---|---|
 | Gerak rumah satu petak | Anak panah atau WASD | Leret, atau pad di skrin |
 | Pusing 90° | Q (lawan jam), E (ikut jam) | Butang pusing pada skrin |
-| Undur (tanpa had) | Z | Butang undur |
+| Buat asal (tanpa had) | Z | Butang buat asal |
 | Mula semula level | R | Butang mula semula |
 | Jeda | Esc | Butang jeda |
 | Senyap | M | Tetapan |
@@ -66,7 +66,7 @@ pilih level sejak awal; Main meneruskan level pertama yang belum selesai.
 - Pusingan memutar rumah 90° pada pusatnya. Satu gerakan dan satu pusingan masing-masing dikira satu langkah.
 - Mulai level 7, kerbau yang sedang tidur berbaring di beberapa petak. Pengusung yang melangkah ke arahnya menolaknya satu
   petak ke depan, jika petak itu tanah lapang tanpa kerbau lain; lantai tidak boleh melepasi kerbau, dan pusingan tidak boleh
-  mendarat di atasnya. Undur memulangkan kerbau yang ditolak.
+  mendarat di atasnya. Buat asal memulangkan kerbau yang ditolak.
 - Tolakan tidak boleh diundur dengan berjalan. Jika satu tolakan menutup jalan ke tapak, petunjuk di bawah papan bertukar
   emas dan memberitahunya serta-merta; Z (Buat asal) mengambil balik tolakan itu.
 - Menang bila empat tiang bucu mendarat di atas empat batu alas emas.
@@ -117,7 +117,7 @@ Entri Game Off dinilai oleh peserta lain. Di sinilah setiap kategori boleh dinil
 
 | Kategori | Di mana melihatnya |
 |---|---|
-| Gameplay | Sepuluh level, setiap satu disemak penyelesai carian luas: par, bilangan penyelesaian terpendek dan mekanik yang mesti diajar. Level 1 hingga 6 tiada jalan mati lebih tiga langkah dari laluan terpendek. Level 7 hingga 10 menambah kerbau tidur yang boleh ditolak pengusung, jadi rumah dan kerbau dicari bersama: sehingga 1,284 kedudukan dalam langkah par, satu atau dua penyelesaian terpendek. Tolakan tidak boleh diundur dengan berjalan: bila satu tolakan menutup tapak, game memberitahunya serta-merta dan Undur mengambilnya balik, dan butang Langkau ada untuk sesiapa yang tersangkut. |
+| Gameplay | Sepuluh level, setiap satu disemak penyelesai carian luas: par, bilangan penyelesaian terpendek dan mekanik yang mesti diajar. Level 1 hingga 6 tiada jalan mati lebih tiga langkah dari laluan terpendek. Level 7 hingga 10 menambah kerbau tidur yang boleh ditolak pengusung, jadi rumah dan kerbau dicari bersama: sehingga 1,284 kedudukan dalam langkah par, satu atau dua penyelesaian terpendek. Tolakan tidak boleh diundur dengan berjalan: bila satu tolakan menutup tapak, game memberitahunya serta-merta dan Buat asal mengambilnya balik, dan butang Langkau ada untuk sesiapa yang tersangkut. |
 | Grafik | Setiap piksel dilukis kod dengan Canvas 2D (`src/render/seni/`): kampung dilihat dari atas, dari pagi di level 1 hingga senja di level 10, dua puluh orang kampung di skrin tajuk, lampion, atap Melayu dengan silang gunting, dan kerbau tidur yang terjaga terkejut bila ditolak. Tiada fail imej, tiada penjana imej. |
 | Audio | Kesan bunyi CC0 buatan manusia oleh Kenney untuk langkah kaki, keriut kayu dan tiga pukulan gendang bila menang. Kokok ayam, dengus kerbau dan muzik, lagu pentatonik lapan bar yang digubah dengan corak rebana dan gong lembut, dijana kod dengan Web Audio (`src/audio/`). Senarai penuh dalam `CREDITS.md`. |
 | Inovasi | Rumah itulah kursor. Dua jenis petaknya (lantai yang melepasi, hujung yang perlukan tanah) mengubah grid biasa menjadi teka-teki tentang di mana dua belas orang meletakkan kaki. Kerbau tidur yang hanya boleh ditolak pengusung menambah unsur tolak: lantai yang melepasi pagar tidak boleh melepasinya. |
@@ -159,6 +159,8 @@ Diukur pada 30 November 2026 (UTC) atas kod tag `v1.2.0`; sejak tag itu, hanya d
   hingga 10 dibina semula untuknya (keputusan D-53). `v1.2.0` bertindak atas semakan bebas kedua: kerbau terjaga dan
   mendengus bila ditolak, game memberi amaran bila tolakan menutup tapak, setiap level terbuka dari menu pilih level,
   lorong datang sebelum labirin pagar, muzik kini lagu yang digubah, dan gangguan main semula dibaiki (keputusan D-54).
+  `v1.2.1` membaiki amaran buntu selepas semakan bebas ketiga: kini ia membuktikan setiap kedudukan yang kalah, dalam
+  beberapa milisaat (keputusan D-55).
 
 ## Cara AI dipakai
 

@@ -170,7 +170,8 @@ Node 22.23.1, pnpm 12.9.1, Vite 8.3.6, TypeScript 6.0.3, Vitest 5.1.0, Playwrigh
   independent review of v1.0.0 named puzzle depth as the main gap; levels 7 to 10 were rebuilt for it (decision D-53).
   `v1.2.0` acts on a second independent review: the buffalo wakes and snorts when nudged, the game warns when a nudge has
   blocked the plot, every level is open from the level select, the lane comes before the fence maze, the music is a
-  composed tune, and a replay glitch is fixed (decision D-54).
+  composed tune, and a replay glitch is fixed (decision D-54). `v1.2.1` fixes the dead-end warning after a third review:
+  it now proves every lost position, in a few milliseconds (decision D-55).
 
 ## How the code is laid out
 
