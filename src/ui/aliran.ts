@@ -3,9 +3,8 @@ import {
   cubaAksi,
   mulaKeadaan,
   mulaSemula,
-  semakTapak,
+  semakAksi,
   sudahMenang,
-  tapakSelepas,
   undo,
   type Aksi,
   type Keadaan,
@@ -96,8 +95,8 @@ function langkau(a: Aliran, kini: number): Aliran {
 function cuba(a: Aliran, aksi: Aksi): Aliran {
   const baru = cubaAksi(a.keadaan, aksi);
   if (!baru) {
-    const tapak = tapakSelepas(a.keadaan.tapak, aksi);
-    return { ...a, tolakan: { tapak, petakSalah: semakTapak(a.keadaan.grid, tapak).petakSalah } };
+    const { tapak, petakSalah } = semakAksi(a.keadaan.grid, a.keadaan.tapak, a.keadaan.kerbau, aksi);
+    return { ...a, tolakan: { tapak, petakSalah } };
   }
   if (!sudahMenang(baru)) return { ...a, keadaan: baru, tolakan: null, skrin: 'main' };
   return { ...a, keadaan: baru, tolakan: null, skrin: 'menang', kemajuan: catatSelesai(a.kemajuan, baru.level.id, baru.langkah) };
@@ -173,7 +172,6 @@ export function padamTolakan(a: Aliran): Aliran {
 
 /** Destination of a rotation (both directions land on the same tiles) and the tiles that would break a rule. */
 export function pratontonPusing(k: Keadaan): Tolakan & { sah: boolean } {
-  const tapak = tapakSelepas(k.tapak, { jenis: 'pusing', arah: 'jam' });
-  const { sah, petakSalah } = semakTapak(k.grid, tapak);
+  const { tapak, sah, petakSalah } = semakAksi(k.grid, k.tapak, k.kerbau, { jenis: 'pusing', arah: 'jam' });
   return { tapak, petakSalah, sah };
 }

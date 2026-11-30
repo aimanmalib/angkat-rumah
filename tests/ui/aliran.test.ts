@@ -195,3 +195,21 @@ describe('level select and progress (PRD D7, D14)', () => {
     expect(bolehLangkau(a, 10 ** 12)).toBe(false);
   });
 });
+
+describe('sleeping buffalo in the flow (v1.1.0)', () => {
+  it('a blocked push is refused and marks the buffalo tile', () => {
+    // House horizontal at (0,0): carriers in columns 0 and 3. Moving right, the buffalo at (4,0) would go into the stump at (5,0).
+    const K = level(9, ['S...K#..', '........', '......G.', '........'], { x: 0, y: 0, orientasi: 'mendatar' }, { x: 4, y: 2, orientasi: 'mendatar' });
+    const a = siri(mulaAliran([K]), kanan);
+    expect(a.keadaan.langkah).toBe(0);
+    expect(a.tolakan?.petakSalah).toEqual([{ x: 4, y: 0 }]);
+  });
+
+  it('the turn preview marks a buffalo in the way', () => {
+    // House horizontal at (0,2) turns to columns 1-2, rows 1-4; the buffalo at (2,4) is in that footprint.
+    const L = level(10, ['........', '........', 'S.......', '........', '..K.....'], { x: 0, y: 2, orientasi: 'mendatar' }, { x: 4, y: 0, orientasi: 'mendatar' });
+    const p = pratontonPusing(mulaAliran([L]).keadaan);
+    expect(p.sah).toBe(false);
+    expect(p.petakSalah).toEqual([{ x: 2, y: 4 }]);
+  });
+});

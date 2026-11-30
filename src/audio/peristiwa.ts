@@ -24,7 +24,9 @@ export function bunyiPeralihan(sebelum: Aliran, selepas: Aliran, p: Perintah): P
   const bergerak = selepas.keadaan !== sebelum.keadaan;
   if (bergerak && (p.jenis === 'gerak' || p.jenis === 'pusing')) {
     hasil.push(p.jenis === 'gerak' ? 'langkah' : 'pusing');
-    if (baruDiBawahLantai(sebelum.keadaan, selepas.keadaan, 'c')) hasil.push('kokok', 'kibar');
+    // v1.1.0: a pushed buffalo shuffles over with the same rustle as the floor brushing a fence.
+    if (selepas.keadaan.kerbau !== sebelum.keadaan.kerbau) hasil.push('pagar');
+    else if (baruDiBawahLantai(sebelum.keadaan, selepas.keadaan, 'c')) hasil.push('kokok', 'kibar');
     else if (baruDiBawahLantai(sebelum.keadaan, selepas.keadaan, 'f')) hasil.push('pagar');
   } else if (p.jenis === 'undo' && bergerak) {
     hasil.push('undo');
