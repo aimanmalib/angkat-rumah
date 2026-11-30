@@ -146,6 +146,14 @@ describe('level select and progress (PRD D7, D14)', () => {
     expect(siri(kembali, { jenis: 'sahkan' }).keadaan.level.id).toBe(2);
   });
 
+  it('with every level open (v1.2.0) any card starts its level, the setting survives the level change, and confirm still starts the first unfinished', () => {
+    const a = mulaAliran(LEVELS, 0, 'pilih', { langkau: HAD, semuaDibuka: true });
+    const l2 = siri(a, { jenis: 'mainLevel', indeks: 1 });
+    expect(l2.keadaan.level.id).toBe(2);
+    expect(l2.semuaDibuka).toBe(true);
+    expect(siri(a, { jenis: 'sahkan' }).keadaan.level.id).toBe(1);
+  });
+
   it('keeps the fewest steps when a level is replayed', () => {
     const a = siri(mulaDenganHad(), { jenis: 'sahkan' }, kanan, { jenis: 'gerak', arah: 'kiri' }, kanan, kanan);
     expect(a.kemajuan.selesai['1']).toBe(4);

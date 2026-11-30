@@ -71,6 +71,12 @@ describe('level select cards', () => {
     expect(kad[0]!.label).toContain(en['pilih.belum']);
   });
 
+  it('opens every card when all levels are open (v1.2.0), still marking the first as current', () => {
+    const kad = senaraiKad(mulaAliran(LEVELS, 0, 'pilih', { semuaDibuka: true }), 'en');
+    expect(kad.map((k) => k.status)).toEqual(['belum', 'belum']);
+    expect(kad.map((k) => k.semasa)).toEqual([true, false]);
+  });
+
   it('shows best steps and skipped state', () => {
     const kad = senaraiKad(mulaAliran(LEVELS, 0, 'pilih', { kemajuan: { selesai: { '1': 3 }, dilangkau: [2] } }), 'ms');
     expect(kad.map((k) => k.status)).toEqual(['selesai', 'dilangkau']);

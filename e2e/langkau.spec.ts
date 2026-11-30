@@ -5,6 +5,8 @@ import { bacaLevel, kunciPar } from './jalan';
 import { pantauRalat } from './ralat';
 
 const en = JSON.parse(readFileSync(new URL('../src/i18n/en.json', import.meta.url), 'utf8')) as Record<string, string>;
+// v1.2.0: with `semua_level_dibuka` every card is open, so no card is ever disabled; progress is checked by status classes.
+const semuaDibuka = (JSON.parse(readFileSync(new URL('../public/config/game.json', import.meta.url), 'utf8')) as { semua_level_dibuka: boolean }).semua_level_dibuka;
 
 // P4b: the skip (PRD D7) appears after two restarts and moves on to the next level; progress survives a reload (D14);
 // a replay keeps the best step count; the level select and the pause menu fit a 320 px screen.
@@ -19,7 +21,7 @@ test('Langkau selepas 2 mula semula, kemajuan kekal selepas muat semula', async 
   await page.locator('#b-main').click();
   await expect(page.locator('#pilih')).toBeVisible();
   await expect(page.locator('.kad-level')).toHaveCount(10);
-  await expect(page.locator('.kad-level:disabled')).toHaveCount(9);
+  await expect(page.locator('.kad-level:disabled')).toHaveCount(semuaDibuka ? 0 : 9);
   await page.locator('[data-perintah="mainLevel:0"]').click();
   await expect(page.locator('#hud')).toBeVisible();
   const langkau = page.locator('#b-langkau');
@@ -40,7 +42,7 @@ test('Langkau selepas 2 mula semula, kemajuan kekal selepas muat semula', async 
   await page.locator('#b-main').click();
   await expect(page.locator('.kad-level.dilangkau')).toHaveCount(1);
   await expect(page.locator('.kad-level.selesai')).toHaveCount(1);
-  await expect(page.locator('.kad-level:disabled')).toHaveCount(7);
+  await expect(page.locator('.kad-level:disabled')).toHaveCount(semuaDibuka ? 0 : 7);
   await expect(page.locator('.kad-level.semasa')).toHaveAttribute('data-perintah', 'mainLevel:0');
   await page.waitForTimeout(300);
   await tangkap(join(folder, `p4b-pilih-${info.project.name}.png`));

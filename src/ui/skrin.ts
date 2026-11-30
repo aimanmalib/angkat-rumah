@@ -58,7 +58,7 @@ export function mulaPermainan(cfg: ConfigGame, levels: readonly Level[], bahasaM
   const simpanan = bacaSimpanan(stor);
   let bahasa = simpanan.bahasa ?? bahasaMula;
   let aliran: Aliran = {
-    ...mulaAliran(levels, 0, 'tajuk', { kemajuan: simpanan, kini: Date.now(), langkau: cfg.langkau }),
+    ...mulaAliran(levels, 0, 'tajuk', { kemajuan: simpanan, kini: Date.now(), langkau: cfg.langkau, semuaDibuka: cfg.semua_level_dibuka }),
     senyap: simpanan.senyap ?? false,
     kurangGerak: simpanan.kurangGerak ?? null,
   };

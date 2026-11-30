@@ -12,6 +12,12 @@ describe('progress (D7 sequential unlock, D14)', () => {
     expect(dibuka(KEMAJUAN_KOSONG, LEVELS, 3)).toBe(false);
   });
 
+  it('with every level open (v1.2.0) any level can start, and the current level is still the first unfinished one', () => {
+    expect(LEVELS.map((_, i) => dibuka(KEMAJUAN_KOSONG, LEVELS, i, true))).toEqual([true, true, true]);
+    expect(dibuka(KEMAJUAN_KOSONG, LEVELS, 3, true)).toBe(false);
+    expect(indeksSemasa(catatSelesai(KEMAJUAN_KOSONG, 3, 2), LEVELS)).toBe(0);
+  });
+
   it('a finish or a skip opens the next level', () => {
     const selesai = catatSelesai(KEMAJUAN_KOSONG, 1, 5);
     expect(dibuka(selesai, LEVELS, 1)).toBe(true);

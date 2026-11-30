@@ -2,7 +2,9 @@ import type { Level } from '../rules';
 
 /**
  * Player progress (PRD D7, D14): which levels are finished (with the fewest steps) and which were skipped.
- * Pure: no DOM. Levels unlock one after another; a skipped level unlocks the next one just like a finished one.
+ * Pure: no DOM. Levels unlock one after another; a skipped level unlocks the next one just like a finished one. With
+ * `semua` (config `semua_level_dibuka`, v1.2.0) every level is open from the start, and the current level is still the
+ * first unfinished one in order.
  */
 export interface Kemajuan {
   /** Level id → fewest steps taken to finish it. */
@@ -21,10 +23,10 @@ export function sudahDilangkau(k: Kemajuan, id: number): boolean {
   return !sudahSelesai(k, id) && k.dilangkau.includes(id);
 }
 
-/** A level is open when it is the first, or the one before it is finished or skipped. */
-export function dibuka(k: Kemajuan, levels: readonly Level[], indeks: number): boolean {
+/** A level is open when all levels are (`semua`), when it is the first, or when the one before it is finished or skipped. */
+export function dibuka(k: Kemajuan, levels: readonly Level[], indeks: number, semua = false): boolean {
   if (indeks < 0 || indeks >= levels.length) return false;
-  if (indeks === 0) return true;
+  if (semua || indeks === 0) return true;
   const sebelum = levels[indeks - 1]!.id;
   return sudahSelesai(k, sebelum) || k.dilangkau.includes(sebelum);
 }

@@ -44,12 +44,15 @@ export interface Aliran {
   /** Clock reading (ms) when the current level started: the skip timer counts from here. */
   mulaMs: number;
   langkau: HadLangkau;
+  /** Every level can be started from the level select (config `semua_level_dibuka`, v1.2.0). */
+  semuaDibuka: boolean;
 }
 
 export interface PilihanAliran {
   kemajuan?: Kemajuan;
   kini?: number;
   langkau?: HadLangkau;
+  semuaDibuka?: boolean;
 }
 
 /** Without thresholds from config the skip never appears. */
@@ -69,11 +72,16 @@ export function mulaAliran(levels: readonly Level[], indeks = 0, skrin: Skrin = 
     kemajuan: pilihan.kemajuan ?? KEMAJUAN_KOSONG,
     mulaMs: pilihan.kini ?? 0,
     langkau: pilihan.langkau ?? LANGKAU_TIADA,
+    semuaDibuka: pilihan.semuaDibuka ?? false,
   };
 }
 
 function keLevel(a: Aliran, indeks: number, kini: number): Aliran {
-  return { ...mulaAliran(a.levels, indeks, 'main', { kemajuan: a.kemajuan, kini, langkau: a.langkau }), senyap: a.senyap, kurangGerak: a.kurangGerak };
+  return {
+    ...mulaAliran(a.levels, indeks, 'main', { kemajuan: a.kemajuan, kini, langkau: a.langkau, semuaDibuka: a.semuaDibuka }),
+    senyap: a.senyap,
+    kurangGerak: a.kurangGerak,
+  };
 }
 
 /** The level after this one, or the feast once the last level is left behind. */
@@ -125,7 +133,7 @@ function semasaMain(a: Aliran, p: Perintah, kini: number): Aliran {
 
 function semasaPilih(a: Aliran, p: Perintah, kini: number): Aliran {
   if (p.jenis === 'sahkan') return keLevel(a, indeksSemasa(a.kemajuan, a.levels), kini);
-  if (p.jenis === 'mainLevel') return dibuka(a.kemajuan, a.levels, p.indeks) ? keLevel(a, p.indeks, kini) : a;
+  if (p.jenis === 'mainLevel') return dibuka(a.kemajuan, a.levels, p.indeks, a.semuaDibuka) ? keLevel(a, p.indeks, kini) : a;
   if (p.jenis === 'jeda') return { ...a, skrin: 'tajuk' };
   return a;
 }

@@ -3,7 +3,7 @@ import type { Aliran } from './aliran';
 import type { Perintah } from './input';
 import { dibuka, indeksSemasa, sudahDilangkau, sudahSelesai } from './kemajuan';
 
-/** Level select (PRD §3.2): one card per level, opened one after another (D7). */
+/** Level select (PRD §3.2): one card per level, opened one after another (D7), or all open (config, v1.2.0). */
 
 export type StatusKad = 'terkunci' | 'belum' | 'selesai' | 'dilangkau';
 
@@ -33,7 +33,7 @@ export function senaraiKad(a: Aliran, bahasa: Bahasa): KadLevel[] {
     } else if (sudahDilangkau(a.kemajuan, level.id)) {
       status = 'dilangkau';
       teks = t(bahasa, 'pilih.dilangkau');
-    } else if (dibuka(a.kemajuan, a.levels, indeks)) {
+    } else if (dibuka(a.kemajuan, a.levels, indeks, a.semuaDibuka)) {
       status = 'belum';
       teks = t(bahasa, 'pilih.belum');
     }
