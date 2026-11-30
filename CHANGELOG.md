@@ -14,6 +14,14 @@ All notable changes to this project are documented here. The format follows
 - Continuous integration on GitHub Actions running the same gate as the local and Depot gates; a GitHub Pages copy of
   the v1.0.0 build, unpacked from the itch zip; the v1.0.0 release with that zip. Repository only; the game is unchanged.
 
+### Changed
+
+- The board stays large in wide frames: in the itch embed at 960 × 540 it grows from 512 × 288 to 632 × 355 pixels, and
+  in any 16:9 fullscreen the controls sit at the sides.
+- Audio mix: the music is louder (from -33 to -23 LUFS) and the sound effects softer, with no clipping.
+- Hints follow the device: phone players get touch wording on levels 1 and 4. In English, moves are counted as shifts.
+- Levels 8 to 10 are lighter, still dusk with the lamps lit, so the board stays readable.
+
 ## [1.0.0] - 2026-11-20
 
 The version submitted to Game Off 2026. Built from 7 to 20 November 2026.
