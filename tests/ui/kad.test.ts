@@ -26,7 +26,7 @@ describe('overlay cards', () => {
 
   it('the win card reports steps and par', () => {
     const a = jalankan(jalankan(mulaAliran(LEVELS), { jenis: 'gerak', arah: 'kanan' }), { jenis: 'gerak', arah: 'kanan' });
-    expect(isiLapisan(a, 'en', cfg.tradisi, 0)!.teks).toBe('2 steps · par 2');
+    expect(isiLapisan(a, 'en', cfg.tradisi, 0)!.teks).toBe('2 shifts · par 2');
   });
 
   it('the win card is the low, undimmed kind so the win animation stays in view (P6)', () => {

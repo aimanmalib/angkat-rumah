@@ -89,3 +89,13 @@ export function perintahDariData(nilai: string): Perintah | null {
   if (!arah && jenis && TANPA_ARAH.has(jenis)) return { jenis } as Perintah;
   return null;
 }
+
+/**
+ * Hint key for a level (J4): the touch wording when the player is on touch and the level has one, otherwise the keyboard
+ * wording; null when the level has no hint. `ada` says whether a key exists in the dictionary.
+ */
+export function kunciPetunjuk(levelId: number, sentuh: boolean, ada: (kunci: string) => boolean): string | null {
+  const asas = `petunjuk.l${levelId}`;
+  if (sentuh && ada(`${asas}.sentuh`)) return `${asas}.sentuh`;
+  return ada(asas) ? asas : null;
+}

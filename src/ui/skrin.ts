@@ -9,7 +9,7 @@ import { lukisPapan, type Pandangan } from '../render/seni/papan';
 import { lukisTajuk } from '../render/seni/tajuk';
 import type { Level } from '../rules';
 import { bolehLangkau, jalankan, mulaAliran, padamTolakan, type Aliran, type Skrin } from './aliran';
-import { arahSwipe, perintahKekunci, perintahDariData, type Perintah } from './input';
+import { kunciPetunjuk, arahSwipe, perintahKekunci, perintahDariData, type Perintah } from './input';
 import { isiLapisan, type ButangKad, type Peranti } from './kad';
 import { pasangKad, senaraiKad } from './pilih';
 import { bacaSimpanan, tulisSimpanan, type Stor } from './simpan';
@@ -42,6 +42,8 @@ export function mulaPermainan(cfg: ConfigGame, levels: readonly Level[], bahasaM
   const dpad = $('#dpad');
   const aksi = $('#aksi');
   const petunjuk = $('#petunjuk');
+  // J4: touch wording for the hints when the main pointer is coarse or the first input is a touch.
+  let sentuh = window.matchMedia('(pointer: coarse)').matches;
   const status = $('#status');
   const lapisan = $('#lapisan');
   const pilih = $('#pilih');
@@ -222,8 +224,8 @@ export function mulaPermainan(cfg: ConfigGame, levels: readonly Level[], bahasaM
     const { level, langkah } = aliran.keadaan;
     $('#hud-nama').textContent = `${tf(bahasa, 'level.nombor', { n: level.id })} · ${t(bahasa, level.nama_kunci)}`;
     $('#hud-langkah').textContent = tf(bahasa, 'hud.langkah', { langkah, par: level.par });
-    const kunciPetunjuk = `petunjuk.l${level.id}`;
-    petunjuk.textContent = KAMUS[bahasa][kunciPetunjuk] !== undefined ? t(bahasa, kunciPetunjuk) : '';
+    const kunci = kunciPetunjuk(level.id, sentuh, (k) => KAMUS[bahasa][k] !== undefined);
+    petunjuk.textContent = kunci ? t(bahasa, kunci) : '';
     kemasLangkau();
   }
 
@@ -305,6 +307,17 @@ export function mulaPermainan(cfg: ConfigGame, levels: readonly Level[], bahasaM
     saiz();
   };
   if (window.matchMedia('(pointer: coarse)').matches) dpad.hidden = false;
+  let adaInput = false;
+  const inputPertama = (e: Event): void => {
+    if (adaInput) return;
+    adaInput = true;
+    if (e instanceof PointerEvent && e.pointerType === 'touch' && !sentuh) {
+      sentuh = true;
+      if (aliran.skrin === 'main') kemasHud();
+    }
+  };
+  window.addEventListener('pointerdown', inputPertama, { passive: true, capture: true });
+  window.addEventListener('keydown', inputPertama, { passive: true, capture: true });
   window.addEventListener('pointerdown', () => dpad.hidden && tunjukDpad(), { passive: true });
   window.addEventListener('pointermove', (e) => e.pointerType === 'mouse' && dpad.hidden && tunjukDpad(), { passive: true });
 

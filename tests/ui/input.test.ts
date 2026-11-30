@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { arahSwipe, perintahDariData, perintahKekunci } from '../../src/ui/input';
+import { arahSwipe, kunciPetunjuk, perintahDariData, perintahKekunci } from '../../src/ui/input';
 
 describe('perintahKekunci (PRD §3.3)', () => {
   it('maps arrows and WASD to moves', () => {
@@ -73,5 +73,23 @@ describe('perintahDariData', () => {
     expect(perintahDariData('mainLevel')).toBeNull();
     expect(perintahDariData('mainLevel:x')).toBeNull();
     expect(perintahDariData('')).toBeNull();
+  });
+});
+
+describe('kunciPetunjuk (J4: hints follow the device)', () => {
+  const kamus = new Set(['petunjuk.l1', 'petunjuk.l1.sentuh', 'petunjuk.l2', 'petunjuk.l4', 'petunjuk.l4.sentuh']);
+  const ada = (k: string): boolean => kamus.has(k);
+  it('gives the touch wording on touch when the level has one', () => {
+    expect(kunciPetunjuk(1, true, ada)).toBe('petunjuk.l1.sentuh');
+    expect(kunciPetunjuk(4, true, ada)).toBe('petunjuk.l4.sentuh');
+  });
+  it('gives the keyboard wording without touch', () => {
+    expect(kunciPetunjuk(1, false, ada)).toBe('petunjuk.l1');
+    expect(kunciPetunjuk(4, false, ada)).toBe('petunjuk.l4');
+  });
+  it('falls back to the one wording a level has, and to none', () => {
+    expect(kunciPetunjuk(2, true, ada)).toBe('petunjuk.l2');
+    expect(kunciPetunjuk(3, true, ada)).toBeNull();
+    expect(kunciPetunjuk(3, false, ada)).toBeNull();
   });
 });
