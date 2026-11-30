@@ -33,7 +33,8 @@ interface Syarat {
   arahMula?: number;
 }
 
-/** PRD §4.6: concept, solver gate and time of day per level. */
+/** PRD §4.6: concept, solver gate and time of day per level. J5 (v1.0.1) lightened levels 8 to 10 from 0.75, 0.88 and 1
+ * to 0.72, 0.75 and 0.78: still dusk with the lamps lit (lampu_mulai 0.7), readable boards. */
 const SYARAT: Record<number, Syarat> = {
   1: { konsep: 'gerak', masa_hari: 0, par: [1, 5], arahMula: 1 },
   2: { konsep: 'straddle', masa_hari: 0.1, par: [1, 8], perlu: ['lantaiAtasRendah'] },
@@ -42,9 +43,9 @@ const SYARAT: Record<number, Syarat> = {
   5: { konsep: 'air', masa_hari: 0.45, par: [1, 14], perlu: ['titi'] },
   6: { konsep: 'gabung', masa_hari: 0.55, par: [10, 18], perlu: ['lantaiAtasRendah', 'pusing'] },
   7: { konsep: 'air', masa_hari: 0.65, par: [12, 22] },
-  8: { konsep: 'straddle', masa_hari: 0.75, par: [14, 26], penyelesaianMaks: 3 },
-  9: { konsep: 'pusing', masa_hari: 0.88, par: [16, 30] },
-  10: { konsep: 'gabung', masa_hari: 1, par: [24, 40] },
+  8: { konsep: 'straddle', masa_hari: 0.72, par: [14, 26], penyelesaianMaks: 3 },
+  9: { konsep: 'pusing', masa_hari: 0.75, par: [16, 30] },
+  10: { konsep: 'gabung', masa_hari: 0.78, par: [24, 40] },
 };
 
 describe('levels/ folder', () => {
