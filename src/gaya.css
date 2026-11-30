@@ -67,6 +67,10 @@ html, body {
 
 #hud p { margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 #hud-nama { flex: 1 1 auto; font-family: var(--serif); font-size: 1.1rem; }
+/* v1.2.0: on a narrow portrait phone the level name wraps to two lines instead of losing its end ("The sleepi…"). */
+@media (max-width: 480px) {
+  #hud #hud-nama { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-height: 1.15; }
+}
 #hud-langkah { flex: 0 0 auto; font-variant-numeric: tabular-nums; }
 
 #papan {
