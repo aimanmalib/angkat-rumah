@@ -25,22 +25,12 @@ semasa runtime, tiada imej AI, tiada lebih 10 level, tiada muat naik itch atau r
 
 (Pembina: GANTI blok ini setiap potongan; jangan tambah blok bertarikh.)
 
-- **P0 hingga P10 ✅ (7 hingga 20 Nov).** Tag `v1.0.0` = `96f290f`, zip v1.0.0 (sha256 `7f31c7e2…`) di FILE DROP dan dalam GitHub Release
-  `v1.0.0`. Butiran: sejarah git, `docs/02-DECISIONS.md`.
-- **1 Dis 02:40 hingga 03:25 MYT, sesi interaktif 67c8a408 atas izin pemilik («setelkan semua yg kau boleh setelkan, aku izinkan awam
-  sekali»):** P11 ✅ repo AWAM (D-48: `CLAUDE.md` + `NEXT.md` kini tidak dijejak, dalam `.gitignore`; kemas `NEXT.md` di cakera sahaja,
-  JANGAN `git add -f`). Juga: CI GitHub Actions (`.github/workflows/ci.yml` = `scripts/gerbang-ujian.sh`), cermin GitHub Pages
-  (cawangan `gh-pages` = zip v1.0.0 dibuka), Release `v1.0.0` berlampir zip, kad pratonton, topik `game-off`, private vulnerability
-  reporting. J1, J2, J4, J5 ✅ SEBELUM tarikh keras (D-49, angka diukur); J3 dilangkau.
-- **Seterusnya (TIADA perubahan `src/`, `public/`, `levels/`: tarikh keras 1 Dis 05:37 MYT kekal):** J8 → J9 → J7, kemudian P12/P13.
-  - **J6 ✅ (1 Dis 03:40 MYT, D-50):** kulit pagi tanpa butang + tangkapan + GIF dijana semula; `docs/media/` + `tools/shots/` sahaja.
-  - **J8:** juga README "Tests" (272 ujian unit dalam 25 fail, e2e 38 dalam dua enjin, 87 kunci i18n setiap fail) dan viewport embed
-    1152 × 648 dalam `HANTAR.md`.
-  - **J7 tambahan (pindaan 1 Dis):** (a) `gh release create v1.0.1 <zip> --verify-tag` berlampir zip dan sha256 (corak Release v1.0.0);
-    (b) cawangan `gh-pages` = isi zip v1.0.1 (ganti semua fail, kekalkan `.nojekyll`; sahkan https://aimanmalib.github.io/angkat-rumah/ 200);
-    (c) README + README.ms bahagian "Play it"/"Main": "v1.0.0 build" → v1.0.1, pautan Release v1.0.1; lencana tag. CI GitHub hijau pada
-    komit tag (PL-37 satu SHA).
-- Pindaan #3936 (25 Nov) kekal sebagai sumber J: `~/PASTE-GAME-OFF-2026-PRAHANTAR.md` §5.2 + §6.
+- **P0 hingga P11 ✅, J1 hingga J9 ✅ (J3 dilangkau, J5 separa; D-48 hingga D-51).** Pakej hantar = tag `v1.0.1` (`c5a3b2f`), zip
+  92,767 bait, sha256 `e4954985…` di FILE DROP (`game-off-2026-angkat-rumah-web-v1.0.1.zip`) dan Release v1.0.1; cermin Pages
+  https://aimanmalib.github.io/angkat-rumah/ = v1.0.1. Autopilot #1439 dihentikan 1 Dis 03:35 MYT atas kata pemilik («x payah bagi
+  autopilot, kau setelkan semua»); J8, J9, J7 dibuat sesi 67c8a408.
+- **Seterusnya P12 (pemilik hantar di itch ikut `docs/HANTAR.md`)**, kemudian tertib J9 (pautan itch ke README DAHULU, baru `dihantar`) dan P13.
+  Tarikh keras kod 1 Dis 05:37 MYT sudah lepas atau hampir: TIADA perubahan `src/`, `public/`, `levels/` lagi.
 
 ## Peraturan setiap potongan
 
@@ -87,9 +77,9 @@ semasa runtime, tiada imej AI, tiada lebih 10 level, tiada muat naik itch atau r
 | J4 | Petunjuk ikut peranti + tema dalam teks (§J4): kunci i18n sentuhan EN + BM untuk L1 dan L4, dipilih ikut `(pointer: coarse)` atau input pertama sentuhan; L1 papan kekunci "Arrow keys move the house"; EN "Steps" → "Shifts" (HUD, kad menang, pilih level), BM kekal "langkah" | §4.3, H5, D15 | agen | 28 Nov | vitest pemilihan petunjuk (sentuh lawan papan kekunci) hijau; pariti i18n + ujian literal hijau; `en.json` ada "Shifts", `ms.json` tiada | ✅ 1 Dis (sesi 67c8a408; D-49) |
 | J5 | [hos] Level senja boleh dibaca (§J5): `masa_hari` L8 hingga L10 atau palet senja dalam config; tajuk dan kenduri kekal senja | §4.4, D15 | agen | 28 Nov | jadual luminans 10 level (tangkapan papan, kaedah §J5): purata ≥ 0.12 DAN p95:p5 ≥ 2.0 pada SETIAP level; tangkapan L9 + L10 dalam `gambar`; `pnpm test` hijau | ✅ separa 1 Dis (L9 0.112, L10 0.109 < 0.12 demi senja berlampu; D-49) |
 | J6 | [hos] Kulit + tangkapan melalui `pnpm shots` (§J6), `docs/media/` sahaja | §8, D15 | agen | 29 Nov | `docs/media/cover-630x500.png` baharu tanpa butang UI, palet pagi, rumah + pengusung ±60 % bingkai, tajuk terbaca pada 315 × 250 (tangkapan kecil dalam `gambar`); tangkapan + GIF diulang selepas J1 dan J5; setiap GIF ≤ 3 MB | ✅ 1 Dis (D-50; GIF 2.72 MB) |
-| J8 | [hos] Teks borang jujur (§J8): `docs/HANTAR.md`, `AI_USAGE.md`, `README.md` (+ `README.ms.md`) ikut PRAHANTAR §6 | §8, D16 | agen | 29 Nov | `HANTAR.md` ada lima medan borang jam dengan label sebenar + "Almost everything - predominantly AI-generated" + medan AI disclosure projek + viewport 1152 × 648 (v1.0.1) / 1024 × 520 (v1.0.0); tiada "declared as **Most**"; baris jadual tagline EN diikuti terus baris Classification kekal (penanda teks `hantar.json`; `gerbang-hantar.sh` LULUS `teks:penanda`); gilap gaya + `legasi semak --kandidat` rc 0 | ⬜ |
-| J9 | [hos] Tertib P12 dalam teks pemilik (§J9): `docs/HANTAR.md` §5 dan `NEXT.md` menyatakan pautan itch dikomit ke README DAHULU, kemudian entri ditanda dihantar | §8 | agen | 29 Nov | `HANTAR.md` §5 menyebut tertib itu; gilap gaya rc 0 | ⬜ |
-| J7 | [hos] Beku semula v1.0.1 (§J7): CHANGELOG 1.0.1, tag `v1.0.1` (push), `pnpm zip v1.0.1` + `pnpm zip:semak`, e2e penuh WebKit iPhone 13 + Chromium, sha256 + bait baharu dalam `HANTAR.md` dan README, zip ke FILE DROP; kemudian `entri.py beku` semula | D15, H9 | agen | 30 Nov | `git ls-remote --tags origin v1.0.1`; zip:semak lulus; e2e penuh lulus (log dalam `ringkasan`); FILE DROP ada `game-off-2026-angkat-rumah-web-v1.0.1.zip` (v1.0.0 kekal); sha256 dalam `HANTAR.md` = sha256 fail itu | ⬜ |
+| J8 | [hos] Teks borang jujur (§J8): `docs/HANTAR.md`, `AI_USAGE.md`, `README.md` (+ `README.ms.md`) ikut PRAHANTAR §6 | §8, D16 | agen | 29 Nov | `HANTAR.md` ada lima medan borang jam dengan label sebenar + "Almost everything - predominantly AI-generated" + medan AI disclosure projek + viewport 1152 × 648 (v1.0.1) / 1024 × 520 (v1.0.0); tiada "declared as **Most**"; baris jadual tagline EN diikuti terus baris Classification kekal (penanda teks `hantar.json`; `gerbang-hantar.sh` LULUS `teks:penanda`); gilap gaya + `legasi semak --kandidat` rc 0 | ✅ 1 Dis (sesi 67c8a408; D-51) |
+| J9 | [hos] Tertib P12 dalam teks pemilik (§J9): `docs/HANTAR.md` §5 dan `NEXT.md` menyatakan pautan itch dikomit ke README DAHULU, kemudian entri ditanda dihantar | §8 | agen | 29 Nov | `HANTAR.md` §5 menyebut tertib itu; gilap gaya rc 0 | ✅ 1 Dis (sesi 67c8a408; D-51) |
+| J7 | [hos] Beku semula v1.0.1 (§J7): CHANGELOG 1.0.1, tag `v1.0.1` (push), `pnpm zip v1.0.1` + `pnpm zip:semak`, e2e penuh WebKit iPhone 13 + Chromium, sha256 + bait baharu dalam `HANTAR.md` dan README, zip ke FILE DROP; kemudian `entri.py beku` semula | D15, H9 | agen | 30 Nov | `git ls-remote --tags origin v1.0.1`; zip:semak lulus; e2e penuh lulus (log dalam `ringkasan`); FILE DROP ada `game-off-2026-angkat-rumah-web-v1.0.1.zip` (v1.0.0 kekal); sha256 dalam `HANTAR.md` = sha256 fail itu | ✅ 1 Dis tag v1.0.1 = c5a3b2f, zip sha256 e4954985… (sesi 67c8a408; D-51) |
 | P12 | **Pemilik muat naik zip dan hantar di itch** ikut `docs/HANTAR.md` (teks PRAHANTAR §6; S6). Pembina, TERTIB WAJIB (J9): tiada URL itch dalam jawapan = TERSEKAT; ada URL = (1) isi pautan "Play on itch" dalam `README.md` + `README.ms.md`, (2) jalankan P13 (notify) dalam sesi yang sama, (3) tanda P12 + P13 ✅, kemas NEXT.md, komit + push, (4) BARU `python3 ~/hackathon/entri.py status 2026-game-off-2026-github-tema-shift dihantar --url-projek <url>`. Tiada komit selepas langkah 4 (dihantar membekukan repo di gilap) | §8, S6 | pemilik | 30 Nov | README ada pautan `itch.io`; entri.json status `dihantar` + url | ⬜ |
 | P13 | [hos] Dalam sesi P12, SEBELUM `dihantar`: SATU `~/bin/notify.sh` peringatan pemilik menilai sekurang-kurangnya 30 game pada 2 hingga 8 Dis (rating oleh AI dilarang) | §9 P13 | agen | 30 Nov | notify rc 0 (`NOTIFY_KOD_KELUAR=1`); ✅ dalam komit P12 | ⬜ |
 

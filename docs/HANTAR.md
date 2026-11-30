@@ -63,7 +63,7 @@ Tiga baris pendek "Controls", "How it was made" dan "Credits" ialah tajuk kecil:
 > approved. The sound effects are CC0 recordings by Kenney. The music loop and the rooster are generated in code. No image,
 > voice or music generator was used, and the game uses no AI while it runs.
 >
-> The whole game is a 92,564 byte zip with no image files. Every level is checked by a solver. The source, the credits and
+> The whole game is a 92,767 byte zip with no image files. Every level is checked by a solver. The source, the credits and
 > the decision log are in the repository.
 >
 > Credits
@@ -106,5 +106,8 @@ manusia = idea, kelulusan rupa dari tangkapan skrin, dan kesan bunyi CC0 pihak k
 
 ## Zip
 
+- **v1.0.1 (dihantar):** tag `v1.0.1` = komit `c5a3b2f` (1 Dis 2026). `pnpm zip v1.0.1`: 92,767 bait, 19 fail, sha256
+  `e4954985f1574285dcf2dd309eb260b7769526d7fc5526fc4bef1d1bd2ce9e9c`. FILE DROP: `game-off-2026-angkat-rumah-web-v1.0.1.zip`; juga
+  dilampirkan pada Release v1.0.1 di GitHub.
 - v1.0.0 (sandaran): tag `v1.0.0` = komit `96f290f` (20 Nov 2026). `pnpm zip v1.0.0`: 92,564 bait, 19 fail, sha256
   `7f31c7e20a1c3e53dec06d5c253d1fa5805a580d496c16ad119084441bcbb95e`. FILE DROP: `game-off-2026-angkat-rumah-web-v1.0.0.zip`.
