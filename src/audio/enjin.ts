@@ -16,10 +16,60 @@ async function muatFetch(url: string): Promise<ArrayBuffer> {
   return res.arrayBuffer();
 }
 
-/** Plays one note of the loop into `keluar` (offline or live): a plucked triangle or a soft sine bass. */
-function mainNot(ctx: BaseAudioContext, keluar: AudioNode, n: Not): void {
+/** Plays one note of the loop into `keluar` (offline or live). `hingar` = white noise for the rebana's dry "tak". */
+function mainNot(ctx: BaseAudioContext, keluar: AudioNode, n: Not, hingar: AudioBuffer): void {
+  if (n.suara === 'tak') {
+    const src = ctx.createBufferSource();
+    src.buffer = hingar;
+    const jalur = ctx.createBiquadFilter();
+    jalur.type = 'bandpass';
+    jalur.frequency.value = n.hz;
+    jalur.Q.value = 1.4;
+    const kuat = ctx.createGain();
+    kuat.gain.setValueAtTime(n.kuat * 0.5, n.mula);
+    kuat.gain.exponentialRampToValueAtTime(0.001, n.mula + 0.07);
+    src.connect(jalur).connect(kuat).connect(keluar);
+    src.start(n.mula, (n.mula * 7.3) % 0.8);
+    src.stop(n.mula + 0.08);
+    return;
+  }
   const osc = ctx.createOscillator();
   const kuat = ctx.createGain();
+  if (n.suara === 'dum') {
+    // The rebana's open stroke: a sine that drops onto its pitch.
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(n.hz * 1.8, n.mula);
+    osc.frequency.exponentialRampToValueAtTime(n.hz, n.mula + 0.06);
+    kuat.gain.setValueAtTime(0, n.mula);
+    kuat.gain.linearRampToValueAtTime(n.kuat * 0.55, n.mula + 0.004);
+    kuat.gain.exponentialRampToValueAtTime(0.001, n.mula + 0.22);
+    osc.connect(kuat).connect(keluar);
+    osc.start(n.mula);
+    osc.stop(n.mula + 0.25);
+    return;
+  }
+  if (n.suara === 'gong') {
+    // A soft gong: the fundamental plus a quieter inharmonic partial, both ringing out.
+    osc.type = 'sine';
+    osc.frequency.value = n.hz;
+    kuat.gain.setValueAtTime(0, n.mula);
+    kuat.gain.linearRampToValueAtTime(n.kuat * 0.24, n.mula + 0.03);
+    kuat.gain.exponentialRampToValueAtTime(0.001, n.mula + n.tempoh);
+    const separa = ctx.createOscillator();
+    const kuatSepara = ctx.createGain();
+    separa.type = 'sine';
+    separa.frequency.value = n.hz * 2.76;
+    kuatSepara.gain.setValueAtTime(0, n.mula);
+    kuatSepara.gain.linearRampToValueAtTime(n.kuat * 0.05, n.mula + 0.02);
+    kuatSepara.gain.exponentialRampToValueAtTime(0.001, n.mula + n.tempoh * 0.4);
+    separa.connect(kuatSepara).connect(keluar);
+    separa.start(n.mula);
+    separa.stop(n.mula + n.tempoh * 0.4 + 0.05);
+    osc.connect(kuat).connect(keluar);
+    osc.start(n.mula);
+    osc.stop(n.mula + n.tempoh + 0.05);
+    return;
+  }
   const petik = n.suara === 'petik';
   osc.type = petik ? 'triangle' : 'sine';
   osc.frequency.value = n.hz;
@@ -78,16 +128,29 @@ export function mainDengus(ctx: BaseAudioContext, keluar: AudioNode, t: number, 
   dengkur.stop(t + 0.35);
 }
 
-/** Renders the whole loop once; the result is looped seamlessly as a buffer. */
-export async function renderGelung(sampleRate: number, m: ConfigMuzik): Promise<AudioBuffer> {
-  const tempoh = tempohGelung(m);
+/**
+ * Overall level of the rendered loop. The v1.2.0 tune (melody, bass, rebana, gong) is trimmed to the loudness the v1.0.1
+ * loop was calibrated to: −25.0 LUFS before the music bus, which plays at about −23 LUFS in the game (D-49 J2, D-54).
+ */
+const ARAS_GELUNG = 0.87;
+
+/** Renders notes offline into one buffer of `tempoh` seconds, through the loop's soft lowpass. */
+export async function renderNot(sampleRate: number, tempoh: number, not: readonly Not[]): Promise<AudioBuffer> {
   const ctx = new OfflineAudioContext(1, Math.ceil(sampleRate * tempoh), sampleRate);
   const warna = ctx.createBiquadFilter();
   warna.type = 'lowpass';
   warna.frequency.value = 2200;
-  warna.connect(ctx.destination);
-  for (const n of susunGelung(m)) mainNot(ctx, warna, n);
+  const aras = ctx.createGain();
+  aras.gain.value = ARAS_GELUNG;
+  warna.connect(aras).connect(ctx.destination);
+  const hingar = bufHingar(ctx);
+  for (const n of not) mainNot(ctx, warna, n, hingar);
   return ctx.startRendering();
+}
+
+/** Renders the whole loop once; the result is looped seamlessly as a buffer. */
+export function renderGelung(sampleRate: number, m: ConfigMuzik): Promise<AudioBuffer> {
+  return renderNot(sampleRate, tempohGelung(m), susunGelung(m));
 }
 
 export class EnjinAudio {

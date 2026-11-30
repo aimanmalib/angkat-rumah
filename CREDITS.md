@@ -29,6 +29,7 @@ in personal and commercial projects").
 | `undo.mp3` | undo | Interface Sounds, https://kenney.nl/assets/interface-sounds | `back_001.ogg` |
 | `kenduri.mp3` | the feast card | Music Jingles, https://kenney.nl/assets/music-jingles | `Pizzicato jingles/jingles_PIZZI07.ogg` |
 
-Generated in code (Web Audio, no files): the rooster's crow (no CC0 crow was found) and the music loop, a pentatonic
-phrase at most 20 s long composed from `public/config/game.json` `audio.muzik` (seed, tempo, scale) in
-`src/audio/gelung.ts`. Audio: partly generated in code.
+Generated in code (Web Audio, no files): the rooster's crow (no CC0 crow was found), the sleeping buffalo's snort
+(v1.2.0), and the music loop. Since v1.2.0 the loop is a composed eight-bar pentatonic tune with a bass line, a rebana
+(frame drum) pattern and a soft gong, at most 20 s long, written in `src/audio/gelung.ts` and shaped by
+`public/config/game.json` `audio.muzik` (seed, tempo, scale). Audio: partly generated in code.
