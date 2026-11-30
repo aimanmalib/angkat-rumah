@@ -2,10 +2,10 @@
 
 <h1 align="center">Angkat Rumah</h1>
 
-<p align="center"><img src="https://img.shields.io/badge/Game%20Off-2026-f0b53c" alt="Game Off 2026"> <img src="https://img.shields.io/badge/theme-Shift-a5652e" alt="Theme: Shift"> <img src="https://img.shields.io/badge/plays%20in-the%20browser-3f8f8a" alt="Plays in the browser"> <img src="https://img.shields.io/badge/tag-v1.0.0-5e4a44" alt="Tag v1.0.0"> <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-informational" alt="Licence: MIT"></a></p>
+<p align="center"><a href="https://github.com/aimanmalib/angkat-rumah/actions/workflows/ci.yml"><img src="https://github.com/aimanmalib/angkat-rumah/actions/workflows/ci.yml/badge.svg" alt="CI"></a> <img src="https://img.shields.io/badge/Game%20Off-2026-f0b53c" alt="Game Off 2026"> <img src="https://img.shields.io/badge/theme-Shift-a5652e" alt="Theme: Shift"> <a href="https://aimanmalib.github.io/angkat-rumah/"><img src="https://img.shields.io/badge/plays%20in-the%20browser-3f8f8a" alt="Plays in the browser"></a> <img src="https://img.shields.io/badge/tag-v1.0.0-5e4a44" alt="Tag v1.0.0"> <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-informational" alt="Licence: MIT"></a></p>
 
 <p align="center"><b>The whole village lifts a wooden stilt house. You steer it, one tile at a time.</b> · <i>Sekampung mengangkat rumah panggung. Anda memandunya, petak demi petak.</i><br>
-<a href="#play-it">play</a> · <a href="#controls">controls</a> · <a href="#run-it-from-a-clean-clone">run it</a> · <a href="#tests-and-what-was-measured">tests</a> · <a href="CREDITS.md">credits</a> · <a href="CHANGELOG.md">changelog</a> · <a href="README.ms.md">Bahasa Melayu</a> · Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a></p>
+<a href="https://aimanmalib.github.io/angkat-rumah/"><b>&#9654;&#xFE0E; play in the browser, no install</b></a> · <a href="#controls">controls</a> · <a href="#run-it-from-a-clean-clone">run it</a> · <a href="#tests-and-what-was-measured">tests</a> · <a href="CREDITS.md">credits</a> · <a href="CHANGELOG.md">changelog</a> · <a href="README.ms.md">Bahasa Melayu</a> · Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a></p>
 
 ![Level 6: the village carries the house past a low fence, turns it and sets it down on the new plot](docs/media/angkat-rumah.gif)
 
@@ -28,11 +28,14 @@ jam on 7 November 2026; its first commit is `61ffb43` and the history shows the 
 | ![Title screen at dusk: the house on the shoulders of twenty villagers](docs/media/shot-1-title.png) | ![Level 6 halfway: the house beside a low fence](docs/media/shot-2-level-6.png) |
 | ![Level 7 won: lanterns rise and leaves fall](docs/media/shot-3-level-won.png) | ![The feast after the last level](docs/media/shot-5-feast.png) |
 
-## Play it
+## Play it: judging quick start
 
-The game is published on itch.io as an HTML game that runs in the browser; the itch page link is added here once the entry
-is submitted. Until then, build it yourself in two commands (below). The release build is a 92,564 byte zip with 19 files
-that makes no network requests and runs from any subfolder of a web server.
+Play it now in the browser at **[aimanmalib.github.io/angkat-rumah](https://aimanmalib.github.io/angkat-rumah/)**: the v1.0.0 build, unpacked from the same zip that
+goes to itch.io. Press Play and choose level 1: arrow keys or WASD move the house and Q and E turn it; on a phone, swipe
+and tap the turn buttons. The itch page link is added here once the entry is submitted. You can also build it yourself in two
+commands (below). The release build is a 92,564 byte zip with 19 files
+that makes no network requests and runs from any subfolder of a web server; it is attached to the
+[v1.0.0 release](https://github.com/aimanmalib/angkat-rumah/releases/tag/v1.0.0).
 
 ## Controls
 

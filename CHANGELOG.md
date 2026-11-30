@@ -11,6 +11,8 @@ All notable changes to this project are documented here. The format follows
   security policy, issue and pull request templates. Documentation only; the game is unchanged.
 - `AI_USAGE.md`: how AI was used to make the game, its checks and its limits, linked from both READMEs. Documentation
   only; the game is unchanged.
+- Continuous integration on GitHub Actions running the same gate as the local and Depot gates; a GitHub Pages copy of
+  the v1.0.0 build, unpacked from the itch zip; the v1.0.0 release with that zip. Repository only; the game is unchanged.
 
 ## [1.0.0] - 2026-11-20
 

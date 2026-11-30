@@ -2,10 +2,10 @@
 
 <h1 align="center">Angkat Rumah</h1>
 
-<p align="center"><img src="https://img.shields.io/badge/Game%20Off-2026-f0b53c" alt="Game Off 2026"> <img src="https://img.shields.io/badge/tema-Shift-a5652e" alt="Tema: Shift"> <img src="https://img.shields.io/badge/main%20dalam-pelayar-3f8f8a" alt="Main dalam pelayar"> <img src="https://img.shields.io/badge/tag-v1.0.0-5e4a44" alt="Tag v1.0.0"> <a href="LICENSE"><img src="https://img.shields.io/badge/lesen-MIT-informational" alt="Lesen: MIT"></a></p>
+<p align="center"><a href="https://github.com/aimanmalib/angkat-rumah/actions/workflows/ci.yml"><img src="https://github.com/aimanmalib/angkat-rumah/actions/workflows/ci.yml/badge.svg" alt="CI"></a> <img src="https://img.shields.io/badge/Game%20Off-2026-f0b53c" alt="Game Off 2026"> <img src="https://img.shields.io/badge/tema-Shift-a5652e" alt="Tema: Shift"> <a href="https://aimanmalib.github.io/angkat-rumah/"><img src="https://img.shields.io/badge/main%20dalam-pelayar-3f8f8a" alt="Main dalam pelayar"></a> <img src="https://img.shields.io/badge/tag-v1.0.0-5e4a44" alt="Tag v1.0.0"> <a href="LICENSE"><img src="https://img.shields.io/badge/lesen-MIT-informational" alt="Lesen: MIT"></a></p>
 
 <p align="center"><b>Sekampung mengangkat rumah panggung. Anda memandunya, petak demi petak.</b> · <i>The whole village lifts a wooden stilt house. You steer it, one tile at a time.</i><br>
-<a href="#main">main</a> · <a href="#kawalan">kawalan</a> · <a href="#jalankan-dari-klon-bersih">jalankan</a> · <a href="#ujian-dan-apa-yang-diukur">ujian</a> · <a href="CREDITS.md">kredit</a> · <a href="CHANGELOG.md">changelog</a> · <a href="README.md">English</a> · Dibina di Malaysia oleh <a href="https://aimanmalib.com">Aiman Malib</a></p>
+<a href="https://aimanmalib.github.io/angkat-rumah/"><b>&#9654;&#xFE0E; main dalam pelayar, tanpa pasang</b></a> · <a href="#kawalan">kawalan</a> · <a href="#jalankan-dari-klon-bersih">jalankan</a> · <a href="#ujian-dan-apa-yang-diukur">ujian</a> · <a href="CREDITS.md">kredit</a> · <a href="CHANGELOG.md">changelog</a> · <a href="README.md">English</a> · Dibina di Malaysia oleh <a href="https://aimanmalib.com">Aiman Malib</a></p>
 
 ![Level 6: orang kampung mengusung rumah melepasi pagar rendah, memusingkannya dan meletakkannya di tapak baharu](docs/media/angkat-rumah.gif)
 
@@ -28,11 +28,14 @@ Dibina untuk **Game Off 2026**, jam game tahunan GitHub (November 2026), tema "S
 | ![Skrin tajuk waktu senja: rumah di bahu dua puluh orang kampung](docs/media/shot-1-title.png) | ![Level 6 separuh jalan: rumah di sebelah pagar rendah](docs/media/shot-2-level-6.png) |
 | ![Level 7 menang: lampion naik dan daun gugur](docs/media/shot-3-level-won.png) | ![Kenduri selepas level terakhir](docs/media/shot-5-feast.png) |
 
-## Main
+## Main: laluan juri
 
-Game ini diterbitkan di itch.io sebagai game HTML yang dimainkan dalam pelayar; pautan halaman itch ditambah di sini selepas
-entri dihantar. Sebelum itu, bina sendiri dengan dua arahan (di bawah). Binaan keluaran ialah zip 92,564 bait dengan 19
-fail, tanpa sebarang permintaan rangkaian, dan berjalan dari mana-mana subfolder pelayan web.
+Main sekarang dalam pelayar di **[aimanmalib.github.io/angkat-rumah](https://aimanmalib.github.io/angkat-rumah/)**: binaan v1.0.0, dibuka daripada zip yang sama
+yang dihantar ke itch.io. Tekan Main dan pilih level 1: kekunci anak panah atau WASD menggerakkan rumah dan Q serta E
+memusingkannya; di telefon, leret dan tekan butang pusing. Pautan halaman itch ditambah di sini selepas entri dihantar. Anda juga boleh membinanya sendiri
+dengan dua arahan (di bawah). Binaan keluaran ialah zip 92,564 bait dengan 19
+fail, tanpa sebarang permintaan rangkaian, dan berjalan dari mana-mana subfolder pelayan web; zip itu dilampirkan pada
+[keluaran v1.0.0](https://github.com/aimanmalib/angkat-rumah/releases/tag/v1.0.0).
 
 ## Kawalan
 
