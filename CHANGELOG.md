@@ -5,6 +5,10 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-01
+
+The version submitted to Game Off 2026. Fixes from an independent review of v1.0.0; no new mechanics or levels.
+
 ### Added
 
 - README in Malay (`README.ms.md`), a logo drawn as SVG, and community files: contributing guide, code of conduct,
@@ -21,10 +25,12 @@ All notable changes to this project are documented here. The format follows
 - Audio mix: the music is louder (from -33 to -23 LUFS) and the sound effects softer, with no clipping.
 - Hints follow the device: phone players get touch wording on levels 1 and 4. In English, moves are counted as shifts.
 - Levels 8 to 10 are lighter, still dusk with the lamps lit, so the board stays readable.
+- A new itch cover (morning light, no buttons) and screenshots taken from this version.
+- The AI disclosure in both READMEs and `AI_USAGE.md` matches the jam form: Almost everything - predominantly AI-generated.
 
 ## [1.0.0] - 2026-11-20
 
-The version submitted to Game Off 2026. Built from 7 to 20 November 2026.
+The first frozen build, made from 7 to 20 November 2026.
 
 ### Added
 
@@ -46,5 +52,6 @@ The version submitted to Game Off 2026. Built from 7 to 20 November 2026.
 - `pnpm zip`: the itch.io zip built from a git tag in a clean export, with the same sha256 every time; `pnpm zip:semak`
   serves it from a nested subfolder and plays it in WebKit and Chromium.
 
-[Unreleased]: https://github.com/aimanmalib/angkat-rumah/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/aimanmalib/angkat-rumah/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/aimanmalib/angkat-rumah/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/aimanmalib/angkat-rumah/releases/tag/v1.0.0

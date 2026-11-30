@@ -1,7 +1,7 @@
 {
   "name": "angkat-rumah",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Angkat Rumah: a turn-based grid puzzle about a village lifting a stilt house. Built during Game Off 2026.",
   "license": "MIT",
   "type": "module",
