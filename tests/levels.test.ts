@@ -46,8 +46,9 @@ const SYARAT: Record<number, Syarat> = {
   6: { konsep: 'gabung', masa_hari: 0.55, par: [10, 18], perlu: ['lantaiAtasRendah', 'pusing'] },
   // v1.1.0 (D-53): levels 7 to 10 rebuilt around the sleeping buffalo; the owner opened PRD D15 for this one mechanic.
   7: { konsep: 'kerbau', masa_hari: 0.65, par: [9, 16], perlu: ['tolak'], penyelesaianMaks: 2 },
-  8: { konsep: 'kerbau', masa_hari: 0.72, par: [16, 30], perlu: ['tolak', 'lantaiAtasRendah'], penyelesaianMaks: 3, keadaanMin: 300 },
-  9: { konsep: 'kerbau', masa_hari: 0.75, par: [16, 32], perlu: ['tolak', 'pusing'], penyelesaianMaks: 3, keadaanMin: 300 },
+  // v1.2.0 (D-54): the lane (par 19) comes before the fence maze (par 28), so difficulty rises after the buffalo's first level.
+  8: { konsep: 'kerbau', masa_hari: 0.72, par: [16, 32], perlu: ['tolak', 'pusing'], penyelesaianMaks: 3, keadaanMin: 300 },
+  9: { konsep: 'kerbau', masa_hari: 0.75, par: [16, 30], perlu: ['tolak', 'lantaiAtasRendah'], penyelesaianMaks: 3, keadaanMin: 300 },
   // The finale combines every rule rather than widening the search: 283 positions within par since the solver stopped
   // counting states one move past par (v1.2.0, D-54); v1.1.0 reported 314 against the 300 aimed for.
   10: { konsep: 'gabung', masa_hari: 0.78, par: [22, 40], perlu: ['tolak', 'pusing', 'lantaiAtasRendah', 'titi'], penyelesaianMaks: 3, keadaanMin: 250 },
