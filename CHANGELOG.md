@@ -5,7 +5,7 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
-## [1.0.1] - 2026-12-01
+## [1.0.1] - 2026-11-30
 
 The version submitted to Game Off 2026. Fixes from an independent review of v1.0.0; no new mechanics or levels.
 

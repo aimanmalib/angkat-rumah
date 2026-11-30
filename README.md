@@ -120,7 +120,7 @@ Game Off entries are rated by other participants. This is where each category ca
 
 ## Tests and what was measured
 
-Measured on 1 December 2026 on the code of the `v1.0.1` tag; since the tag, only documentation has changed.
+Measured on 30 November 2026 (UTC) on the code of the `v1.0.1` tag; since the tag, only documentation has changed.
 
 | Check | Command | Result |
 |---|---|---|

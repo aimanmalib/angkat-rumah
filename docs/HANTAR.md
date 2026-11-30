@@ -7,7 +7,7 @@ Label medan borang jam dibaca dari halaman entri awam (`~/PASTE-GAME-OFF-2026-PR
 ## 0. Sebelum mula
 
 - Log masuk itch.io dengan akaun GitHub dan tekan **Join jam** di https://itch.io/jam/game-off-2026 jika belum.
-- Repo `aimanmalib/angkat-rumah` sudah AWAM (1 Dis 2026, D-48). Tutup hantar: **Rabu 2 Dis 2026 05:37 MYT** (1 Dis 13:37 PST).
+- Repo `aimanmalib/angkat-rumah` sudah AWAM (30 Nov 2026 UTC = 1 Dis MYT, D-48). Tutup hantar: **Rabu 2 Dis 2026 05:37 MYT** (1 Dis 13:37 PST).
 - Zip: `game-off-2026-angkat-rumah-web-v1.0.1.zip` di FILE DROP (dari tag `v1.0.1`, bahagian «Zip» di bawah). Sandaran:
   `game-off-2026-angkat-rumah-web-v1.0.0.zip`.
 
@@ -38,6 +38,8 @@ Tiga baris pendek "Controls", "How it was made" dan "Credits" ialah tajuk kecil:
 
 > Malay and Bugis villages have an old way to move a wooden house: lift it. Dozens of neighbours raise it on poles and walk
 > it to a new plot. Then everyone sits down to eat.
+>
+> Sources on the tradition: https://github.com/aimanmalib/angkat-rumah#the-tradition-and-sources
 >
 > Angkat Rumah is that morning as a small puzzle. The house covers 4 by 2 tiles. The raised floor in the middle passes over
 > low fences, chickens and streams. The carriers at the two ends need firm ground or a footbridge. Move one tile at a time,
@@ -80,7 +82,7 @@ Jangan tambah "play-tested" atau bilangan pemain melainkan benar (D-46).
 | Medan | Isi |
 |---|---|
 | GitHub repository URL | `https://github.com/aimanmalib/angkat-rumah` |
-| Game description | A turn-based puzzle about a village tradition in Malaysia and Sulawesi: neighbours lift a whole wooden stilt house and carry it to a new plot. You steer the house one tile at a time. The floor passes over low fences and streams, but the carriers need ground under their feet. Ten levels, keyboard or touch, in English and Malay. |
+| Game description | A turn-based puzzle about a village tradition in Malaysia and Sulawesi: neighbours lift a whole wooden stilt house and carry it to a new plot. You steer the house one tile at a time. The floor passes over low fences and streams, but the carriers need ground under their feet. Ten levels, keyboard or touch, in English and Malay. Sources on the tradition: https://github.com/aimanmalib/angkat-rumah#the-tradition-and-sources |
 | Theme interpreation (ejaan hos) | Shift, taken literally: you shift a house. A whole village lifts it and you move it tile by tile, turning it to fit through the kampung. The title screen says it in one line: shift (verb): to move house. |
 | AI usage (kotak semak) | Code / programming · Art / graphics / animation · Music / sound effects / voice · Writing / dialogue / narrative · Game design / brainstorming · Testing / debugging |
 | Extent of AI usage | **Almost everything - predominantly AI-generated** |
@@ -88,7 +90,7 @@ Jangan tambah "play-tested" atau bilangan pemain melainkan benar (D-46).
 Kenapa «Almost everything»: kod, semua seni, susun atur level, teks, kod muzik dan ujian ditulis ejen (`AI_USAGE.md`); bahagian
 manusia = idea, kelulusan rupa dari tangkapan skrin, dan kesan bunyi CC0 pihak ketiga. Tahap lebih rendah tidak benar.
 
-## 4. Repo GitHub (siap 1 Dis 2026)
+## 4. Repo GitHub (siap 30 Nov 2026 UTC)
 
 - Deskripsi: `A turn-based browser puzzle: a village lifts a stilt house and you steer it. Game Off 2026.`
 - Topik: `game-off`, `game-off-2026`, `game-jam`, `puzzle-game`, `html5-game`, `malaysia`. Website: https://aimanmalib.github.io/angkat-rumah/
@@ -106,7 +108,7 @@ manusia = idea, kelulusan rupa dari tangkapan skrin, dan kesan bunyi CC0 pihak k
 
 ## Zip
 
-- **v1.0.1 (dihantar):** tag `v1.0.1` = komit `c5a3b2f` (1 Dis 2026). `pnpm zip v1.0.1`: 92,767 bait, 19 fail, sha256
+- **v1.0.1 (dihantar):** tag `v1.0.1` = komit `c5a3b2f` (30 Nov 2026 UTC). `pnpm zip v1.0.1`: 92,767 bait, 19 fail, sha256
   `e4954985f1574285dcf2dd309eb260b7769526d7fc5526fc4bef1d1bd2ce9e9c`. FILE DROP: `game-off-2026-angkat-rumah-web-v1.0.1.zip`; juga
   dilampirkan pada Release v1.0.1 di GitHub.
 - v1.0.0 (sandaran): tag `v1.0.0` = komit `96f290f` (20 Nov 2026). `pnpm zip v1.0.0`: 92,564 bait, 19 fail, sha256

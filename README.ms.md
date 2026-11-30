@@ -120,7 +120,7 @@ Entri Game Off dinilai oleh peserta lain. Di sinilah setiap kategori boleh dinil
 
 ## Ujian dan apa yang diukur
 
-Diukur pada 1 Disember 2026 atas kod tag `v1.0.1`; sejak tag itu, hanya dokumentasi berubah.
+Diukur pada 30 November 2026 (UTC) atas kod tag `v1.0.1`; sejak tag itu, hanya dokumentasi berubah.
 
 | Semakan | Arahan | Keputusan |
 |---|---|---|

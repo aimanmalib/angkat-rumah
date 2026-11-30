@@ -1,5 +1,11 @@
 # Keputusan (02-DECISIONS)
 
+**English summary.** This is the build log of technical decisions, written in Malay. Each row gives the decision, the reason and how to
+undo it. The main ones: the plan's rule PRD D15, no new features after the `v1.0.0` tag; D-45 the reproducible itch zip built from a tag;
+D-48 internal agent notes kept out of the public repository; D-49 the v1.0.1 fixes with their measurements (board size in a 960 × 540
+embed 512 × 288 → 632 × 355, music −33.1 → −23.1 LUFS, hints for touch devices, lighter dusk levels); D-50 the itch cover; D-51 the
+v1.0.1 release (zip sha256 `e4954985…`).
+
 PRD §5 (D1 hingga D21) ialah keputusan pemilik dan tidak diulang di sini. Fail ini merekod keputusan TEKNIKAL pembina, bernombor
 `D-n` supaya tidak bertembung dengan PRD. Nota: PRD menyebut `docs/02-KEPUTUSAN.md`; pagar rumah mengenali nama `02-DECISIONS.md`.
 
