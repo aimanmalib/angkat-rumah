@@ -7,7 +7,7 @@
 <p align="center"><b>The whole village lifts a wooden stilt house. You steer it, one tile at a time.</b> · <i>Sekampung mengangkat rumah panggung. Anda memandunya, petak demi petak.</i><br>
 <a href="https://aimanmalib.github.io/angkat-rumah/"><b>&#9654;&#xFE0E; play in the browser, no install</b></a> · <a href="#controls">controls</a> · <a href="#run-it-from-a-clean-clone">run it</a> · <a href="#tests-and-what-was-measured">tests</a> · <a href="CREDITS.md">credits</a> · <a href="CHANGELOG.md">changelog</a> · <a href="README.ms.md">Bahasa Melayu</a> · Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a></p>
 
-![Level 6: the village carries the house past a low fence, turns it and sets it down on the new plot](docs/media/angkat-rumah.gif)
+![Level 7: the carriers nudge a sleeping water buffalo off the new plot; it wakes with a snort, and the house is set down](docs/media/angkat-rumah.gif)
 
 In Malay and Bugis villages, neighbours once moved a whole house by lifting it on poles and carrying it together. Nobody
 owned a crane; a house moved because enough people turned up on the same morning. That picture is the whole game: a
@@ -26,14 +26,14 @@ jam on 7 November 2026; its first commit is `61ffb43` and the history shows the 
 
 | | |
 |---|---|
-| ![Title screen at dusk: the house on the shoulders of twenty villagers](docs/media/shot-1-title.png) | ![Level 6 halfway: the house beside a low fence](docs/media/shot-2-level-6.png) |
+| ![Title screen at dusk: twenty villagers carry the house towards a buffalo asleep on the track](docs/media/shot-1-title.png) | ![Level 6 halfway: the house beside a low fence](docs/media/shot-2-level-6.png) |
 | ![Level 7 won: lanterns rise and leaves fall](docs/media/shot-3-level-won.png) | ![The feast after the last level](docs/media/shot-5-feast.png) |
 
 ## Play it: judging quick start
 
 Play it now in the browser at **[aimanmalib.github.io/angkat-rumah](https://aimanmalib.github.io/angkat-rumah/)**: the v1.1.0 build, unpacked from the same zip that
-goes to itch.io. Press Play and choose level 1: arrow keys or WASD move the house and Q and E turn it; on a phone, swipe
-and tap the turn buttons. The itch page link is added here once the entry is submitted. You can also build it yourself in two
+goes to itch.io. Press Play and pick a level (all ten are open; the sleeping buffalo arrives at level 7): arrow keys or WASD
+move the house and Q and E turn it; on a phone, swipe and tap the turn buttons. The itch page link is added here once the entry is submitted. You can also build it yourself in two
 commands (below). The release build is a 94,075 byte zip with 19 files
 that makes no network requests and runs from any subfolder of a web server; it is attached to the
 [v1.1.0 release](https://github.com/aimanmalib/angkat-rumah/releases/tag/v1.1.0).
@@ -54,7 +54,8 @@ Enter and Space confirm menus. Shift is never bound, so holding it cannot open t
 button is hovered or focused, the board shows a faint outline of where the house would stand after that turn, drawn in red
 when the turn is not allowed, and a refused move marks the tiles that broke the rule. The game runs in English or Malay (Bahasa Melayu); it follows the browser language and can be switched on the title
 screen. Progress is saved in the browser. A Skip button appears after 90 seconds on one level or after two restarts, so
-nobody gets stuck.
+nobody gets stuck. Every level can be picked from the level select from the start; Play goes on with the first one not
+yet finished.
 
 ## The rules in one minute
 
@@ -68,6 +69,8 @@ nobody gets stuck.
 - From level 7 a sleeping water buffalo lies on some tiles. A carrier who walks into it nudges it one tile on, if that tile
   is open ground with no other buffalo; the floor cannot pass over a buffalo, and a turn cannot land on one. Undo puts a
   nudged buffalo back.
+- A nudge cannot be walked back. If one leaves no way to the plot, the hint under the board turns gold and says so at
+  once; Z (Undo) takes the nudge back.
 - Win by setting the four corner posts on the four golden foundation stones.
 
 ## The ten levels
@@ -83,11 +86,11 @@ Par is the shortest solution, found by the solver and written into each level fi
 | 5 | The footbridge | Titi sungai | 9 | carriers cross water only on a footbridge |
 | 6 | Fence and turn | Pagar dan pusing | 12 | fences and turns together |
 | 7 | The sleeping buffalo | Kerbau tidur | 12 | a buffalo lies on the new plot: nudge it off |
-| 8 | Fence maze | Labirin pagar | 28 | fences and two buffaloes, one shortest route |
-| 9 | Buffalo in the lane | Kerbau di lorong | 19 | a buffalo asleep in the only gap |
+| 8 | Buffalo in the lane | Kerbau di lorong | 19 | a buffalo asleep in the only gap; the house must turn first |
+| 9 | Fence maze | Labirin pagar | 28 | fences and two buffaloes, one shortest route |
 | 10 | The last plot | Tapak terakhir | 25 | everything at once, then the feast |
 
-Total par for the game is 128.
+Total par for the game is 134.
 
 ## Run it from a clean clone
 
@@ -104,7 +107,7 @@ pnpm build                      # static build in dist/, works from any subfolde
 bash scripts/gerbang-ujian.sh   # lint, typecheck, unit tests, solver, build, size, no external URLs, i18n parity
 pnpm levels:par                 # the solver writes par into levels/*.json
 pnpm e2e                        # Playwright: WebKit (iPhone 13) and Chromium
-pnpm zip v1.1.0                 # the itch zip, built from the tag in a clean export (same sha256 every time)
+pnpm zip v1.2.0                 # the itch zip, built from the tag in a clean export (same sha256 every time)
 pnpm zip:semak                  # unpacks the zip, serves it from a nested subfolder and plays it in both browsers
 pnpm shots                      # itch cover, screenshots and the GIF in docs/media/ (needs ffmpeg)
 ```
@@ -115,9 +118,9 @@ Game Off entries are rated by other participants. This is where each category ca
 
 | Category | Where to look |
 |---|---|
-| Gameplay | Ten levels, each checked by a breadth-first solver: par, number of shortest solutions and the mechanic it must teach. Levels 1 to 6 have no dead end further than three steps from a shortest path. Levels 7 to 10 add a sleeping buffalo the carriers can nudge, so the house and the buffaloes are searched together: up to 1,526 positions within par moves, one or two shortest solutions. A nudge cannot be walked back, so unlimited undo and a Skip button keep it fair. |
-| Graphics | Every pixel is drawn in code with Canvas 2D (`src/render/seni/`): a top-down kampung from morning on level 1 to dusk on level 10, twenty villagers on the title screen, lanterns, a Malay roof with crossed gable ends. No image files, no image generator. |
-| Audio | Human-made CC0 sound effects by Kenney for footsteps, wood creaks and a three-beat drum on a win; the rooster and a pentatonic music loop are generated in code with Web Audio (`src/audio/gelung.ts`). Full list in `CREDITS.md`. |
+| Gameplay | Ten levels, each checked by a breadth-first solver: par, number of shortest solutions and the mechanic it must teach. Levels 1 to 6 have no dead end further than three steps from a shortest path. Levels 7 to 10 add a sleeping buffalo the carriers can nudge, so the house and the buffaloes are searched together: up to 1,284 positions within par moves, one or two shortest solutions. A nudge cannot be walked back: when one blocks the plot, the game says so at once and Undo takes it back, and a Skip button is there for anyone stuck. |
+| Graphics | Every pixel is drawn in code with Canvas 2D (`src/render/seni/`): a top-down kampung from morning on level 1 to dusk on level 10, twenty villagers on the title screen, lanterns, a Malay roof with crossed gable ends, and a sleeping water buffalo that wakes with a start when nudged. No image files, no image generator. |
+| Audio | Human-made CC0 sound effects by Kenney for footsteps, wood creaks and a three-beat drum on a win. The rooster, the buffalo's snort and the music, a composed eight-bar pentatonic tune with a rebana (frame drum) pattern and a soft gong, are generated in code with Web Audio (`src/audio/`). Full list in `CREDITS.md`. |
 | Innovation | The house is the cursor. Its two kinds of tile (floor that passes over, ends that need ground) turn a plain grid into a puzzle about where twelve people put their feet. A sleeping buffalo that only the carriers can nudge adds pushing: the floor that passes over fences cannot pass over it. |
 | Theme interpretation | "Shift" read as a verb a whole village once did together: to shift house. The title screen says it: *shift (verb): to move house.* |
 | Overall | A short, finished game in two languages, playable on a phone or a desktop browser, with a tradition card that cites its sources. |
@@ -161,10 +164,13 @@ Node 22.23.1, pnpm 12.9.1, Vite 8.3.6, TypeScript 6.0.3, Vitest 5.1.0, Playwrigh
 - **Levels are not tuned from player data.** No outside players had tried the game when it was frozen; the levels pass every
   solver rule, and that is the only evidence of difficulty so far.
 - **No voice acting.** The planned "one, two, three, lift" call was not recorded, so the game has none.
-- **Deliberately out of scope:** a level editor, levels generated at runtime, real-time physics, moving animals, online
+- **Deliberately out of scope:** a level editor, levels generated at runtime, real-time physics, animals that move by themselves, online
   leaderboards, accounts, analytics, multiplayer, story or dialogue, a mobile app, AI-generated images, any AI service at
   runtime, and more than ten levels. `v1.0.1` holds fixes only. `v1.1.0` adds one mechanic, the sleeping buffalo, after an
   independent review of v1.0.0 named puzzle depth as the main gap; levels 7 to 10 were rebuilt for it (decision D-53).
+  `v1.2.0` acts on a second independent review: the buffalo wakes and snorts when nudged, the game warns when a nudge has
+  blocked the plot, every level is open from the level select, the lane comes before the fence maze, the music is a
+  composed tune, and a replay glitch is fixed (decision D-54).
 
 ## How the code is laid out
 
@@ -174,7 +180,7 @@ Node 22.23.1, pnpm 12.9.1, Vite 8.3.6, TypeScript 6.0.3, Vitest 5.1.0, Playwrigh
 | `tools/selesai.ts` | The breadth-first solver behind `pnpm levels:par` and the level tests. |
 | `levels/NN-slug.json` | One file per level: the grid, the start, the stones, the par. |
 | `src/render/seni/` | All the art, drawn in code: ground, house, villagers, objects, lanterns, the feast. |
-| `src/audio/` | Web Audio engine, the generated rooster and music loop. |
+| `src/audio/` | Web Audio engine, the generated rooster, buffalo snort and music loop. |
 | `public/config/game.json` | Every value that may change: palette, art and animation timings, Skip thresholds, swipe distances, audio files and music seed, size limit, tradition sources. Read at runtime and checked on load. |
 | `src/i18n/en.json`, `ms.json` | Every word on screen, in English and Malay. |
 | `e2e/` | Playwright tests for WebKit (iPhone 13) and Chromium. |
@@ -184,7 +190,8 @@ Node 22.23.1, pnpm 12.9.1, Vite 8.3.6, TypeScript 6.0.3, Vitest 5.1.0, Playwrigh
 - An AI coding agent (Claude, run by the author's own build pipeline) wrote the code, the level layouts, the in-code art and
   the English and Malay text.
 - A person chose the idea and approved the art direction from screenshots of the title screen and level 3.
-- The sound effects are human-made CC0 recordings by Kenney; the rooster and the music loop are generated in code.
+- The sound effects are human-made CC0 recordings by Kenney; the rooster, the buffalo's snort and the music loop are
+  generated in code.
 - Every level was checked by a solver; no image in the game or this repository was made by an image generator.
 - The full account, with tools, checks and limits, is in [`AI_USAGE.md`](AI_USAGE.md).
 - The commit history shows the order the work was done in; technical decisions are logged in `docs/02-DECISIONS.md` (in
@@ -193,7 +200,7 @@ Node 22.23.1, pnpm 12.9.1, Vite 8.3.6, TypeScript 6.0.3, Vitest 5.1.0, Playwrigh
 ### AI disclosure
 
 Jam AI disclosure: **Almost everything - predominantly AI-generated**. AI wrote the code, the art (drawn in code), the
-levels, the text and the code that generates the music loop and the rooster. The sound effects are human-made CC0
+levels, the text and the code that generates the music loop, the rooster and the buffalo's snort. The sound effects are human-made CC0
 recordings by Kenney (see `CREDITS.md`). The game uses no AI at runtime and sends nothing over the network.
 
 ## The tradition and sources
@@ -210,7 +217,7 @@ the Philippines. The game's tradition card links these sources:
 | File | What it covers |
 |---|---|
 | [`CREDITS.md`](CREDITS.md) | Font, every sound file with its pack, URL and original name, and what is generated in code |
-| [`CHANGELOG.md`](CHANGELOG.md) | What went into `v1.0.0`, `v1.0.1` and `v1.1.0` |
+| [`CHANGELOG.md`](CHANGELOG.md) | What went into `v1.0.0`, `v1.0.1`, `v1.1.0` and `v1.2.0` |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | Setting up, the test gate, the rules for levels, text and art |
 | [`SECURITY.md`](SECURITY.md) | How to report a security problem privately |
 | [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) | Contributor Covenant 2.0 |

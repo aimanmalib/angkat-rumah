@@ -5,10 +5,42 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-11-30
+
+The version submitted to Game Off 2026. It acts on an independent review of v1.1.0, which found no blocker but silent dead
+ends after a nudge, a difficulty spike at level 8 and a replay glitch.
+
+### Added
+
+- When a nudge leaves no way to the plot, the hint under the board turns gold and says so, and the status line announces
+  it; Undo takes the nudge back. The game proves it after each nudge with its own search (config `penyelesai.had_buntu`).
+- A nudged buffalo wakes: its eyes open, its ears flick, it snorts a puff of breath and a small mark pops up over its
+  head, then it dozes off again. The snort is generated in code.
+- A sleeping buffalo lies on the track on the title screen.
+- Hints for level 8 (turn first) and level 9 (plan each nudge).
+
+### Changed
+
+- Every level is open from the level select (config `semua_level_dibuka`); Play still goes on with the first level not
+  yet finished.
+- Buffalo in the lane is now level 8 and Fence maze level 9, so difficulty rises after the buffalo's first level: par 12,
+  19, 28 and 25.
+- The music loop is a composed eight-bar pentatonic tune with a bass line, a rebana (frame drum) pattern and a soft gong,
+  instead of a random walk; same length (19.2 s) and same loudness.
+- The level 7 hint speaks of legs, as levels 2 and 5 do, and says the floor cannot pass over a buffalo.
+- On a narrow phone in portrait, the level name wraps to two lines instead of being cut off.
+
+### Fixed
+
+- Choosing the same level again from the level select after a win no longer shows the house already set down (since
+  1.0.0).
+- The solver counts only the positions within par; it also counted some one move past it (level 9: 1,284, not 1,526).
+- README: total par 134 (it still said 128) and the GIF's description; `AI_USAGE.md` no longer says levels 7 to 10 were
+  checked by hand.
+
 ## [1.1.0] - 2026-11-30
 
-The version submitted to Game Off 2026. One new mechanic, the sleeping buffalo, after an independent review of v1.0.0 named
-puzzle depth as the main gap.
+One new mechanic, the sleeping buffalo, after an independent review of v1.0.0 named puzzle depth as the main gap.
 
 ### Added
 

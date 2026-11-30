@@ -7,7 +7,7 @@
 <p align="center"><b>Sekampung mengangkat rumah panggung. Anda memandunya, petak demi petak.</b> · <i>The whole village lifts a wooden stilt house. You steer it, one tile at a time.</i><br>
 <a href="https://aimanmalib.github.io/angkat-rumah/"><b>&#9654;&#xFE0E; main dalam pelayar, tanpa pasang</b></a> · <a href="#kawalan">kawalan</a> · <a href="#jalankan-dari-klon-bersih">jalankan</a> · <a href="#ujian-dan-apa-yang-diukur">ujian</a> · <a href="CREDITS.md">kredit</a> · <a href="CHANGELOG.md">changelog</a> · <a href="README.md">English</a> · Dibina di Malaysia oleh <a href="https://aimanmalib.com">Aiman Malib</a></p>
 
-![Level 6: orang kampung mengusung rumah melepasi pagar rendah, memusingkannya dan meletakkannya di tapak baharu](docs/media/angkat-rumah.gif)
+![Level 7: pengusung menolak kerbau tidur keluar dari tapak baharu; ia terjaga sambil mendengus, dan rumah diletakkan](docs/media/angkat-rumah.gif)
 
 Di kampung Melayu dan Bugis, jiran tetangga pernah mengalihkan sebuah rumah dengan mengangkatnya beramai-ramai di atas kayu
 usung. Tiada kren; rumah berpindah kerana cukup ramai orang datang pada pagi yang sama. Gambaran itulah seluruh game ini:
@@ -25,14 +25,14 @@ Dibina untuk **Game Off 2026**, jam game tahunan GitHub (November 2026), tema "S
 
 | | |
 |---|---|
-| ![Skrin tajuk waktu senja: rumah di bahu dua puluh orang kampung](docs/media/shot-1-title.png) | ![Level 6 separuh jalan: rumah di sebelah pagar rendah](docs/media/shot-2-level-6.png) |
+| ![Skrin tajuk waktu senja: dua puluh orang kampung mengusung rumah ke arah kerbau yang tidur di laluan](docs/media/shot-1-title.png) | ![Level 6 separuh jalan: rumah di sebelah pagar rendah](docs/media/shot-2-level-6.png) |
 | ![Level 7 menang: lampion naik dan daun gugur](docs/media/shot-3-level-won.png) | ![Kenduri selepas level terakhir](docs/media/shot-5-feast.png) |
 
 ## Main: laluan juri
 
 Main sekarang dalam pelayar di **[aimanmalib.github.io/angkat-rumah](https://aimanmalib.github.io/angkat-rumah/)**: binaan v1.1.0, dibuka daripada zip yang sama
-yang dihantar ke itch.io. Tekan Main dan pilih level 1: kekunci anak panah atau WASD menggerakkan rumah dan Q serta E
-memusingkannya; di telefon, leret dan tekan butang pusing. Pautan halaman itch ditambah di sini selepas entri dihantar. Anda juga boleh membinanya sendiri
+yang dihantar ke itch.io. Tekan Main dan pilih level (kesemua sepuluh terbuka; kerbau tidur muncul di level 7): kekunci
+anak panah atau WASD menggerakkan rumah dan Q serta E memusingkannya; di telefon, leret dan tekan butang pusing. Pautan halaman itch ditambah di sini selepas entri dihantar. Anda juga boleh membinanya sendiri
 dengan dua arahan (di bawah). Binaan keluaran ialah zip 94,075 bait dengan 19
 fail, tanpa sebarang permintaan rangkaian, dan berjalan dari mana-mana subfolder pelayan web; zip itu dilampirkan pada
 [keluaran v1.1.0](https://github.com/aimanmalib/angkat-rumah/releases/tag/v1.1.0).
@@ -53,7 +53,8 @@ Enter dan Space mengesahkan menu. Kekunci Shift tidak diikat, jadi menahannya ti
 Semasa butang pusing dihalakan tetikus atau difokus, papan menunjukkan garis samar kedudukan rumah selepas pusingan itu, merah bila tidak dibenarkan,
 dan gerakan yang ditolak menanda petak yang melanggar peraturan. Game ini dalam bahasa Inggeris atau Melayu; ia mengikut
 bahasa pelayar dan boleh ditukar di skrin tajuk. Kemajuan disimpan dalam pelayar. Butang Langkau muncul selepas 90 saat
-pada satu level atau selepas dua kali mula semula, supaya tiada siapa tersangkut.
+pada satu level atau selepas dua kali mula semula, supaya tiada siapa tersangkut. Setiap level boleh dipilih dari menu
+pilih level sejak awal; Main meneruskan level pertama yang belum selesai.
 
 ## Peraturan dalam satu minit
 
@@ -66,6 +67,8 @@ pada satu level atau selepas dua kali mula semula, supaya tiada siapa tersangkut
 - Mulai level 7, kerbau yang sedang tidur berbaring di beberapa petak. Pengusung yang melangkah ke arahnya menolaknya satu
   petak ke depan, jika petak itu tanah lapang tanpa kerbau lain; lantai tidak boleh melepasi kerbau, dan pusingan tidak boleh
   mendarat di atasnya. Undur memulangkan kerbau yang ditolak.
+- Tolakan tidak boleh diundur dengan berjalan. Jika satu tolakan menutup jalan ke tapak, petunjuk di bawah papan bertukar
+  emas dan memberitahunya serta-merta; Z (Buat asal) mengambil balik tolakan itu.
 - Menang bila empat tiang bucu mendarat di atas empat batu alas emas.
 
 ## Sepuluh level
@@ -82,11 +85,11 @@ pernah dengan tangan.
 | 5 | Titi sungai | 9 | pengusung menyeberang air hanya di atas titi |
 | 6 | Pagar dan pusing | 12 | pagar dan pusingan bersama |
 | 7 | Kerbau tidur | 12 | kerbau berbaring di tapak baharu: tolak ia keluar |
-| 8 | Labirin pagar | 28 | pagar dan dua ekor kerbau, satu laluan terpendek |
-| 9 | Kerbau di lorong | 19 | kerbau tidur di satu-satunya celah |
+| 8 | Kerbau di lorong | 19 | kerbau tidur di satu-satunya celah; rumah mesti dipusing dahulu |
+| 9 | Labirin pagar | 28 | pagar dan dua ekor kerbau, satu laluan terpendek |
 | 10 | Tapak terakhir | 25 | semuanya sekali gus, kemudian kenduri |
 
-Jumlah par seluruh game ialah 128.
+Jumlah par seluruh game ialah 134.
 
 ## Jalankan dari klon bersih
 
@@ -103,7 +106,7 @@ pnpm build                      # binaan statik dalam dist/, berjalan dari mana-
 bash scripts/gerbang-ujian.sh   # lint, typecheck, ujian unit, penyelesai, binaan, saiz, tiada URL luar, pariti i18n
 pnpm levels:par                 # penyelesai menulis par ke levels/*.json
 pnpm e2e                        # Playwright: WebKit (iPhone 13) dan Chromium
-pnpm zip v1.1.0                 # zip itch, dibina dari tag dalam eksport bersih (sha256 sama setiap kali)
+pnpm zip v1.2.0                 # zip itch, dibina dari tag dalam eksport bersih (sha256 sama setiap kali)
 pnpm zip:semak                  # membuka zip, melayannya dari subfolder bersarang dan memainkannya dalam dua pelayar
 pnpm shots                      # kulit itch, tangkapan skrin dan GIF dalam docs/media/ (perlukan ffmpeg)
 ```
@@ -114,9 +117,9 @@ Entri Game Off dinilai oleh peserta lain. Di sinilah setiap kategori boleh dinil
 
 | Kategori | Di mana melihatnya |
 |---|---|
-| Gameplay | Sepuluh level, setiap satu disemak penyelesai carian luas: par, bilangan penyelesaian terpendek dan mekanik yang mesti diajar. Level 1 hingga 6 tiada jalan mati lebih tiga langkah dari laluan terpendek. Level 7 hingga 10 menambah kerbau tidur yang boleh ditolak pengusung, jadi rumah dan kerbau dicari bersama: sehingga 1,526 kedudukan dalam langkah par, satu atau dua penyelesaian terpendek. Tolakan tidak boleh diundur dengan berjalan, jadi Undur tanpa had dan butang Langkau menjadikannya adil. |
-| Grafik | Setiap piksel dilukis kod dengan Canvas 2D (`src/render/seni/`): kampung dilihat dari atas, dari pagi di level 1 hingga senja di level 10, dua puluh orang kampung di skrin tajuk, lampion, atap Melayu dengan silang gunting. Tiada fail imej, tiada penjana imej. |
-| Audio | Kesan bunyi CC0 buatan manusia oleh Kenney untuk langkah kaki, keriut kayu dan tiga pukulan gendang bila menang; kokok ayam dan gelung muzik pentatonik dijana kod dengan Web Audio (`src/audio/gelung.ts`). Senarai penuh dalam `CREDITS.md`. |
+| Gameplay | Sepuluh level, setiap satu disemak penyelesai carian luas: par, bilangan penyelesaian terpendek dan mekanik yang mesti diajar. Level 1 hingga 6 tiada jalan mati lebih tiga langkah dari laluan terpendek. Level 7 hingga 10 menambah kerbau tidur yang boleh ditolak pengusung, jadi rumah dan kerbau dicari bersama: sehingga 1,284 kedudukan dalam langkah par, satu atau dua penyelesaian terpendek. Tolakan tidak boleh diundur dengan berjalan: bila satu tolakan menutup tapak, game memberitahunya serta-merta dan Undur mengambilnya balik, dan butang Langkau ada untuk sesiapa yang tersangkut. |
+| Grafik | Setiap piksel dilukis kod dengan Canvas 2D (`src/render/seni/`): kampung dilihat dari atas, dari pagi di level 1 hingga senja di level 10, dua puluh orang kampung di skrin tajuk, lampion, atap Melayu dengan silang gunting, dan kerbau tidur yang terjaga terkejut bila ditolak. Tiada fail imej, tiada penjana imej. |
+| Audio | Kesan bunyi CC0 buatan manusia oleh Kenney untuk langkah kaki, keriut kayu dan tiga pukulan gendang bila menang. Kokok ayam, dengus kerbau dan muzik, lagu pentatonik lapan bar yang digubah dengan corak rebana dan gong lembut, dijana kod dengan Web Audio (`src/audio/`). Senarai penuh dalam `CREDITS.md`. |
 | Inovasi | Rumah itulah kursor. Dua jenis petaknya (lantai yang melepasi, hujung yang perlukan tanah) mengubah grid biasa menjadi teka-teki tentang di mana dua belas orang meletakkan kaki. Kerbau tidur yang hanya boleh ditolak pengusung menambah unsur tolak: lantai yang melepasi pagar tidak boleh melepasinya. |
 | Tafsiran tema | "Shift" dibaca sebagai kata kerja yang pernah dibuat sekampung bersama: mengalihkan rumah. Skrin tajuk menyebutnya: *shift (verb): to move house.* |
 | Keseluruhan | Game pendek yang siap, dalam dua bahasa, boleh dimainkan di telefon atau pelayar desktop, dengan kad tradisi yang memetik sumbernya. |
@@ -149,18 +152,20 @@ Diukur pada 30 November 2026 (UTC) atas kod tag `v1.1.0`; sejak tag itu, hanya d
 - **Level tidak ditala dari data pemain.** Belum ada pemain luar mencuba game ini semasa ia dibekukan; level lulus setiap
   peraturan penyelesai, dan itulah satu-satunya bukti tahap kesukaran setakat ini.
 - **Tiada suara.** Laungan "satu, dua, tiga, angkat" yang dirancang tidak dirakam.
-- **Sengaja di luar skop:** penyunting level, level dijana semasa main, fizik masa nyata, haiwan bergerak, papan pendahulu
+- **Sengaja di luar skop:** penyunting level, level dijana semasa main, fizik masa nyata, haiwan yang bergerak sendiri, papan pendahulu
   dalam talian, akaun, analitik, berbilang pemain, cerita atau dialog, aplikasi mudah alih, imej janaan AI, sebarang
   perkhidmatan AI semasa main, dan lebih daripada sepuluh level. `v1.0.1` hanya membawa pembetulan. `v1.1.0`
   menambah satu mekanik, kerbau tidur, selepas semakan bebas v1.0.0 menamakan kedalaman teka-teki sebagai jurang utama; level 7
-  hingga 10 dibina semula untuknya (keputusan D-53).
+  hingga 10 dibina semula untuknya (keputusan D-53). `v1.2.0` bertindak atas semakan bebas kedua: kerbau terjaga dan
+  mendengus bila ditolak, game memberi amaran bila tolakan menutup tapak, setiap level terbuka dari menu pilih level,
+  lorong datang sebelum labirin pagar, muzik kini lagu yang digubah, dan gangguan main semula dibaiki (keputusan D-54).
 
 ## Cara AI dipakai
 
 - Ejen pengekodan AI (Claude, dijalankan oleh saluran binaan pengarang sendiri) menulis kod, susun atur level, seni dalam
   kod serta teks Inggeris dan Melayu.
 - Seorang manusia memilih idea dan meluluskan arah seni daripada tangkapan skrin tajuk dan level 3.
-- Kesan bunyi ialah rakaman CC0 buatan manusia oleh Kenney; kokok ayam dan gelung muzik dijana kod.
+- Kesan bunyi ialah rakaman CC0 buatan manusia oleh Kenney; kokok ayam, dengus kerbau dan gelung muzik dijana kod.
 - Setiap level disemak penyelesai; tiada imej dalam game atau repo ini dibuat oleh penjana imej.
 - Butiran penuh (alat, semakan dan had) ada dalam [`AI_USAGE.md`](AI_USAGE.md) (bahasa Inggeris).
 - Sejarah komit menunjukkan urutan kerja; keputusan teknikal direkod dalam `docs/02-DECISIONS.md`.
@@ -168,7 +173,7 @@ Diukur pada 30 November 2026 (UTC) atas kod tag `v1.1.0`; sejak tag itu, hanya d
 ### Pengisytiharan AI
 
 Pengisytiharan AI jam: **Almost everything - predominantly AI-generated** (hampir semuanya dijana AI). AI menulis kod, seni
-(dilukis dengan kod), level, teks dan kod yang menjana gelung muzik serta kokok ayam. Kesan bunyi ialah rakaman CC0 buatan
+(dilukis dengan kod), level, teks dan kod yang menjana gelung muzik, kokok ayam dan dengus kerbau. Kesan bunyi ialah rakaman CC0 buatan
 manusia oleh Kenney (lihat `CREDITS.md`). Game ini tidak menggunakan AI semasa dimainkan dan tidak menghantar apa-apa melalui
 rangkaian.
 

@@ -45,11 +45,11 @@ Tiga baris pendek "Controls", "How it was made" dan "Credits" ialah tajuk kecil:
 > low fences, chickens and streams. The carriers at the two ends need firm ground or a footbridge. Move one tile at a time,
 > turn the house where there is room, and set its four posts on the four golden stones.
 >
-> From level 7 a sleeping water buffalo lies in the way. A carrier can nudge it one tile, but the floor cannot pass over it,
-> and a nudge cannot be walked back: undo is your friend.
+> From level 7 a sleeping water buffalo lies in the way. A carrier can nudge it one tile, but the floor cannot pass over it.
+> A nudge cannot be walked back; if one blocks the way, the game tells you at once, and undo takes it back.
 >
-> There are ten levels, from morning to dusk. Undo has no limit, and a Skip button appears if a level holds you up. The last
-> level ends with a feast.
+> There are ten levels, from morning to dusk, all open from the start, so you can go straight to the buffalo at level 7.
+> Undo has no limit, and a Skip button appears if a level holds you up. The last level ends with a feast.
 >
 > The jam theme is Shift. I took it literally: you shift a house.
 >
@@ -65,7 +65,7 @@ Tiga baris pendek "Controls", "How it was made" dan "Credits" ialah tajuk kecil:
 >
 > I'm Aiman, a solo founder in Malaysia. I chose the idea and approved the look from screenshots. An AI coding agent
 > (Claude) wrote the code, drew all the art in code, laid out the levels and wrote the text, working from a plan I
-> approved. The sound effects are CC0 recordings by Kenney. The music loop and the rooster are generated in code. No image,
+> approved. The sound effects are CC0 recordings by Kenney. The music, the rooster and the buffalo's snort are generated in code. No image,
 > voice or music generator was used, and the game uses no AI while it runs.
 >
 > The whole game is a 94,075 byte zip with no image files. Every level is checked by a solver. The source, the credits and
@@ -85,7 +85,7 @@ Jangan tambah "play-tested" atau bilangan pemain melainkan benar (D-46).
 | Medan | Isi |
 |---|---|
 | GitHub repository URL | `https://github.com/aimanmalib/angkat-rumah` |
-| Game description | A turn-based puzzle about a village tradition in Malaysia and Sulawesi: neighbours lift a whole wooden stilt house and carry it to a new plot. You steer the house one tile at a time. The floor passes over low fences and streams, but the carriers need ground under their feet. From level 7 a sleeping water buffalo lies in the way: the carriers can nudge it, the floor cannot pass over it. Ten levels, keyboard or touch, in English and Malay. Sources on the tradition: https://github.com/aimanmalib/angkat-rumah#the-tradition-and-sources |
+| Game description | A turn-based puzzle about a village tradition in Malaysia and Sulawesi: neighbours lift a whole wooden stilt house and carry it to a new plot. You steer the house one tile at a time. The floor passes over low fences and streams, but the carriers need ground under their feet. From level 7 a sleeping water buffalo lies in the way: the carriers can nudge it, the floor cannot pass over it. Ten levels, all open from the start, keyboard or touch, in English and Malay. Sources on the tradition: https://github.com/aimanmalib/angkat-rumah#the-tradition-and-sources |
 | Theme interpreation (ejaan hos) | Shift, taken literally: you shift a house. A whole village lifts it and you move it tile by tile, turning it to fit through the kampung. The title screen says it in one line: shift (verb): to move house. |
 | AI usage (kotak semak) | Code / programming · Art / graphics / animation · Music / sound effects / voice · Writing / dialogue / narrative · Game design / brainstorming · Testing / debugging |
 | Extent of AI usage | **Almost everything - predominantly AI-generated** |
