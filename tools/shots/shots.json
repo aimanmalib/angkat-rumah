@@ -1,6 +1,16 @@
 {
   "folder": "docs/media",
-  "kulit": { "fail": "cover-630x500.png", "lebar": 630, "tinggi": 500 },
+  "kulit": {
+    "fail": "cover-630x500.png",
+    "lebar": 630,
+    "tinggi": 500,
+    "skala_peranti": 2,
+    "masa_hari": 0.15,
+    "kanvas_lebar": 800,
+    "kanvas_atas": 50,
+    "tajuk_px": 66,
+    "kamus_px": 21
+  },
   "tangkapan": {
     "lebar": 1280,
     "tinggi": 720,
@@ -25,9 +35,18 @@
     "saat": 10,
     "had_bait": 3000000,
     "cubaan": [
-      { "lebar": 640, "fps": 15 },
-      { "lebar": 560, "fps": 12 },
-      { "lebar": 480, "fps": 10 }
+      {
+        "lebar": 640,
+        "fps": 15
+      },
+      {
+        "lebar": 560,
+        "fps": 12
+      },
+      {
+        "lebar": 480,
+        "fps": 10
+      }
     ]
   }
 }

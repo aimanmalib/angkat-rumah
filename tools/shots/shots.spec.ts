@@ -16,7 +16,17 @@ interface Cubaan {
 }
 const C = JSON.parse(readFileSync(new URL('./shots.json', import.meta.url), 'utf8')) as {
   folder: string;
-  kulit: { fail: string; lebar: number; tinggi: number };
+  kulit: {
+    fail: string;
+    lebar: number;
+    tinggi: number;
+    skala_peranti: number;
+    masa_hari: number;
+    kanvas_lebar: number;
+    kanvas_atas: number;
+    tajuk_px: number;
+    kamus_px: number;
+  };
   tangkapan: {
     lebar: number;
     tinggi: number;
@@ -71,11 +81,38 @@ async function konteks(browser: Browser, lebar: number, tinggi: number, simpanan
 
 test.beforeAll(() => mkdirSync(folder, { recursive: true }));
 
+/**
+ * Cover (PELAN §J6): the title scene repainted at the morning hour (config served with `seni.masa_hari_tajuk` = `kulit.masa_hari`),
+ * no buttons, the canvas enlarged so the house and its bearers fill about 60 % of the frame, and the title words from the DOM laid
+ * over a plain dark fade at the top. Every pixel is still the game's own drawing.
+ */
+function gayaKulit(K: typeof C.kulit): string {
+  return `
+    #pentas.di-tajuk { display: block !important; padding: 0 !important; }
+    #tajuk-butang, #status { display: none !important; }
+    #papan { position: absolute; inset: 0; overflow: hidden; }
+    #kanvas { position: absolute; left: 50%; top: ${K.kanvas_atas}px; transform: translateX(-50%);
+      width: ${K.kanvas_lebar}px !important; height: ${(K.kanvas_lebar * 9) / 16}px !important; }
+    #tajuk { position: absolute; inset: 0 0 auto; z-index: 2; padding: 22px 16px 64px;
+      background: linear-gradient(to bottom, rgb(27 23 18 / 0.94) 0%, rgb(27 23 18 / 0.78) 58%, rgb(27 23 18 / 0) 100%); }
+    #tajuk-nama { font-size: ${K.tajuk_px}px; white-space: nowrap; }
+    #tajuk-kamus { font-size: ${K.kamus_px}px; color: var(--krim); max-width: none; }`;
+}
+
 test('kulit itch', async ({ browser }) => {
-  const ctx = await konteks(browser, C.kulit.lebar, C.kulit.tinggi);
+  const K = C.kulit;
+  const ctx = await browser.newContext({ viewport: { width: K.lebar, height: K.tinggi }, deviceScaleFactor: K.skala_peranti });
+  await ctx.route('**/config/game.json', async (route) => {
+    const jawapan = await route.fetch();
+    const cfg = (await jawapan.json()) as { seni: { masa_hari_tajuk: number } };
+    cfg.seni.masa_hari_tajuk = K.masa_hari;
+    await route.fulfill({ response: jawapan, json: cfg });
+  });
   const page = await ctx.newPage();
   await bukaTajuk(page);
-  await tangkap(page, C.kulit.fail);
+  await page.addStyleTag({ content: gayaKulit(K) });
+  await page.waitForTimeout(T.tunggu_ms);
+  await page.screenshot({ path: join(folder, K.fail), scale: 'css', caret: 'initial' });
   await ctx.close();
 });
 
