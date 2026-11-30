@@ -1,6 +1,7 @@
-import { buatGrid, cariPetak } from './grid';
+import { buatGrid, cariPetak, kerbauMula } from './grid';
 import { KONSEP_SEMUA, ORIENTASI_SEMUA, type Grid, type Level, type Tapak } from './jenis';
 import { tapakSah } from './sah';
+import { petakTapak } from './tapak';
 
 export interface HadGrid {
   lajur_maks: number;
@@ -63,6 +64,11 @@ export function semakLevel(d: unknown, had: HadGrid): string[] {
       salah.push(`'${aksara}' pada (${jangkar[0]!.x},${jangkar[0]!.y}) tidak sama dengan ${nama} (${t.x},${t.y})`);
     }
     if (!tapakSah(grid, t)) salah.push(`tapak ${nama} tidak sah`);
+  }
+  // v1.1.0: a sleeping buffalo may not start under the house.
+  const bawahMula = new Set(petakTapak(mula).map((p) => `${p.x},${p.y}`));
+  for (const k of kerbauMula(l.baris)) {
+    if (bawahMula.has(`${k.x},${k.y}`)) salah.push(`kerbau pada (${k.x},${k.y}) di bawah tapak mula`);
   }
   return salah;
 }

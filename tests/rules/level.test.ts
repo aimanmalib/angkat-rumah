@@ -61,3 +61,23 @@ describe('semakLevel (PRD §4.1 format)', () => {
     expect(semakLevel(l, HAD)).toEqual([]);
   });
 });
+
+describe('semakLevel with sleeping buffaloes (v1.1.0)', () => {
+  it('rejects a buffalo that starts under the house', async () => {
+    const { semakLevel } = await import('../../src/rules');
+    const salah = semakLevel(
+      {
+        id: 1,
+        nama_kunci: 'x',
+        baris: ['G.......', '.S......', '..K.....', '........'],
+        mula: { x: 1, y: 1, orientasi: 'mendatar' },
+        sasaran: { x: 0, y: 0, orientasi: 'mendatar' },
+        par: 0,
+        konsep: 'kerbau',
+        masa_hari: 0,
+      },
+      { lajur_maks: 12, baris_maks: 9 },
+    );
+    expect(salah).toContain('kerbau pada (2,2) di bawah tapak mula');
+  });
+});

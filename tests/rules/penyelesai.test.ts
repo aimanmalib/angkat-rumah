@@ -105,7 +105,8 @@ describe('laporLevel', () => {
     const r = laporLevel(level);
     expect(r.par).toBe(3);
     expect(r.arahSahMula).toEqual(['atas', 'bawah']);
-    expect(r.bolehTanpa).toEqual({ lantaiAtasRendah: false, pusing: true, titi: true });
+    expect(r.bolehTanpa).toEqual({ lantaiAtasRendah: false, pusing: true, titi: true, tolak: true });
+    expect(r.bilanganKerbau).toBe(0);
     // One tile above the start, or turned vertical beside the fence and shuffled left: two steps back at most.
     expect(r.jarakKembaliMaks).toBe(2);
     expect(r.terhad).toBe(false);

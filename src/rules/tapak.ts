@@ -35,7 +35,8 @@ export function petakLantai(t: Tapak): Koordinat[] {
   return petakTapak(t).filter((p) => !p.kaki);
 }
 
-const DELTA: Record<Arah, Koordinat> = {
+/** One tile in each direction (also the way a pushed buffalo moves). */
+export const DELTA_ARAH: Readonly<Record<Arah, Koordinat>> = {
   atas: { x: 0, y: -1 },
   bawah: { x: 0, y: 1 },
   kiri: { x: -1, y: 0 },
@@ -44,7 +45,7 @@ const DELTA: Record<Arah, Koordinat> = {
 
 /** Footprint after moving one tile; validity is checked separately. */
 export function gerakTapak(t: Tapak, arah: Arah): Tapak {
-  const d = DELTA[arah];
+  const d = DELTA_ARAH[arah];
   return { x: t.x + d.x, y: t.y + d.y, orientasi: t.orientasi };
 }
 

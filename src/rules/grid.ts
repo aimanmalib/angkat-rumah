@@ -1,4 +1,4 @@
-import { PETAK_SEMUA, type Grid, type Koordinat } from './jenis';
+import { PETAK_KERBAU, PETAK_SEMUA, type Grid, type Koordinat } from './jenis';
 
 /** Builds a grid from level rows. Throws on ragged rows or unknown characters; `semakLevel` reports the same nicely. */
 export function buatGrid(baris: readonly string[]): Grid {
@@ -11,7 +11,17 @@ export function buatGrid(baris: readonly string[]): Grid {
       if (!(PETAK_SEMUA as readonly string[]).includes(ch)) throw new Error(`aksara '${ch}' tidak dikenali pada baris ${y}`);
     }
   });
-  return { lebar, tinggi, baris: [...baris] };
+  // A buffalo's starting tile is ground on the grid; the buffalo itself is game state (see `kerbauMula`).
+  return { lebar, tinggi, baris: baris.map((b) => b.split(PETAK_KERBAU).join('.')) };
+}
+
+/** Starting tiles of the sleeping buffaloes in level rows (v1.1.0), top to bottom, then left to right. */
+export function kerbauMula(baris: readonly string[]): Koordinat[] {
+  const hasil: Koordinat[] = [];
+  baris.forEach((b, y) => {
+    for (let x = 0; x < b.length; x++) if (b[x] === PETAK_KERBAU) hasil.push({ x, y });
+  });
+  return hasil;
 }
 
 export function dalamGrid(grid: Grid, p: Koordinat): boolean {

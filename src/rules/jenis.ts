@@ -4,9 +4,15 @@
  */
 
 /** Tile characters in level rows (PRD §4.1). `P`, `T`, `H` are drawing variants of `#`. */
-export type Petak = '.' | '#' | 'P' | 'T' | 'H' | 'f' | 'c' | 'b' | '~' | '=' | 'S' | 'G';
+export type Petak = '.' | '#' | 'P' | 'T' | 'H' | 'f' | 'c' | 'b' | '~' | '=' | 'S' | 'G' | 'K';
 
-export const PETAK_SEMUA: readonly Petak[] = ['.', '#', 'P', 'T', 'H', 'f', 'c', 'b', '~', '=', 'S', 'G'];
+export const PETAK_SEMUA: readonly Petak[] = ['.', '#', 'P', 'T', 'H', 'f', 'c', 'b', '~', '=', 'S', 'G', 'K'];
+
+/**
+ * A sleeping buffalo (v1.1.0). In level rows `K` marks where one lies at the start; on the grid that tile is plain ground,
+ * and where the buffaloes lie now is game state (`Keadaan.kerbau`), because carriers can push them.
+ */
+export const PETAK_KERBAU = 'K';
 
 /** Tall obstacles: nothing of the house may be above them. */
 export const PETAK_TINGGI: ReadonlySet<string> = new Set(['#', 'P', 'T', 'H']);
@@ -40,8 +46,8 @@ export interface PetakTapak extends Koordinat {
   kaki: boolean;
 }
 
-export type Konsep = 'gerak' | 'straddle' | 'lencong' | 'pusing' | 'air' | 'gabung';
-export const KONSEP_SEMUA: readonly Konsep[] = ['gerak', 'straddle', 'lencong', 'pusing', 'air', 'gabung'];
+export type Konsep = 'gerak' | 'straddle' | 'lencong' | 'pusing' | 'air' | 'gabung' | 'kerbau';
+export const KONSEP_SEMUA: readonly Konsep[] = ['gerak', 'straddle', 'lencong', 'pusing', 'air', 'gabung', 'kerbau'];
 
 /** Shape of `levels/NN-slug.json` (PRD §4.1). `par` is written by `pnpm levels:par`, never by hand. */
 export interface Level {
