@@ -153,6 +153,19 @@ describe('win (PRD §4.4: bearers gather, lanterns rise, leaf confetti)', () => 
     const b = jalankan(a, { jenis: 'sahkan' }, 5000);
     expect(kemasGerakan(g, a, b, { jenis: 'sahkan' }, 5000, cfg)).toEqual(mulaGerakan(b.keadaan));
   });
+
+  it('the same level chosen again from the level select starts with the house carried, not set down', () => {
+    const pilih: Perintah = { jenis: 'pilihLevel' };
+    const mainSemula: Perintah = { jenis: 'mainLevel', indeks: 0 };
+    const b = jalankan(a, pilih, 5000);
+    const g1 = kemasGerakan(g, a, b, pilih, 5000, cfg);
+    const c = jalankan(b, mainSemula, 6000);
+    const g2 = kemasGerakan(g1, b, c, mainSemula, 6000, cfg);
+    expect(c.skrin).toBe('main');
+    expect(c.keadaan.level.id).toBe(a.keadaan.level.id);
+    expect(g2.menang).toBeNull();
+    expect(pose(g2, 7000, true, cfg)).toMatchObject({ angkat: 1, kumpul: 0 });
+  });
 });
 
 describe('buffalo slide (v1.1.0)', () => {

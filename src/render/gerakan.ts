@@ -186,7 +186,9 @@ function arahPusing(p: Perintah, g: Gerakan): number {
 /** Folds one command's effect into the motion state. `kini` is the frame clock (performance.now) in ms. */
 export function kemasGerakan(g: Gerakan, sebelum: Aliran, selepas: Aliran, p: Perintah, kini: number, cfg: ConfigGame): Gerakan {
   const k = selepas.keadaan;
-  if (k.level.id !== g.levelId || k.mulaSemula !== g.mulaSemula) return mulaGerakan(k);
+  // A new level, a restart, or any start from the level select (the same level again after a win, v1.2.0 red team)
+  // begins with fresh motion, so the set-down house of the win never carries over.
+  if (k.level.id !== g.levelId || k.mulaSemula !== g.mulaSemula || sebelum.skrin === 'pilih') return mulaGerakan(k);
   let baru = g;
   const a = sebelum.keadaan.tapak;
   const b = k.tapak;
