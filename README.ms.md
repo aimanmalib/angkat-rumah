@@ -127,7 +127,7 @@ Diukur pada 20 November 2026. Tiada fail dalam `src/`, `levels/`, `public/`, `e2
 |---|---|---|
 | Lint dan typecheck | `bash scripts/gerbang-ujian.sh` | bersih |
 | Ujian unit (enjin peraturan, gerbang penyelesai, peraturan lukisan, audio, config, i18n) | sama | 269 ujian dalam 25 fail lulus, 5.6 s |
-| Setiap level boleh diselesaikan pada par yang ditulis | `pnpm levels:semak` | 10 daripada 10; jumlah par 128; 5 hingga 38 keadaan boleh dicapai setiap level |
+| Setiap level boleh diselesaikan pada par yang ditulis | `pnpm levels:semak` | 10 daripada 10; jumlah par 128; 5 hingga 38 kedudukan boleh dicapai dalam langkah par setiap level |
 | Saiz binaan | sama | `dist/` 157,826 bait, had 1,572,864 (1.5 MB) |
 | Tiada URL luar dalam binaan | sama | tiada, selain sumber yang dipetik kad tradisi dan pautan repo |
 | Teks Inggeris dan Melayu | sama | 85 kunci dalam setiap fail, kunci sama |
@@ -163,8 +163,10 @@ Diukur pada 20 November 2026. Tiada fail dalam `src/`, `levels/`, `public/`, `e2
 
 ### Pengisytiharan AI
 
-Pengisytiharan AI jam: sebahagian besar game dibuat dengan AI, dalam kod, seni dan teks, dengan audio buatan manusia (lihat
-`CREDITS.md`). Game ini tidak menggunakan AI semasa dimainkan dan tidak menghantar apa-apa melalui rangkaian.
+Pengisytiharan AI jam: **Almost everything - predominantly AI-generated** (hampir semuanya dijana AI). AI menulis kod, seni
+(dilukis dengan kod), level, teks dan kod yang menjana gelung muzik serta kokok ayam. Kesan bunyi ialah rakaman CC0 buatan
+manusia oleh Kenney (lihat `CREDITS.md`). Game ini tidak menggunakan AI semasa dimainkan dan tidak menghantar apa-apa melalui
+rangkaian.
 
 ## Tradisi dan sumber
 

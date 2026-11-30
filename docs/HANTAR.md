@@ -1,14 +1,15 @@
 # Hantar ke itch.io: Angkat Rumah (Game Off 2026)
 
-Untuk pemilik. Agen tidak log masuk, tidak memuat naik dan tidak menghantar di itch (PRD D11, §8). Teks di bawah sedia untuk
-ditampal; bahagian bertanda **EN** ditampal dalam bahasa Inggeris.
+Untuk pemilik. Teks di bawah sedia untuk ditampal; bahagian bertanda **EN** ditampal dalam bahasa Inggeris. Mesin boleh mengisi
+halaman projek dan borang jam melalui pelayar pandu hingga butang terakhir; menekan **Submit** = pemilik (atau kata «go»).
+Label medan borang jam dibaca dari halaman entri awam (`~/PASTE-GAME-OFF-2026-PRAHANTAR.md` §1, §6; 24 Nov 2026).
 
 ## 0. Sebelum mula
 
-- Log masuk itch.io dengan akaun GitHub, dan **sertai jam Game Off 2026 sebelum 14 Nov 2026** (jika belum).
-- Repo `aimanmalib/angkat-rumah` mesti AWAM dahulu (langkah dalam `docs/AWAM.md`); tarikh akhir hantar ialah
-  **2 Dis 2026 05:37 MYT**. Sasaran hantar: 28 hingga 29 Nov.
-- Zip: `dist/angkat-rumah-web.zip` dari tag `v1.0.0` (disediakan P10; cincangan sha256 ditulis di bawah selepas beku).
+- Log masuk itch.io dengan akaun GitHub dan tekan **Join jam** di https://itch.io/jam/game-off-2026 jika belum.
+- Repo `aimanmalib/angkat-rumah` sudah AWAM (1 Dis 2026, D-48). Tutup hantar: **Rabu 2 Dis 2026 05:37 MYT** (1 Dis 13:37 PST).
+- Zip: `game-off-2026-angkat-rumah-web-v1.0.1.zip` di FILE DROP (dari tag `v1.0.1`, bahagian «Zip» di bawah). Sandaran:
+  `game-off-2026-angkat-rumah-web-v1.0.0.zip`.
 
 ## 1. Projek baharu di itch (Upload new project)
 
@@ -19,87 +20,91 @@ ditampal; bahagian bertanda **EN** ditampal dalam bahasa Inggeris.
 | Short description or tagline (**EN**) | The whole village lifts a wooden stilt house. You steer it, one tile at a time. |
 | Classification | Games |
 | Kind of project | HTML |
-| Uploads | `angkat-rumah-web.zip`, tanda **This file will be played in the browser** |
-| Embed options | Viewport 960 × 540; **Mobile friendly** ya; **Fullscreen button** ya; orientasi: default |
+| Uploads | zip v1.0.1, tanda **This file will be played in the browser** |
+| Viewport dimensions | **1152 × 648** dengan zip v1.0.1. Dengan zip v1.0.0: 1024 × 520, jangan 960 × 540. |
+| Frame options | Mobile friendly: ya (orientation Default) · Fullscreen button: ya · Automatically start: tidak · Enable scrollbars: tidak |
 | Genre | Puzzle |
-| Tags | `game-off-2026`, `puzzle`, `malaysia`, `kampung` |
+| Tags | `game-off-2026`, `puzzle`, `turn-based`, `malaysia`, `cozy`, `short` |
+| AI disclosure (medan halaman projek) | Ya, ada kandungan dijana AI: **Code, Graphics, Sounds, Text**. Seni dan gelung muzik ditulis sebagai kod oleh ejen; kesan bunyi = rakaman CC0 buatan manusia. |
+| Community | Comments: ya |
 | Cover image | `docs/media/cover-630x500.png` |
-| Screenshots | `docs/media/shot-1-title.png` hingga `shot-5-feast.png` (lima) dan `docs/media/angkat-rumah.gif` |
-| Release status | Released |
-| Pricing | No payments |
+| Screenshots | `docs/media/angkat-rumah.gif` dahulu, kemudian `shot-1-title.png`, `shot-2-level-6.png`, `shot-4-level-10.png`, `shot-5-feast.png` |
+| Release status · Pricing | Released · No payments |
+| Visibility | **Public** sebelum menekan Submit di halaman jam |
 
-## 2. Huraian (Description)
+## 2. Huraian (Description, **EN**)
 
-**EN** (tampal dahulu):
+Tiga baris pendek "Controls", "How it was made" dan "Credits" ialah tajuk kecil: tebalkan dalam editor itch.
 
-> In Malay and Bugis villages, neighbours once moved a whole house by lifting it on poles and carrying it together. In
-> Angkat Rumah you steer that house across the yard to its new plot, one tile at a time.
+> Malay and Bugis villages have an old way to move a wooden house: lift it. Dozens of neighbours raise it on poles and walk
+> it to a new plot. Then everyone sits down to eat.
 >
-> The theme is Shift, taken literally: you shift a house. The raised floor passes over low fences and streams, but the
-> carriers at each end need firm ground or a footbridge. Turn the house to fit through gaps, undo as often as you like, and
-> beat par in ten levels. The last one ends with a feast.
+> Angkat Rumah is that morning as a small puzzle. The house covers 4 by 2 tiles. The raised floor in the middle passes over
+> low fences, chickens and streams. The carriers at the two ends need firm ground or a footbridge. Move one tile at a time,
+> turn the house where there is room, and set its four posts on the four golden stones.
 >
-> **Controls:** arrow keys or WASD to move, Q and E to turn, Z to undo, R to restart, Esc to pause, M to mute, F for
-> fullscreen. On a phone: swipe to move and use the buttons for turning, undo and restart.
+> There are ten levels, from morning to dusk. Undo has no limit, and a Skip button appears if a level holds you up. The last
+> level ends with a feast.
 >
-> English and Malay. No account needed; progress is saved in your browser.
-
-**BM** (tampal di bawah EN):
-
-> Di kampung Melayu dan Bugis, jiran tetangga pernah mengalihkan sebuah rumah dengan mengangkatnya beramai-ramai. Dalam
-> Angkat Rumah, anda memandu rumah itu merentasi halaman ke tapak baharunya, petak demi petak.
+> The jam theme is Shift. I took it literally: you shift a house.
 >
-> Lantai yang tinggi melepasi pagar rendah dan anak sungai, tetapi pengusung di kedua-dua hujung perlukan tanah keras atau
-> titi. Pusingkan rumah untuk melepasi celah, undur sebanyak mana yang perlu, dan capai par dalam sepuluh level. Level
-> terakhir berakhir dengan kenduri.
+> Controls
 >
-> **Kawalan:** anak panah atau WASD untuk bergerak, Q dan E untuk memusing, Z undur, R mula semula, Esc jeda, M senyap,
-> F skrin penuh. Di telefon: leret untuk bergerak, butang untuk memusing, undur dan mula semula.
+> Keyboard: arrow keys or WASD to move, Q and E to turn, Z to undo, R to restart, Esc to pause, M to mute, F for fullscreen.
+>
+> Phone or tablet: swipe to move, or use the pad. The turn, undo and restart buttons are on the screen.
+>
+> The game runs in English or Malay and saves your progress in the browser. No account is needed.
+>
+> How it was made
+>
+> I'm Aiman, a solo founder in Malaysia. I chose the idea and approved the look from screenshots. An AI coding agent
+> (Claude) wrote the code, drew all the art in code, laid out the levels and wrote the text, working from a plan I
+> approved. The sound effects are CC0 recordings by Kenney. The music loop and the rooster are generated in code. No image,
+> voice or music generator was used, and the game uses no AI while it runs.
+>
+> The whole game is a 92,564 byte zip with no image files. Every level is checked by a solver. The source, the credits and
+> the decision log are in the repository.
+>
+> Credits
+>
+> Sound effects: Kenney (kenney.nl), CC0. Font: Young Serif, SIL Open Font License 1.1. Full list: the credits file in the
+> repository.
+>
+> Source code (MIT): https://github.com/aimanmalib/angkat-rumah
 
-**Credits** (**EN**, di bawah huraian):
+Jangan tambah "play-tested" atau bilangan pemain melainkan benar (D-46).
 
-> Code, in-code art, levels and text: made with an AI coding agent, directed by the author.
-> Sound effects: Kenney (kenney.nl), CC0. Rooster and music loop: generated in code. Font: Young Serif, SIL Open Font
-> License 1.1. Full list with sources: the credits file in the repository.
-> Code (MIT): https://github.com/aimanmalib/angkat-rumah
+## 3. Borang jam (Submit to Game Off 2026)
 
-**AI use** (**EN**, 4 baris, di bawah kredit):
-
-> AI use: an AI coding agent wrote the code, the level layouts, the art (drawn in code, no image generator) and the text.
-> A person chose the idea and approved the art direction from screenshots of the title screen and level 3.
-> The sound effects are human-made CC0 recordings; the music loop and the rooster are generated in code.
-> Every level was checked by a solver; the full decision log is public in the repository.
-
-## 3. Borang penyertaan jam (Submit to Game Off 2026)
-
-| Soalan | Jawapan |
+| Medan | Isi |
 |---|---|
-| Penggunaan AI, tahap | **Most** (PRD D16: ada kandungan buatan manusia dalam game, iaitu SFX CC0 Kenney, dan pemilik mengarah) |
-| Bidang | **Code**, **Art** (seni dilukis kod), **Text** (teks UI EN dan BM) |
-| Repo | https://github.com/aimanmalib/angkat-rumah |
+| GitHub repository URL | `https://github.com/aimanmalib/angkat-rumah` |
+| Game description | A turn-based puzzle about a village tradition in Malaysia and Sulawesi: neighbours lift a whole wooden stilt house and carry it to a new plot. You steer the house one tile at a time. The floor passes over low fences and streams, but the carriers need ground under their feet. Ten levels, keyboard or touch, in English and Malay. |
+| Theme interpreation (ejaan hos) | Shift, taken literally: you shift a house. A whole village lifts it and you move it tile by tile, turning it to fit through the kampung. The title screen says it in one line: shift (verb): to move house. |
+| AI usage (kotak semak) | Code / programming · Art / graphics / animation · Music / sound effects / voice · Writing / dialogue / narrative · Game design / brainstorming · Testing / debugging |
+| Extent of AI usage | **Almost everything - predominantly AI-generated** |
 
-Ayat "play-tested the game on a phone" dibuang pada 20 Nov 2026 (D-46): tiada bukti pemilik bermain (S3 ditutup ikut lalai, D-44), dan
-README sudah memakai ayat yang sama seperti di atas. Jika anda bermain game di telefon sebelum hantar, anda boleh menambahnya semula
-di sini dan dalam README (D16, kejujuran borang).
+Kenapa «Almost everything»: kod, semua seni, susun atur level, teks, kod muzik dan ujian ditulis ejen (`AI_USAGE.md`); bahagian
+manusia = idea, kelulusan rupa dari tangkapan skrin, dan kesan bunyi CC0 pihak ketiga. Tahap lebih rendah tidak benar.
 
-S4 ditutup 20 Nov 2026 tanpa suara pemilik (D-44): kredit di atas kekal, tahap **Most**. Jika suara tetap dihantar sebelum beku,
-tahap kekal **Most** dan kredit menambah "voice: recorded by the author".
+## 4. Repo GitHub (siap 1 Dis 2026)
 
-## 4. Repo GitHub (oleh pemilik semasa menjadikannya awam)
+- Deskripsi: `A turn-based browser puzzle: a village lifts a stilt house and you steer it. Game Off 2026.`
+- Topik: `game-off`, `game-off-2026`, `game-jam`, `puzzle-game`, `html5-game`, `malaysia`. Website: https://aimanmalib.github.io/angkat-rumah/
+- Kad pratonton dipasang; private vulnerability reporting hidup; CI GitHub Actions; Release dengan zip setiap versi.
 
-- Deskripsi (satu ayat): `A turn-based browser puzzle: a village lifts a stilt house and you steer it. Game Off 2026.`
-- Topik (D21, lulus `gilap topik` 7 Nov 2026): `game-off-2026`, `game-jam`, `puzzle-game`, `html5-game`, `malaysia`.
+## 5. Selepas hantar (tertib wajib, J9)
 
-## 5. Selepas hantar
+1. Pemilik membalas URL halaman itch.
+2. Mesin mengomit pautan halaman itch ke `README.md` dan `README.ms.md` (bahagian "Play it" / "Main") dan medan Website repo
+   **dahulu**.
+3. Baru kemudian `python3 ~/hackathon/entri.py status 2026-game-off-2026-github-tema-shift dihantar --url-projek <URL itch>`:
+   status itu membekukan repo di gilap, jadi pautan mesti sudah dikomit.
+4. `~/legasi/bin/legasi rekod-terbit --ciptaan hk-2026-game-off-2026-github-tema-shift --url <URL itch>` (`docs/AWAM.md` langkah 5).
+5. Pemilik menilai dan mengulas sekurang-kurangnya 30 game lain pada 2 hingga 8 Dis; rating oleh AI dilarang.
 
-Balas URL halaman itch kepada autopilot. Agen akan merekod entri sebagai dihantar dan mengisi pautan "Play on itch" dalam
-README (P12). Menilai game lain (2 hingga 8 Dis) mesti dibuat sendiri; rating oleh AI dilarang.
+## Zip
 
-## Zip (diisi P10)
-
-- Tag: `v1.0.0` = komit `96f290f` (20 Nov 2026).
-- Bina semula: `pnpm zip v1.0.0` (eksport bersih tag, sha256 sama setiap kali), semak: `pnpm zip:semak`.
-- `angkat-rumah-web.zip`: 92,564 bait, 19 fail, `index.html` di akar, lesen fon `assets/OFL-YoungSerif.txt`.
-- sha256 `angkat-rumah-web.zip`: `7f31c7e20a1c3e53dec06d5c253d1fa5805a580d496c16ad119084441bcbb95e`
-- Di FILE DROP: `game-off-2026-angkat-rumah-web-v1.0.0.zip` (fail yang sama; nama ditukar ke `angkat-rumah-web.zip` semasa muat naik
-  tidak wajib).
+- v1.0.0 (sandaran): tag `v1.0.0` = komit `96f290f` (20 Nov 2026). `pnpm zip v1.0.0`: 92,564 bait, 19 fail, sha256
+  `7f31c7e20a1c3e53dec06d5c253d1fa5805a580d496c16ad119084441bcbb95e`. FILE DROP: `game-off-2026-angkat-rumah-web-v1.0.0.zip`.

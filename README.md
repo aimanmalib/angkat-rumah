@@ -126,7 +126,7 @@ Measured on 20 November 2026. No file in `src/`, `levels/`, `public/`, `e2e/` or
 |---|---|---|
 | Lint and typecheck | `bash scripts/gerbang-ujian.sh` | clean |
 | Unit tests (rules engine, solver gates, render rules, audio, config, i18n) | same | 269 tests in 25 files passed, 5.6 s |
-| Every level solvable at its written par | `pnpm levels:semak` | 10 of 10; total par 128; 5 to 38 reachable states per level |
+| Every level solvable at its written par | `pnpm levels:semak` | 10 of 10; total par 128; 5 to 38 positions reachable within par moves per level |
 | Build size | same | `dist/` 157,826 bytes, limit 1,572,864 (1.5 MB) |
 | No external URL in the build | same | none, apart from the tradition card's cited sources and the repository link |
 | English and Malay strings | same | 85 keys in each file, same keys |
@@ -187,8 +187,9 @@ Node 22.23.5, pnpm 12.9.1, Vite 8.3.6, TypeScript 6.0.3, Vitest 5.1.0, Playwrigh
 
 ### AI disclosure
 
-Jam AI disclosure: most of the game was made with AI, in code, art and text, with human-made audio (see `CREDITS.md`). The
-game uses no AI at runtime and sends nothing over the network.
+Jam AI disclosure: **Almost everything - predominantly AI-generated**. AI wrote the code, the art (drawn in code), the
+levels, the text and the code that generates the music loop and the rooster. The sound effects are human-made CC0
+recordings by Kenney (see `CREDITS.md`). The game uses no AI at runtime and sends nothing over the network.
 
 ## The tradition and sources
 
