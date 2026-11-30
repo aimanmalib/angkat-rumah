@@ -31,6 +31,8 @@ interface Syarat {
   penyelesaianMaks?: number;
   /** Exactly this many valid move directions from the start. */
   arahMula?: number;
+  /** Minimum states the solver reaches within par depth (v1.1.0 buffalo levels: a real search space, not a corridor). */
+  keadaanMin?: number;
 }
 
 /** PRD §4.6: concept, solver gate and time of day per level. J5 (v1.0.1) lightened levels 8 to 10 from 0.75, 0.88 and 1
@@ -42,10 +44,11 @@ const SYARAT: Record<number, Syarat> = {
   4: { konsep: 'pusing', masa_hari: 0.3, par: [1, 12], perlu: ['pusing'] },
   5: { konsep: 'air', masa_hari: 0.45, par: [1, 14], perlu: ['titi'] },
   6: { konsep: 'gabung', masa_hari: 0.55, par: [10, 18], perlu: ['lantaiAtasRendah', 'pusing'] },
-  7: { konsep: 'air', masa_hari: 0.65, par: [12, 22] },
-  8: { konsep: 'straddle', masa_hari: 0.72, par: [14, 26], penyelesaianMaks: 3 },
-  9: { konsep: 'pusing', masa_hari: 0.75, par: [16, 30] },
-  10: { konsep: 'gabung', masa_hari: 0.78, par: [24, 40] },
+  // v1.1.0 (D-53): levels 7 to 10 rebuilt around the sleeping buffalo; the owner opened PRD D15 for this one mechanic.
+  7: { konsep: 'kerbau', masa_hari: 0.65, par: [9, 16], perlu: ['tolak'], penyelesaianMaks: 2 },
+  8: { konsep: 'kerbau', masa_hari: 0.72, par: [16, 30], perlu: ['tolak', 'lantaiAtasRendah'], penyelesaianMaks: 3, keadaanMin: 300 },
+  9: { konsep: 'kerbau', masa_hari: 0.75, par: [16, 32], perlu: ['tolak', 'pusing'], penyelesaianMaks: 3, keadaanMin: 300 },
+  10: { konsep: 'gabung', masa_hari: 0.78, par: [22, 40], perlu: ['tolak', 'pusing', 'lantaiAtasRendah', 'titi'], penyelesaianMaks: 3, keadaanMin: 300 },
 };
 
 describe('levels/ folder', () => {
@@ -102,9 +105,12 @@ describe.each(levels)('level $id ($nama_kunci)', (level) => {
     for (const peraturan of s.perlu ?? []) expect(r.bolehTanpa[peraturan], `perlu ${peraturan}`).toBe(false);
     if (s.penyelesaianMaks !== undefined) expect(r.bilanganPar).toBeLessThanOrEqual(s.penyelesaianMaks);
     if (s.arahMula !== undefined) expect(r.arahSahMula).toHaveLength(s.arahMula);
+    if (s.keadaanMin !== undefined) expect(r.keadaanDicapai).toBeGreaterThanOrEqual(s.keadaanMin);
   });
 
-  it('never strands the player more than 3 steps from a par path', () => {
-    expect(r.jarakKembaliMaks).toBeLessThanOrEqual(3);
+  it('never strands the player more than 3 steps from a par path (buffalo levels: Undo is the way back)', () => {
+    // A push cannot be walked back, so on buffalo levels the way back is unlimited Undo and Restart (D-53).
+    if (r.bilanganKerbau > 0) expect(Number.isNaN(r.jarakKembaliMaks)).toBe(true);
+    else expect(r.jarakKembaliMaks).toBeLessThanOrEqual(3);
   });
 });

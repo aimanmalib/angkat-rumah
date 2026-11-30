@@ -307,71 +307,95 @@ export function lukisKerbau(k: Konteks, px: number, py: number): void {
   const { g, s, cfg } = k;
   const w = cfg.seni.isyarat;
   const nafas = 1 + 0.025 * ayun(k, 2600);
-  const cx = px + s * 0.54;
+  const cx = px + s * 0.56;
   const cy = py + s * 0.55;
-  bayang(k, cx + 2, cy + s * 0.07, s * 0.42, s * 0.25, 0.34);
-  g.fillStyle = teduh(w.kerbau, 0.3);
-  for (const [fx, fy] of [[-0.2, 0.2], [0.17, 0.21], [-0.15, -0.19], [0.2, -0.18]] as const) {
+  bayang(k, cx + 2, cy + s * 0.08, s * 0.42, s * 0.26, 0.36);
+  // Legs folded under the body, a thin tail with a tuft.
+  g.fillStyle = teduh(w.kerbau, 0.35);
+  for (const [fx, fy] of [[-0.2, 0.21], [0.17, 0.22], [-0.15, -0.2], [0.2, -0.19]] as const) {
     g.beginPath();
-    g.ellipse(cx + s * fx, cy + s * fy, s * 0.075, s * 0.05, 0, 0, Math.PI * 2);
+    g.ellipse(cx + s * fx, cy + s * fy, s * 0.08, s * 0.05, 0, 0, Math.PI * 2);
     g.fill();
   }
-  g.strokeStyle = teduh(w.kerbau, 0.2);
+  g.strokeStyle = teduh(w.kerbau, 0.25);
   g.lineWidth = Math.max(1, s * 0.03);
   g.lineCap = 'round';
   g.beginPath();
-  g.moveTo(cx + s * 0.32, cy);
-  g.quadraticCurveTo(cx + s * 0.44, cy + s * 0.05, cx + s * 0.41, cy + s * 0.17);
+  g.moveTo(cx + s * 0.33, cy);
+  g.quadraticCurveTo(cx + s * 0.45, cy + s * 0.05, cx + s * 0.42, cy + s * 0.18);
   g.stroke();
+  g.fillStyle = teduh(w.kerbau, 0.3);
+  bulat(g, cx + s * 0.42, cy + s * 0.19, s * 0.03);
+  // Body with a light rim along the back, so the dark hide reads on dusk grass.
+  g.fillStyle = teduh(w.kerbau, -0.35);
+  g.beginPath();
+  g.ellipse(cx, cy - s * 0.012, s * 0.355 * nafas, s * 0.245 * nafas, 0, 0, Math.PI * 2);
+  g.fill();
   g.fillStyle = w.kerbau;
   g.beginPath();
-  g.ellipse(cx, cy, s * 0.34 * nafas, s * 0.23 * nafas, 0, 0, Math.PI * 2);
+  g.ellipse(cx, cy, s * 0.345 * nafas, s * 0.235 * nafas, 0, 0, Math.PI * 2);
   g.fill();
-  g.fillStyle = alfa(teduh(w.kerbau, -0.28), 0.75);
+  g.fillStyle = alfa(teduh(w.kerbau, -0.3), 0.7);
   g.beginPath();
-  g.ellipse(cx + s * 0.03, cy - s * 0.07, s * 0.23, s * 0.06, 0, 0, Math.PI * 2);
+  g.ellipse(cx + s * 0.03, cy - s * 0.08, s * 0.22, s * 0.055, 0, 0, Math.PI * 2);
   g.fill();
-  const hx = cx - s * 0.33;
-  const hy = cy - s * 0.02;
-  g.strokeStyle = w.tanduk;
-  g.lineWidth = Math.max(1.5, s * 0.055);
-  for (const sisi of [-1, 1]) {
-    g.beginPath();
-    g.moveTo(hx + s * 0.02, hy + sisi * s * 0.06);
-    g.quadraticCurveTo(hx + s * 0.02, hy + sisi * s * 0.21, hx + s * 0.17, hy + sisi * s * 0.2);
-    g.stroke();
-  }
-  g.fillStyle = teduh(w.kerbau, 0.12);
-  g.beginPath();
-  g.ellipse(hx, hy, s * 0.12, s * 0.1, 0, 0, Math.PI * 2);
-  g.fill();
-  g.fillStyle = teduh(w.kerbau, -0.3);
-  g.beginPath();
-  g.ellipse(hx - s * 0.09, hy, s * 0.055, s * 0.065, 0, 0, Math.PI * 2);
-  g.fill();
+  // Head to the left: skull, pale muzzle, ears out to the sides, closed eyes.
+  const hx = cx - s * 0.34;
+  const hy = cy - s * 0.01;
   g.fillStyle = teduh(w.kerbau, 0.15);
   for (const sisi of [-1, 1]) {
     g.beginPath();
-    g.ellipse(hx + s * 0.05, hy + sisi * s * 0.11, s * 0.05, s * 0.025, sisi * 0.6, 0, Math.PI * 2);
+    g.ellipse(hx + s * 0.07, hy + sisi * s * 0.13, s * 0.06, s * 0.03, sisi * 0.5, 0, Math.PI * 2);
     g.fill();
   }
-  g.strokeStyle = alfa(teduh(w.kerbau, 0.6), 0.85);
+  g.fillStyle = teduh(w.kerbau, 0.08);
+  g.beginPath();
+  g.ellipse(hx, hy, s * 0.13, s * 0.11, 0, 0, Math.PI * 2);
+  g.fill();
+  g.fillStyle = teduh(w.kerbau, -0.38);
+  g.beginPath();
+  g.ellipse(hx - s * 0.1, hy, s * 0.06, s * 0.075, 0, 0, Math.PI * 2);
+  g.fill();
+  g.fillStyle = teduh(w.kerbau, 0.5);
+  bulat(g, hx - s * 0.125, hy - s * 0.025, s * 0.012);
+  bulat(g, hx - s * 0.125, hy + s * 0.025, s * 0.012);
+  g.strokeStyle = alfa(teduh(w.kerbau, 0.65), 0.9);
   g.lineWidth = Math.max(1, s * 0.018);
   for (const sisi of [-1, 1]) {
     g.beginPath();
-    g.arc(hx - s * 0.005, hy + sisi * s * 0.045, s * 0.024, 0.25, Math.PI - 0.25);
+    g.arc(hx - s * 0.01, hy + sisi * s * 0.05, s * 0.025, 0.25, Math.PI - 0.25);
+    g.stroke();
+  }
+  // The buffalo's mark: wide crescent horns, sweeping out from the crown and back over the shoulders, darker tips.
+  g.lineCap = 'round';
+  for (const sisi of [-1, 1]) {
+    const mx = hx + s * 0.06;
+    const my = hy + sisi * s * 0.05;
+    const tx = hx + s * 0.22;
+    const ty = hy + sisi * s * 0.27;
+    g.strokeStyle = w.tanduk;
+    g.lineWidth = Math.max(2, s * 0.075);
+    g.beginPath();
+    g.moveTo(mx, my);
+    g.quadraticCurveTo(hx - s * 0.02, hy + sisi * s * 0.3, tx, ty);
+    g.stroke();
+    g.strokeStyle = teduh(w.tanduk, 0.35);
+    g.lineWidth = Math.max(1.5, s * 0.05);
+    g.beginPath();
+    g.moveTo(hx + s * 0.13, hy + sisi * s * 0.28);
+    g.lineTo(tx, ty);
     g.stroke();
   }
   // Two "z"s rising from the head (static with reduced motion).
-  g.strokeStyle = alfa(w.pratonton, 0.85);
-  g.lineWidth = Math.max(1, s * 0.022);
+  g.strokeStyle = alfa(w.pratonton, 0.9);
+  g.lineWidth = Math.max(1, s * 0.024);
   g.lineJoin = 'round';
   const naik = k.gerak ? (k.t / 2200) % 1 : 0.35;
-  for (const [i, uk] of [[0, 0.07], [1, 0.05]] as const) {
+  for (const [i, uk] of [[0, 0.08], [1, 0.06]] as const) {
     const u = (naik + i * 0.5) % 1;
-    const zx = hx + s * (0.05 + 0.12 * i) + s * 0.04 * u;
-    const zy = hy - s * (0.2 + 0.18 * u);
-    g.globalAlpha = 1 - u * 0.8;
+    const zx = hx + s * (0.1 + 0.12 * i) + s * 0.05 * u;
+    const zy = hy - s * (0.34 + 0.16 * u);
+    g.globalAlpha = 1 - u * 0.75;
     g.beginPath();
     g.moveTo(zx, zy);
     g.lineTo(zx + s * uk, zy);

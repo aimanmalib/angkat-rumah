@@ -3,11 +3,11 @@
   "nama_kunci": "level.9.nama",
   "baris": [
     "PP~~~~~~PTPP",
-    "P~S.~~~~..~P",
+    "P~S........P",
     "P..........P",
-    "P..........P",
-    "P~..HHPP..~~",
-    "PPPPHHTP..~~",
+    "P....K.....P",
+    "P~..HHP....~",
+    "PPPPHHTK...~",
     "PG.........P",
     "P..........P",
     "PPPP~~~~..PP"
@@ -23,6 +23,6 @@
     "orientasi": "mendatar"
   },
   "par": 19,
-  "konsep": "pusing",
+  "konsep": "kerbau",
   "masa_hari": 0.75
 }

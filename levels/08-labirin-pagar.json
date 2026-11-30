@@ -5,11 +5,11 @@
     "HHfTffPffTHH",
     "f......S...f",
     "f..........f",
-    "P.ff.Tff.fTP",
+    "P.ffKTff..TP",
     "f..........f",
-    "f..f..fG...f",
+    "f....K.G...f",
     "f..f..f....f",
-    "f..........f",
+    "f......P...f",
     "HHffTfPfTfHH"
   ],
   "mula": {
@@ -22,7 +22,7 @@
     "y": 5,
     "orientasi": "mendatar"
   },
-  "par": 18,
-  "konsep": "straddle",
+  "par": 28,
+  "konsep": "kerbau",
   "masa_hari": 0.72
 }

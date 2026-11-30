@@ -3,13 +3,13 @@
   "nama_kunci": "level.7.nama",
   "baris": [
     "PPTPPPHHPPTP",
-    "PS...TPHHPPP",
+    "PSb..TPHHPPP",
     "P....PPPPPTP",
     "P.~~.~~..~~P",
     "P.........PP",
     "P.G.......PP",
-    "P~~~~~~==~~P",
-    "P........PPP",
+    "P~~~.~~==~~P",
+    "P..K...c.PPP",
     "P........PPP"
   ],
   "mula": {
@@ -22,7 +22,7 @@
     "y": 5,
     "orientasi": "menegak"
   },
-  "par": 16,
-  "konsep": "air",
+  "par": 12,
+  "konsep": "kerbau",
   "masa_hari": 0.65
 }

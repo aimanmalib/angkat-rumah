@@ -42,7 +42,11 @@ function main(argv: string[]): number {
   for (const fail of senaraiFailLevel()) {
     const level = muat(fail);
     const r = laporLevel(level, CONFIG.penyelesai.had_keadaan);
-    const jarak = Number.isFinite(r.jarakKembaliMaks) ? String(r.jarakKembaliMaks) : 'tak terhingga';
+    const jarak = r.bilanganKerbau
+      ? 'tidak berkenaan (tolakan kerbau tidak boleh diundur dengan gerak; Undo)'
+      : Number.isFinite(r.jarakKembaliMaks)
+        ? String(r.jarakKembaliMaks)
+        : 'tak terhingga';
     const baris = [
       `par ${r.par ?? 'TIADA'} (fail: ${level.par})`,
       `penyelesaian par ${r.bilanganPar}`,
@@ -51,6 +55,7 @@ function main(argv: string[]): number {
       `tanpa lantai-atas-rendah ${ya(r.bolehTanpa.lantaiAtasRendah)}`,
       `tanpa pusing ${ya(r.bolehTanpa.pusing)}`,
       `tanpa titi ${ya(r.bolehTanpa.titi)}`,
+      ...(r.bilanganKerbau ? [`kerbau ${r.bilanganKerbau}`, `tanpa tolak ${ya(r.bolehTanpa.tolak)}`] : []),
       `jarak kembali maks ${jarak}`,
     ];
     console.log(`${fail}: ${baris.join(', ')}`);
