@@ -125,7 +125,7 @@ export interface ConfigGame {
   juice: ConfigJuice;
   lantai_alpha: number;
   lampu_mulai: number;
-  /** `sudut_bingkai_px` (v1.3.3): space kept below the action buttons when the game runs in a frame. itch draws its
+  /** `sudut_bingkai_px` (v1.3.4): space kept below the action buttons when the game runs in a frame. itch draws its
    *  fullscreen button (30 × 30, 8 px in) over the embed's bottom-right corner, where the restart button sat; 0 = none. */
   sentuhan: { swipe_min_px: number; sasaran_min_px: number; jarak_min_px: number; sudut_bingkai_px: number };
   had_dist_bait: number;

@@ -47,7 +47,7 @@ for (const b of BINGKAI) {
   });
 }
 
-// v1.3.3: itch draws its fullscreen button (30 × 30, 8 px from the edges; measured on the draft page) over the bottom-right
+// v1.3.4: itch draws its fullscreen button (30 × 30, 8 px from the edges; measured on the draft page) over the bottom-right
 // corner of the 960 × 540 embed, where the restart button sat, so a click on restart went fullscreen. In a frame the action
 // buttons now keep that corner clear; at the top level (Pages) they stay where they were.
 const SUDUT_ITCH = 38;

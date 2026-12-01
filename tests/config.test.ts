@@ -21,7 +21,7 @@ describe('semakConfig', () => {
     expect(semakConfig(rosak).join()).toMatch(/palet\.pagi\.air/);
   });
 
-  it('needs a frame corner of zero or more pixels (v1.3.3)', () => {
+  it('needs a frame corner of zero or more pixels (v1.3.4)', () => {
     for (const nilai of [undefined, -1, Number.NaN, '40']) {
       const rosak = structuredClone(configFail) as { sentuhan: { sudut_bingkai_px?: unknown } };
       rosak.sentuhan.sudut_bingkai_px = nilai;
