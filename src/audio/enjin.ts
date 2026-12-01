@@ -261,6 +261,7 @@ export class EnjinAudio {
   /** Call from a user gesture: creates the context the first time and resumes it whenever the browser paused it. */
   buka(): void {
     if (!this.ctx) {
+      this.mintaSesi();
       try {
         this.ctx = new AudioContext();
       } catch {
@@ -269,6 +270,24 @@ export class EnjinAudio {
       this.pasang(this.ctx);
     }
     if (this.ctx.state !== 'running') void this.ctx.resume().catch(() => undefined);
+  }
+
+  /**
+   * v1.3.7 (2 Dec 2026): Safari on iOS puts Web Audio in an "ambient" audio session, which the ring/silent switch mutes,
+   * so a phone on silent heard nothing while a video on the same phone would play. Where the browser has the Audio
+   * Session API (`navigator.audioSession`), ask for the session type in config (`audio.sesi`, "playback" = like a video)
+   * before the first AudioContext. Browsers without the API are untouched. Not testable on the build server: its WebKit
+   * has no Audio Session API, so only the unit test with a stand-in session checks the order.
+   */
+  private mintaSesi(): void {
+    const sesi = this.cfg.sesi;
+    if (sesi === 'auto') return;
+    try {
+      const n = globalThis.navigator as (Navigator & { audioSession?: { type: string } }) | undefined;
+      if (n?.audioSession && n.audioSession.type !== sesi) n.audioSession.type = sesi;
+    } catch {
+      // A browser that refuses the type keeps its own session; the game still plays.
+    }
   }
 
   private pasang(ctx: AudioContext): void {

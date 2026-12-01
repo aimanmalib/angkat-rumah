@@ -30,4 +30,19 @@ describe('config audio (PRD §4.5, H7)', () => {
     e.audio.volum_muzik = 2;
     expect(semakConfig(e).join()).toMatch(/volum_muzik/);
   });
+
+  it('v1.3.7: the audio session is one of auto, ambient or playback', () => {
+    expect(cfg.audio.sesi).toBe('playback');
+    for (const ok of ['auto', 'ambient', 'playback'] as const) {
+      const a = salin();
+      a.audio.sesi = ok;
+      expect(semakConfig(a)).toEqual([]);
+    }
+    const b = salin();
+    (b.audio as { sesi: unknown }).sesi = 'media';
+    expect(semakConfig(b).join()).toMatch(/audio\.sesi/);
+    const c = salin();
+    delete (c.audio as { sesi?: unknown }).sesi;
+    expect(semakConfig(c).join()).toMatch(/audio\.sesi/);
+  });
 });

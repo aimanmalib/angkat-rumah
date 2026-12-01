@@ -229,3 +229,71 @@ describe('ambience wiring in the audio engine (v1.3.1)', () => {
     expect(() => e.setMasaHari(1)).not.toThrow();
   });
 });
+
+describe('audio session on iOS (v1.3.7)', () => {
+  // A stand-in for Safari's navigator.audioSession; records the type and whether a context existed when it was set.
+  class SesiPalsu {
+    private jenis = 'auto';
+    ditetapkanSebelumKonteks: boolean | null = null;
+    get type(): string {
+      return this.jenis;
+    }
+    set type(v: string) {
+      this.ditetapkanSebelumKonteks = KonteksPalsu.terakhir === null;
+      this.jenis = v;
+    }
+  }
+  beforeEach(() => {
+    vi.stubGlobal('AudioContext', KonteksPalsu);
+    vi.stubGlobal('OfflineAudioContext', LuarTalian);
+  });
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    KonteksPalsu.terakhir = null;
+  });
+
+  it('asks for the config session type before the first AudioContext, where the browser has the API', async () => {
+    expect(cfg.audio.sesi).toBe('playback');
+    const sesi = new SesiPalsu();
+    vi.stubGlobal('navigator', { audioSession: sesi });
+    const e = new EnjinAudio(cfg.audio, async () => new ArrayBuffer(0));
+    e.buka();
+    await tunggu();
+    expect(sesi.type).toBe('playback');
+    expect(sesi.ditetapkanSebelumKonteks).toBe(true);
+    expect(KonteksPalsu.terakhir).not.toBeNull();
+  });
+
+  it('creates the context as before in a browser without the API, and leaves the session alone on "auto"', async () => {
+    vi.stubGlobal('navigator', {});
+    const e = new EnjinAudio(cfg.audio, async () => new ArrayBuffer(0));
+    expect(() => e.buka()).not.toThrow();
+    await tunggu();
+    expect(KonteksPalsu.terakhir).not.toBeNull();
+    KonteksPalsu.terakhir = null;
+    const sesi = new SesiPalsu();
+    vi.stubGlobal('navigator', { audioSession: sesi });
+    const auto = new EnjinAudio({ ...cfg.audio, sesi: 'auto' }, async () => new ArrayBuffer(0));
+    auto.buka();
+    await tunggu();
+    expect(sesi.type).toBe('auto');
+    expect(sesi.ditetapkanSebelumKonteks).toBeNull();
+  });
+
+  it('still opens the context when the browser refuses the session type', async () => {
+    vi.stubGlobal('navigator', {
+      audioSession: {
+        get type(): string {
+          return 'auto';
+        },
+        set type(_v: string) {
+          throw new Error('NotSupportedError');
+        },
+      },
+    });
+    const e = new EnjinAudio(cfg.audio, async () => new ArrayBuffer(0));
+    expect(() => e.buka()).not.toThrow();
+    await tunggu();
+    expect(KonteksPalsu.terakhir).not.toBeNull();
+  });
+});

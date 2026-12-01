@@ -131,6 +131,7 @@
   },
   "audio": {
     "laluan": "./audio/",
+    "sesi": "playback",
     "volum_sfx": 0.42,
     "volum_muzik": 0.9,
     "sfx": {

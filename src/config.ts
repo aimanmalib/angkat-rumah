@@ -115,7 +115,14 @@ export interface ConfigAudio {
   kompang_ketuk_ms: number[];
   muzik: ConfigMuzik;
   suasana: ConfigSuasana;
+  /** v1.3.7: the Audio Session type the engine asks for before its first AudioContext, where the browser has the API
+   *  (Safari). iOS puts Web Audio in an "ambient" session that the ring/silent switch mutes; "playback" plays like a video.
+   *  "auto" leaves the browser's choice. */
+  sesi: SesiAudio;
 }
+
+export const SESI_AUDIO = ['auto', 'ambient', 'playback'] as const;
+export type SesiAudio = (typeof SESI_AUDIO)[number];
 
 export interface ConfigGame {
   versi: number;
@@ -320,6 +327,7 @@ function semakAudio(a: Partial<ConfigAudio> | undefined): string[] {
   if (!Array.isArray(a.kompang_ketuk_ms) || a.kompang_ketuk_ms.length === 0 || !a.kompang_ketuk_ms.every((x) => typeof x === 'number' && x >= 0)) {
     salah.push('audio.kompang_ketuk_ms mesti senarai ms');
   }
+  if (!(SESI_AUDIO as readonly unknown[]).includes(a.sesi)) salah.push(`audio.sesi mesti ${SESI_AUDIO.join(' | ')}`);
   return [...salah, ...semakMuzik(a.muzik), ...semakSuasana(a.suasana)];
 }
 
