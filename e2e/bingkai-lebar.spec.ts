@@ -46,3 +46,29 @@ for (const b of BINGKAI) {
     await ctx.close();
   });
 }
+
+// v1.3.3: with the pad hidden, a mouse-only player still moves the house by dragging on the board (the level 1 hint says
+// so). The press brings the pad and resizes the board mid-drag; the move must still count.
+test('J1: a mouse drag on the board moves the house in the itch frame', async ({ browser, baseURL }) => {
+  const ctx = await browser.newContext({ viewport: { width: 960, height: 540 }, baseURL });
+  const page = await ctx.newPage();
+  test.skip(await page.evaluate(() => matchMedia('(pointer: coarse)').matches), 'touch profile: covered by the swipe tests');
+  await page.goto('./');
+  await expect(page.locator('#b-main')).not.toBeEmpty();
+  await page.locator('#b-main').click();
+  await page.locator('[data-perintah="mainLevel:0"]').click();
+  await expect(page.locator('#dpad')).toBeHidden();
+  const mula = await page.locator('#hud-langkah').textContent();
+  const k = (await page.locator('#kanvas').boundingBox())!;
+  const x = k.x + k.width / 2;
+  const y = k.y + k.height / 2;
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x + 60, y, { steps: 4 });
+  await page.mouse.move(x + 120, y, { steps: 4 });
+  await page.mouse.up();
+  await expect(page.locator('#dpad')).toBeVisible();
+  await expect(page.locator('#hud-langkah')).not.toHaveText(mula!);
+  await expect(page.locator('#hud-langkah')).toContainText('1');
+  await ctx.close();
+});

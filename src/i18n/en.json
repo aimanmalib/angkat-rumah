@@ -5,7 +5,7 @@
   "app.memuat": "Loading",
   "app.ralat_muat": "The game could not load. Please reload the page.",
   "app.kanvas_label": "Game board",
-  "petunjuk.l1": "Arrow keys move the house",
+  "petunjuk.l1": "Arrow keys move the house, or drag on the board",
   "petunjuk.l1.sentuh": "Swipe or use the pad to move the house",
   "petunjuk.l2": "Low fences pass under the floor, not under the legs",
   "petunjuk.l4": "Q and E to rotate",
