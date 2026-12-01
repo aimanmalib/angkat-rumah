@@ -5,6 +5,23 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.3.7] - 2026-12-01
+
+The game plays the same as in v1.3.6. This version asks for sound that plays on an iPhone set to silent.
+
+### Fixed
+
+- Safari on iOS puts Web Audio in an "ambient" audio session, which the ring/silent switch mutes, so a phone on silent
+  heard no music, footsteps, rooster or buffalo, while a video on the same phone would play. Before it creates its audio
+  context, the game now asks for a "playback" session through Safari's Audio Session API, where the browser has it.
+  Browsers without the API are untouched. The build server's WebKit has no Audio Session API, so this is checked by a unit
+  test with a stand-in session, not on an iPhone.
+
+### Changed
+
+- The session type is `audio.sesi` in `config/game.json` (`auto`, `ambient` or `playback`), which the config check
+  validates.
+
 ## [1.3.6] - 2026-12-01
 
 The game plays the same as in v1.3.5. This version gives the browser build's page an icon and a link preview.
@@ -231,7 +248,8 @@ The first frozen build, made from 7 to 20 November 2026.
 - `pnpm zip`: the itch.io zip built from a git tag in a clean export, with the same sha256 every time; `pnpm zip:semak`
   serves it from a nested subfolder and plays it in WebKit and Chromium.
 
-[Unreleased]: https://github.com/aimanmalib/angkat-rumah/compare/v1.3.6...HEAD
+[Unreleased]: https://github.com/aimanmalib/angkat-rumah/compare/v1.3.7...HEAD
+[1.3.7]: https://github.com/aimanmalib/angkat-rumah/compare/v1.3.6...v1.3.7
 [1.3.6]: https://github.com/aimanmalib/angkat-rumah/compare/v1.3.5...v1.3.6
 [1.3.5]: https://github.com/aimanmalib/angkat-rumah/compare/v1.3.4...v1.3.5
 [1.3.4]: https://github.com/aimanmalib/angkat-rumah/compare/v1.3.3...v1.3.4
