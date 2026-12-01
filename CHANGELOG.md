@@ -5,6 +5,26 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.3.6] - 2026-12-01
+
+The game plays the same as in v1.3.5. This version gives the browser build's page an icon and a link preview.
+
+### Added
+
+- The page shows the game's logo, a stilt house carried on a pole, as its icon in the browser tab. It is written into the
+  page as a small SVG, so the zip still holds no image files and the browser asks for no icon file.
+- A link to the browser build now shows a preview card when it is shared: the title scene in the morning with the game's
+  name, and a one-line description (Open Graph and Twitter tags). The card is a 1,200 × 630 JPEG that `pnpm shots` makes
+  from the game's own drawing, under 300 KB so that chat apps show it, served from this tag in the repository rather than
+  from the zip.
+
+### Changed
+
+- The page address and the preview image are a new `laman` block in `config/game.json`, which the config check validates,
+  and the preview texts are in the language files. The build gate allows exactly these two addresses in `dist/` and checks
+  that the built page carries the icon and the preview tags.
+- The GIF in both READMEs is centred under the header.
+
 ## [1.3.5] - 2026-12-01
 
 A fourth independent review, of the changes in v1.3.3 and v1.3.4, found no blocker and no high-severity issue. The fixes
@@ -211,7 +231,8 @@ The first frozen build, made from 7 to 20 November 2026.
 - `pnpm zip`: the itch.io zip built from a git tag in a clean export, with the same sha256 every time; `pnpm zip:semak`
   serves it from a nested subfolder and plays it in WebKit and Chromium.
 
-[Unreleased]: https://github.com/aimanmalib/angkat-rumah/compare/v1.3.5...HEAD
+[Unreleased]: https://github.com/aimanmalib/angkat-rumah/compare/v1.3.6...HEAD
+[1.3.6]: https://github.com/aimanmalib/angkat-rumah/compare/v1.3.5...v1.3.6
 [1.3.5]: https://github.com/aimanmalib/angkat-rumah/compare/v1.3.4...v1.3.5
 [1.3.4]: https://github.com/aimanmalib/angkat-rumah/compare/v1.3.3...v1.3.4
 [1.3.3]: https://github.com/aimanmalib/angkat-rumah/compare/v1.3.2...v1.3.3
