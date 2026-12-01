@@ -11,8 +11,10 @@ All notable changes to this project are documented here. The format follows
 
 - A kampung ambience, generated in code like the music: sparrows and the soft coo of a zebra dove (*burung merbuk*) in
   the morning, crickets at dusk. It follows the time of day of the scene, fading from one to the other over about a
-  second, and sits well under the music (birds -37.7 LUFS, crickets -41.0 LUFS, music -22.9 LUFS). Mute silences it with
-  everything else; config `audio.suasana` sets its volume, and 0 turns it off.
+  second, and sits well under the music (birds -37.9 LUFS, crickets -40.3 LUFS, music -22.9 LUFS), balanced left and right
+  within 1 dB. Its 16 s loop runs against the 19.2 s music, so the two only line up every 96 s. Mute silences it with
+  everything else; config `audio.suasana` sets its volume, and 0 turns it off. An independent review found no blocker;
+  each cricket is now one oscillator, so the ambience is built in about 10 ms instead of up to 60 ms.
 
 ## [1.3.0] - 2026-12-01
 
