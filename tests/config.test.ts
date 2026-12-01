@@ -31,6 +31,20 @@ describe('semakConfig', () => {
     kosong.sentuhan.sudut_bingkai_px = 0;
     expect(semakConfig(kosong)).toEqual([]);
   });
+
+  it('caps the frame corner at two buttons and needs a gap between controls (v1.3.5)', () => {
+    const sentuhan = (ubah: Record<string, unknown>): string[] => {
+      const c = structuredClone(configFail) as { sentuhan: Record<string, unknown> };
+      Object.assign(c.sentuhan, ubah);
+      return semakConfig(c);
+    };
+    // sasaran_min_px is 44, so the cap is 88.
+    expect(sentuhan({ sudut_bingkai_px: 88 })).toEqual([]);
+    expect(sentuhan({ sudut_bingkai_px: 89 }).join()).toMatch(/sentuhan/);
+    expect(sentuhan({ sudut_bingkai_px: 400 }).join()).toMatch(/sentuhan/);
+    expect(sentuhan({ sudut_bingkai_px: Number.POSITIVE_INFINITY }).join()).toMatch(/sentuhan/);
+    for (const jarak of [undefined, 0, -8, '8']) expect(sentuhan({ jarak_min_px: jarak }).join()).toMatch(/sentuhan/);
+  });
 });
 
 describe('semakConfig refusal time and art values', () => {

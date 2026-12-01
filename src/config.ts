@@ -125,8 +125,9 @@ export interface ConfigGame {
   juice: ConfigJuice;
   lantai_alpha: number;
   lampu_mulai: number;
-  /** `sudut_bingkai_px` (v1.3.4): space kept below the action buttons when the game runs in a frame. itch draws its
-   *  fullscreen button (30 × 30, 8 px in) over the embed's bottom-right corner, where the restart button sat; 0 = none. */
+  /** `sudut_bingkai_px` (v1.3.4): space kept below the action buttons when the game runs in a frame, in the wide-frame
+   *  layout (v1.3.5). itch draws its fullscreen button (30 × 30, 8 px in) over the embed's bottom-right corner, where the
+   *  restart button sat; 0 = none, at most twice `sasaran_min_px`. */
   sentuhan: { swipe_min_px: number; sasaran_min_px: number; jarak_min_px: number; sudut_bingkai_px: number };
   had_dist_bait: number;
   palet: { pagi: Palet; senja: Palet };
@@ -321,8 +322,10 @@ export function semakConfig(d: unknown): string[] {
     !c.sentuhan ||
     !nomborPositif(c.sentuhan.swipe_min_px) ||
     !nomborPositif(c.sentuhan.sasaran_min_px) ||
+    !nomborPositif(c.sentuhan.jarak_min_px) ||
     typeof c.sentuhan.sudut_bingkai_px !== 'number' ||
-    !(c.sentuhan.sudut_bingkai_px >= 0)
+    // v1.3.5: at most two buttons tall, so a typo (400) cannot take the board's height in the wide-frame layout.
+    !(c.sentuhan.sudut_bingkai_px >= 0 && c.sentuhan.sudut_bingkai_px <= 2 * c.sentuhan.sasaran_min_px)
   ) {
     salah.push('sentuhan tidak sah');
   }
