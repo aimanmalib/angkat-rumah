@@ -23,6 +23,10 @@
     "mula_semula": 2
   },
   "semua_level_dibuka": true,
+  "bahagian": [
+    { "dari": 1, "nama_kunci": "bahagian.1" },
+    { "dari": 11, "nama_kunci": "bahagian.2" }
+  ],
   "masa_ms": {
     "gerak": 120,
     "pusing": 180,
