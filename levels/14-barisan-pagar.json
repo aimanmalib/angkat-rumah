@@ -1,0 +1,28 @@
+{
+  "id": 14,
+  "nama_kunci": "level.14.nama",
+  "baris": [
+    "TPPTPPPTPPPT",
+    "P..........P",
+    "P.fff...ff.P",
+    "PS.........P",
+    "P.....ffff.P",
+    "P......G...P",
+    "P.f.KK.....P",
+    "P..........P",
+    "TPPTPPPTPPPT"
+  ],
+  "mula": {
+    "x": 1,
+    "y": 3,
+    "orientasi": "mendatar"
+  },
+  "sasaran": {
+    "x": 7,
+    "y": 5,
+    "orientasi": "mendatar"
+  },
+  "par": 20,
+  "konsep": "kerbau",
+  "masa_hari": 0.15
+}

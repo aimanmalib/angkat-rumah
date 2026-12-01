@@ -52,12 +52,37 @@ const SYARAT: Record<number, Syarat> = {
   // The finale combines every rule rather than widening the search: 283 positions within par since the solver stopped
   // counting states one move past par (v1.2.0, D-54); v1.1.0 reported 314 against the 300 aimed for.
   10: { konsep: 'gabung', masa_hari: 0.78, par: [22, 40], perlu: ['tolak', 'pusing', 'lantaiAtasRendah', 'titi'], penyelesaianMaks: 3, keadaanMin: 250 },
+  // v1.3.0 (D-56): part 2, the second house, levels 11 to 26, morning (0) to dusk (0.78) again. Found by a level search over
+  // hand-drawn sketches; each gate holds the par range, the rules the level must need, the number of shortest solutions and,
+  // on buffalo levels, the positions within par, so a later edit cannot quietly flatten a level.
+  11: { konsep: 'kerbau', masa_hari: 0, par: [14, 23], perlu: ['tolak', 'pusing', 'lantaiAtasRendah', 'titi'], penyelesaianMaks: 2, keadaanMin: 120 },
+  12: { konsep: 'gabung', masa_hari: 0.05, par: [16, 25], perlu: ['pusing', 'lantaiAtasRendah'], penyelesaianMaks: 2 },
+  13: { konsep: 'kerbau', masa_hari: 0.1, par: [15, 24], perlu: ['tolak', 'pusing'], penyelesaianMaks: 2, keadaanMin: 240 },
+  14: { konsep: 'kerbau', masa_hari: 0.15, par: [16, 25], perlu: ['tolak', 'pusing', 'lantaiAtasRendah'], penyelesaianMaks: 2, keadaanMin: 240 },
+  15: { konsep: 'gabung', masa_hari: 0.2, par: [12, 19], perlu: ['pusing', 'lantaiAtasRendah', 'titi'], penyelesaianMaks: 2 },
+  16: { konsep: 'kerbau', masa_hari: 0.25, par: [16, 25], perlu: ['tolak', 'pusing', 'lantaiAtasRendah'], penyelesaianMaks: 2, keadaanMin: 140 },
+  17: { konsep: 'kerbau', masa_hari: 0.3, par: [22, 35], perlu: ['tolak', 'pusing', 'lantaiAtasRendah', 'titi'], penyelesaianMaks: 2, keadaanMin: 1940 },
+  18: { konsep: 'kerbau', masa_hari: 0.35, par: [19, 30], perlu: ['tolak', 'pusing', 'lantaiAtasRendah'], penyelesaianMaks: 2, keadaanMin: 3620 },
+  19: { konsep: 'kerbau', masa_hari: 0.4, par: [17, 28], perlu: ['tolak', 'pusing', 'lantaiAtasRendah'], penyelesaianMaks: 2, keadaanMin: 1050 },
+  20: { konsep: 'gabung', masa_hari: 0.45, par: [14, 23], perlu: ['pusing', 'lantaiAtasRendah', 'titi'], penyelesaianMaks: 2 },
+  21: { konsep: 'kerbau', masa_hari: 0.5, par: [17, 28], perlu: ['tolak', 'pusing', 'lantaiAtasRendah', 'titi'], penyelesaianMaks: 2, keadaanMin: 800 },
+  22: { konsep: 'kerbau', masa_hari: 0.55, par: [22, 35], perlu: ['tolak', 'pusing', 'lantaiAtasRendah'], penyelesaianMaks: 2, keadaanMin: 2100 },
+  23: { konsep: 'kerbau', masa_hari: 0.6, par: [24, 38], perlu: ['tolak', 'pusing', 'lantaiAtasRendah'], penyelesaianMaks: 2, keadaanMin: 3290 },
+  24: { konsep: 'kerbau', masa_hari: 0.65, par: [20, 32], perlu: ['tolak', 'pusing', 'lantaiAtasRendah', 'titi'], penyelesaianMaks: 2, keadaanMin: 1680 },
+  25: { konsep: 'kerbau', masa_hari: 0.72, par: [30, 48], perlu: ['tolak', 'pusing', 'lantaiAtasRendah'], penyelesaianMaks: 2, keadaanMin: 6100 },
+  26: { konsep: 'gabung', masa_hari: 0.78, par: [24, 39], perlu: ['tolak', 'pusing', 'lantaiAtasRendah', 'titi'], penyelesaianMaks: 2, keadaanMin: 970 },
 };
 
+/** v1.3.0: the levels come in two parts (config `bahagian`); part 1 keeps the PRD's 180 par limit (8 to 10 minutes). */
+const BAHAGIAN_1 = 10;
+const PAR_MAKS_BAHAGIAN_1 = 180;
+const PAR_MAKS_SEMUA = 600;
+const LEVEL_MAKS = 26;
+
 describe('levels/ folder', () => {
-  it('has at least L1 to L3 and never more than 10 (PRD §3)', () => {
+  it('has at least L1 to L3 and never more than 26 (PRD §3 said 10; the owner opened part 2 for v1.3.0, D-56)', () => {
     expect(levels.length).toBeGreaterThanOrEqual(3);
-    expect(levels.length).toBeLessThanOrEqual(10);
+    expect(levels.length).toBeLessThanOrEqual(LEVEL_MAKS);
   });
 
   it('ids run 1..n in file order and file names start with the zero-padded id', () => {
@@ -67,9 +92,11 @@ describe('levels/ folder', () => {
     });
   });
 
-  it('total par stays within 180 (PRD §4.6)', () => {
-    const jumlah = [...laporan.values()].reduce((s, r) => s + (r.par ?? 0), 0);
-    expect(jumlah).toBeLessThanOrEqual(180);
+  it('part 1 stays within 180 par (PRD §4.6) and the whole game within 600', () => {
+    const par = (dari: number, hingga: number): number =>
+      [...laporan].filter(([id]) => id >= dari && id <= hingga).reduce((s, [, r]) => s + (r.par ?? 0), 0);
+    expect(par(1, BAHAGIAN_1)).toBeLessThanOrEqual(PAR_MAKS_BAHAGIAN_1);
+    expect(par(1, LEVEL_MAKS)).toBeLessThanOrEqual(PAR_MAKS_SEMUA);
   });
 });
 

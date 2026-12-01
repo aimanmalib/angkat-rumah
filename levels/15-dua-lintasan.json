@@ -1,0 +1,28 @@
+{
+  "id": 15,
+  "nama_kunci": "level.15.nama",
+  "baris": [
+    "PPTPP~~~PPTP",
+    "Pc..b===.G.P",
+    "P....~~~...P",
+    "P....~~~...P",
+    "P....===...P",
+    "P....~~~..bP",
+    "P...S===...P",
+    "P....===...P",
+    "PPTPP~~~PPTP"
+  ],
+  "mula": {
+    "x": 4,
+    "y": 6,
+    "orientasi": "mendatar"
+  },
+  "sasaran": {
+    "x": 9,
+    "y": 1,
+    "orientasi": "menegak"
+  },
+  "par": 15,
+  "konsep": "gabung",
+  "masa_hari": 0.2
+}

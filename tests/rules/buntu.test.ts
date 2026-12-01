@@ -81,8 +81,8 @@ function bina(level: Level): Ruang {
 const RUANG = new Map(LEVELS.map((l) => [l.id, bina(l)]));
 
 describe('fast dead-end search (v1.2.1)', () => {
-  it('covers the four buffalo levels', () => {
-    expect(LEVELS.map((l) => l.id)).toEqual([7, 8, 9, 10]);
+  it('covers every buffalo level of both parts (v1.3.0: all of part 2 but levels 12, 15 and 20)', () => {
+    expect(LEVELS.map((l) => l.id)).toEqual([7, 8, 9, 10, 11, 13, 14, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26]);
   });
 
   it('allows exactly the moves the reference rules allow, on every reachable position', () => {

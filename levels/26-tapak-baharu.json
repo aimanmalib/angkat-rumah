@@ -1,0 +1,28 @@
+{
+  "id": 26,
+  "nama_kunci": "level.26.nama",
+  "baris": [
+    "PPTPPHHPPPTP",
+    "P.....HHS..P",
+    "P..........P",
+    "P~~~==~~~~~P",
+    "P..........P",
+    "P.K.....K..P",
+    "P..GK..bb..P",
+    "Pb.........P",
+    "PPTPPPPPPPTP"
+  ],
+  "mula": {
+    "x": 8,
+    "y": 1,
+    "orientasi": "menegak"
+  },
+  "sasaran": {
+    "x": 3,
+    "y": 6,
+    "orientasi": "mendatar"
+  },
+  "par": 31,
+  "konsep": "gabung",
+  "masa_hari": 0.78
+}

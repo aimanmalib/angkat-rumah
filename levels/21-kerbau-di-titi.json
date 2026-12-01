@@ -1,0 +1,28 @@
+{
+  "id": 21,
+  "nama_kunci": "level.21.nama",
+  "baris": [
+    "PPTPPPPPPPTP",
+    "PS...~~....P",
+    "P....~~..b.P",
+    "P..K.==..G.P",
+    "P....==K...P",
+    "P....~~K...P",
+    "P....~~....P",
+    "P....~~...cP",
+    "PPTPP~~PPPTP"
+  ],
+  "mula": {
+    "x": 1,
+    "y": 1,
+    "orientasi": "menegak"
+  },
+  "sasaran": {
+    "x": 9,
+    "y": 3,
+    "orientasi": "menegak"
+  },
+  "par": 22,
+  "konsep": "kerbau",
+  "masa_hari": 0.5
+}
