@@ -7,7 +7,7 @@
 <p align="center"><b>The whole village lifts a wooden stilt house. You steer it, one tile at a time.</b> · <i>Sekampung mengangkat rumah panggung. Anda memandunya, petak demi petak.</i><br>
 <a href="https://aimanmalib.github.io/angkat-rumah/"><b>&#9654;&#xFE0E; play in the browser, no install</b></a> · <a href="#controls">controls</a> · <a href="#run-it-from-a-clean-clone">run it</a> · <a href="#tests-and-what-was-measured">tests</a> · <a href="CREDITS.md">credits</a> · <a href="CHANGELOG.md">changelog</a> · <a href="README.ms.md">Bahasa Melayu</a> · Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a></p>
 
-![Level 7: the carriers nudge a sleeping water buffalo off the new plot; it wakes with a snort, and the house is set down](docs/media/angkat-rumah.gif)
+<p align="center"><img src="docs/media/angkat-rumah.gif" width="560" height="315" alt="Level 7: the carriers nudge a sleeping water buffalo off the new plot; it wakes with a snort, and the house is set down"></p>
 
 In Malay and Bugis villages, neighbours once moved a whole house by lifting it on poles and carrying it together. Nobody
 owned a crane; a house moved because enough people turned up on the same morning. That picture is the whole game: a

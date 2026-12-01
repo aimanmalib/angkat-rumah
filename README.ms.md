@@ -7,7 +7,7 @@
 <p align="center"><b>Sekampung mengangkat rumah panggung. Anda memandunya, petak demi petak.</b> · <i>The whole village lifts a wooden stilt house. You steer it, one tile at a time.</i><br>
 <a href="https://aimanmalib.github.io/angkat-rumah/"><b>&#9654;&#xFE0E; main dalam pelayar, tanpa pasang</b></a> · <a href="#kawalan">kawalan</a> · <a href="#jalankan-dari-klon-bersih">jalankan</a> · <a href="#ujian-dan-apa-yang-diukur">ujian</a> · <a href="CREDITS.md">kredit</a> · <a href="CHANGELOG.md">changelog</a> · <a href="README.md">English</a> · Dibina di Malaysia oleh <a href="https://aimanmalib.com">Aiman Malib</a></p>
 
-![Level 7: pengusung menolak kerbau tidur keluar dari tapak baharu; ia terjaga sambil mendengus, dan rumah diletakkan](docs/media/angkat-rumah.gif)
+<p align="center"><img src="docs/media/angkat-rumah.gif" width="560" height="315" alt="Level 7: pengusung menolak kerbau tidur keluar dari tapak baharu; ia terjaga sambil mendengus, dan rumah diletakkan"></p>
 
 Di kampung Melayu dan Bugis, jiran tetangga pernah mengalihkan sebuah rumah dengan mengangkatnya beramai-ramai di atas kayu
 usung. Tiada kren; rumah berpindah kerana cukup ramai orang datang pada pagi yang sama. Gambaran itulah seluruh game ini:
