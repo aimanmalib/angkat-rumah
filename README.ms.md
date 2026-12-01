@@ -2,7 +2,7 @@
 
 <h1 align="center">Angkat Rumah</h1>
 
-<p align="center"><a href="https://github.com/aimanmalib/angkat-rumah/actions/workflows/ci.yml"><img src="https://github.com/aimanmalib/angkat-rumah/actions/workflows/ci.yml/badge.svg" alt="CI"></a> <img src="https://img.shields.io/badge/Game%20Off-2026-f0b53c" alt="Game Off 2026"> <img src="https://img.shields.io/badge/tema-Shift-a5652e" alt="Tema: Shift"> <a href="https://aimanmalib.github.io/angkat-rumah/"><img src="https://img.shields.io/badge/main%20dalam-pelayar-3f8f8a" alt="Main dalam pelayar"></a> <img src="https://img.shields.io/badge/tag-v1.3.2-5e4a44" alt="Tag v1.3.2"> <a href="LICENSE"><img src="https://img.shields.io/badge/lesen-MIT-informational" alt="Lesen: MIT"></a></p>
+<p align="center"><a href="https://github.com/aimanmalib/angkat-rumah/actions/workflows/ci.yml"><img src="https://github.com/aimanmalib/angkat-rumah/actions/workflows/ci.yml/badge.svg" alt="CI"></a> <img src="https://img.shields.io/badge/Game%20Off-2026-f0b53c" alt="Game Off 2026"> <img src="https://img.shields.io/badge/tema-Shift-a5652e" alt="Tema: Shift"> <a href="https://aimanmalib.github.io/angkat-rumah/"><img src="https://img.shields.io/badge/main%20dalam-pelayar-3f8f8a" alt="Main dalam pelayar"></a> <img src="https://img.shields.io/badge/tag-v1.3.4-5e4a44" alt="Tag v1.3.4"> <a href="LICENSE"><img src="https://img.shields.io/badge/lesen-MIT-informational" alt="Lesen: MIT"></a></p>
 
 <p align="center"><b>Sekampung mengangkat rumah panggung. Anda memandunya, petak demi petak.</b> · <i>The whole village lifts a wooden stilt house. You steer it, one tile at a time.</i><br>
 <a href="https://aimanmalib.github.io/angkat-rumah/"><b>&#9654;&#xFE0E; main dalam pelayar, tanpa pasang</b></a> · <a href="#kawalan">kawalan</a> · <a href="#jalankan-dari-klon-bersih">jalankan</a> · <a href="#ujian-dan-apa-yang-diukur">ujian</a> · <a href="CREDITS.md">kredit</a> · <a href="CHANGELOG.md">changelog</a> · <a href="README.md">English</a> · Dibina di Malaysia oleh <a href="https://aimanmalib.com">Aiman Malib</a></p>
@@ -31,12 +31,12 @@ Dibina untuk **Game Off 2026**, jam game tahunan GitHub (November 2026), tema "S
 
 ## Main: laluan juri
 
-Main sekarang dalam pelayar di **[aimanmalib.github.io/angkat-rumah](https://aimanmalib.github.io/angkat-rumah/)**: binaan v1.3.2, dibuka daripada zip yang sama
+Main sekarang dalam pelayar di **[aimanmalib.github.io/angkat-rumah](https://aimanmalib.github.io/angkat-rumah/)**: binaan v1.3.4, dibuka daripada zip yang sama
 yang dihantar ke itch.io. Tekan Main dan pilih level (kesemua 26 terbuka; kerbau tidur muncul di level 7 dan rumah kedua di level 11): kekunci
-anak panah atau WASD menggerakkan rumah dan Q serta E memusingkannya; di telefon, leret dan tekan butang pusing. Pautan halaman itch ditambah di sini selepas entri dihantar. Anda juga boleh membinanya sendiri
-dengan dua arahan (di bawah). Binaan keluaran ialah zip 100,909 bait dengan 19
+anak panah atau WASD menggerakkan rumah dan Q serta E memusingkannya; dengan tetikus, seret di papan; di telefon, leret dan tekan butang pusing. Pautan halaman itch ditambah di sini selepas entri dihantar. Anda juga boleh membinanya sendiri
+dengan dua arahan (di bawah). Binaan keluaran ialah zip 101,152 bait dengan 19
 fail, tanpa sebarang permintaan rangkaian, dan berjalan dari mana-mana subfolder pelayan web; zip itu dilampirkan pada
-[keluaran v1.3.2](https://github.com/aimanmalib/angkat-rumah/releases/tag/v1.3.2).
+[keluaran v1.3.4](https://github.com/aimanmalib/angkat-rumah/releases/tag/v1.3.4).
 
 ## Kawalan
 
@@ -132,7 +132,7 @@ pnpm build                      # binaan statik dalam dist/, berjalan dari mana-
 bash scripts/gerbang-ujian.sh   # lint, typecheck, ujian unit, penyelesai, binaan, saiz, tiada URL luar, pariti i18n
 pnpm levels:par                 # penyelesai menulis par ke levels/*.json
 pnpm e2e                        # Playwright: WebKit (iPhone 13) dan Chromium
-pnpm zip v1.3.2                 # zip itch, dibina dari tag dalam eksport bersih (sha256 sama setiap kali)
+pnpm zip v1.3.4                 # zip itch, dibina dari tag dalam eksport bersih (sha256 sama setiap kali)
 pnpm zip:semak                  # membuka zip, melayannya dari subfolder bersarang dan memainkannya dalam dua pelayar
 pnpm shots                      # kulit itch, tangkapan skrin dan GIF dalam docs/media/ (perlukan ffmpeg)
 ```
@@ -152,19 +152,19 @@ Entri Game Off dinilai oleh peserta lain. Di sinilah setiap kategori boleh dinil
 
 ## Ujian dan apa yang diukur
 
-Diukur pada 1 Disember 2026 (UTC) atas kod tag `v1.3.2`; sejak tag itu, hanya dokumentasi berubah.
+Diukur pada 1 Disember 2026 (UTC) atas kod tag `v1.3.4`; sejak tag itu, hanya dokumentasi berubah.
 
 | Semakan | Arahan | Keputusan |
 |---|---|---|
 | Lint dan typecheck | `bash scripts/gerbang-ujian.sh` | bersih |
-| Ujian unit (enjin peraturan, gerbang penyelesai, peraturan lukisan, audio, config, i18n) | sama | 432 ujian dalam 28 fail lulus |
+| Ujian unit (enjin peraturan, gerbang penyelesai, peraturan lukisan, audio, config, i18n) | sama | 433 ujian dalam 28 fail lulus |
 | Setiap level boleh diselesaikan pada par yang ditulis | `pnpm levels:semak` | 26 daripada 26; jumlah par 512 (134 dalam bahagian 1); 5 hingga 7,633 kedudukan boleh dicapai dalam langkah par setiap level, rumah dan kerbau dicari bersama |
-| Saiz binaan | sama | `dist/` 187,009 bait, had 1,572,864 (1.5 MB) |
+| Saiz binaan | sama | `dist/` 187,777 bait, had 1,572,864 (1.5 MB) |
 | Tiada URL luar dalam binaan | sama | tiada, selain sumber yang dipetik kad tradisi dan pautan repo |
-| Teks Inggeris dan Melayu | sama | 113 kunci dalam setiap fail, kunci sama |
-| Hujung ke hujung dalam enjin pelayar sebenar | `pnpm e2e --workers=2` | 34 daripada 34 ujian fungsi lulus terhadap binaan v1.3.2 yang dideploy, dalam WebKit dengan profil iPhone 13 dan Chromium desktop: kesemua 26 level pada par dengan kedua-dua kenduri, bunyi suasana mengikut adegan, pilih level dengan kekunci anak panah, susun atur bingkai lebar dan petunjuk sentuh. 4 ujian prestasi melangkau sendiri pada pelayan yang terlalu sarat (beban 27 hingga 29 semasa larian ini); kali terakhir lulus pada v1.3.1, dengan Chromium 60 fps pada tajuk dan animasi menang dan masa skrip median 1.0 hingga 1.3 ms setiap bingkai. v1.3.2 tidak mengubah kod lukisan |
-| Skrin tajuk pada sambungan perlahan | sebahagian `pnpm e2e` | 1,801 hingga 1,819 ms dalam WebKit (empat larian) dan 1,817 ms dalam Chromium pada Fast 3G, had 2 s, diukur pada v1.3.1 (satu larian WebKit pada pelayan sarat mengambil 2,206 ms); v1.3.2 menambah 340 bait |
-| Zip itch boleh diulang | `pnpm zip v1.3.2` | 100,909 bait, 19 fail, sha256 `5e66cc4aadecee02784b9f663d13b8b595f00dc01ab812ba8f7137da0338a6fe`, cincangan sama pada dua binaan |
+| Teks Inggeris dan Melayu | sama | 115 kunci dalam setiap fail, kunci sama |
+| Hujung ke hujung dalam enjin pelayar sebenar | `pnpm e2e --workers=2` | 37 ujian fungsi lulus terhadap binaan v1.3.4 yang dideploy, dalam WebKit dengan profil iPhone 13 dan Chromium desktop: kesemua 26 level pada par dengan kedua-dua kenduri, bunyi suasana mengikut adegan, pilih level dengan kekunci anak panah, susun atur bingkai lebar dengan dan tanpa pad, seretan tetikus di papan, butang mula semula jauh dari sudut tempat itch melukis butang skrin penuhnya, dan petunjuk sentuh (ujian seretan tetikus melangkau sendiri dalam profil sentuh). 4 ujian prestasi melangkau sendiri pada pelayan yang terlalu sarat (beban 29 hingga 37 semasa larian ini); kali terakhir lulus pada v1.3.3, dengan Chromium 60 fps pada tajuk dan animasi menang dan masa skrip median 1.1 dan 1.4 ms setiap bingkai. v1.3.4 tidak mengubah kod lukisan |
+| Skrin tajuk pada sambungan perlahan | sebahagian `pnpm e2e` | 1,843 ms dalam WebKit dan 1,815 ms dalam Chromium pada Fast 3G, had 2 s, diukur pada v1.3.3 (sebelum itu, pada v1.3.1: 1,801 hingga 1,819 ms dalam WebKit, empat larian); v1.3.4 menambah 81 bait |
+| Zip itch boleh diulang | `pnpm zip v1.3.4` | 101,152 bait, 19 fail, sha256 `2a3c09aabc3bbf7ba487359f9e393b8a0719b5c4a89c48ea0edc65d0ab5c0da8`, cincangan sama pada dua binaan |
 
 ## Had dan nota jujur
 
@@ -190,7 +190,10 @@ Diukur pada 1 Disember 2026 (UTC) atas kod tag `v1.3.2`; sejak tag itu, hanya do
   kendurinya sendiri, atas persetujuan pembuatnya; susun atur dan par level 1 hingga 10 kekal (keputusan D-56), dan semakan bebas ke
   atasnya tidak menemui penyekat (D-57). `v1.3.1` menambah bunyi suasana kampung yang dijana kod, burung pada waktu pagi dan
   cengkerik pada waktu senja, disemak dengan cara yang sama (D-58). `v1.3.2` membawa pembaikan kecil daripada semakan
-  ketiga atas binaan yang dideploy: bunyi bermula bila jari diangkat, dan audio berhenti di tab latar (D-59).
+  ketiga atas binaan yang dideploy: bunyi bermula bila jari diangkat, dan audio berhenti di tab latar (D-59). `v1.3.3`
+  memberi pemain desktop papan yang lebih besar, dengan pad di skrin muncul bila papan ditekan atau disentuh, dan bintang
+  untuk level yang selesai pada par (D-60). `v1.3.4` menjauhkan butang mula semula daripada butang skrin penuh yang itch
+  lukis di atas game terbenam (D-61).
 
 ## Cara AI dipakai
 
