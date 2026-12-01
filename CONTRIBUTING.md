@@ -1,7 +1,7 @@
 # Contributing
 
 Thanks for playing and for helping. Angkat Rumah is a Game Off 2026 entry, so the rules for changes are strict while the
-jam is being rated: no new features after the `v1.0.0` tag. Bug fixes are welcome and are released as `v1.0.x`.
+jam is being rated: no new features after the `v1.3.6` tag. Bug fixes are welcome and are released as `v1.3.x`.
 
 ## Set up
 
@@ -25,7 +25,7 @@ pnpm e2e                        # Playwright: WebKit (iPhone 13) and Chromium
 - Values that may change (colours, timings, thresholds, audio file names) go in `public/config/game.json`, not in code.
 - Art is drawn in code in `src/render/seni/`. No image files, no image generators, no `filter: blur` or `backdrop-filter`.
 - Audio files must be CC0 and listed in `CREDITS.md` with their pack, URL and original file name.
-- The game makes no network requests at runtime: no CDN, no web fonts from elsewhere, no analytics.
+- The game makes no requests to other servers at runtime (it loads only its own files): no CDN, no web fonts from elsewhere, no analytics.
 - Do not bind the Shift key (it opens Sticky Keys on Windows).
 - One topic per pull request; say how you tested it.
 

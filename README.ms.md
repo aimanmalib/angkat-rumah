@@ -2,10 +2,10 @@
 
 <h1 align="center">Angkat Rumah</h1>
 
-<p align="center"><a href="https://github.com/aimanmalib/angkat-rumah/actions/workflows/ci.yml"><img src="https://github.com/aimanmalib/angkat-rumah/actions/workflows/ci.yml/badge.svg" alt="CI"></a> <img src="https://img.shields.io/badge/Game%20Off-2026-f0b53c" alt="Game Off 2026"> <img src="https://img.shields.io/badge/tema-Shift-a5652e" alt="Tema: Shift"> <a href="https://aimanmalib.github.io/angkat-rumah/"><img src="https://img.shields.io/badge/main%20dalam-pelayar-3f8f8a" alt="Main dalam pelayar"></a> <img src="https://img.shields.io/badge/tag-v1.3.5-5e4a44" alt="Tag v1.3.5"> <a href="LICENSE"><img src="https://img.shields.io/badge/lesen-MIT-informational" alt="Lesen: MIT"></a></p>
+<p align="center"><a href="https://github.com/aimanmalib/angkat-rumah/actions/workflows/ci.yml"><img src="https://github.com/aimanmalib/angkat-rumah/actions/workflows/ci.yml/badge.svg" alt="CI"></a> <img src="https://img.shields.io/badge/Game%20Off-2026-f0b53c" alt="Game Off 2026"> <img src="https://img.shields.io/badge/tema-Shift-a5652e" alt="Tema: Shift"> <a href="https://aimanmalib.github.io/angkat-rumah/"><img src="https://img.shields.io/badge/main%20dalam-pelayar-3f8f8a" alt="Main dalam pelayar"></a> <img src="https://img.shields.io/badge/tag-v1.3.6-5e4a44" alt="Tag v1.3.6"> <a href="LICENSE"><img src="https://img.shields.io/badge/lesen-MIT-informational" alt="Lesen: MIT"></a></p>
 
 <p align="center"><b>Sekampung mengangkat rumah panggung. Anda memandunya, petak demi petak.</b> · <i>The whole village lifts a wooden stilt house. You steer it, one tile at a time.</i><br>
-<a href="https://aimanmalib.github.io/angkat-rumah/"><b>&#9654;&#xFE0E; main dalam pelayar, tanpa pasang</b></a> · <a href="#kawalan">kawalan</a> · <a href="#jalankan-dari-klon-bersih">jalankan</a> · <a href="#ujian-dan-apa-yang-diukur">ujian</a> · <a href="CREDITS.md">kredit</a> · <a href="CHANGELOG.md">changelog</a> · <a href="README.md">English</a> · Dibina di Malaysia oleh <a href="https://aimanmalib.com">Aiman Malib</a></p>
+<a href="https://aimanmalib.github.io/angkat-rumah/"><b>&#9654;&#xFE0E; main dalam pelayar, tanpa pasang</b></a> · <a href="https://aimanmalib.itch.io/angkat-rumah"><b>halaman itch.io</b></a> · <a href="https://itch.io/jam/game-off-2026/rate/5486852">entri jam</a> · <a href="#kawalan">kawalan</a> · <a href="#jalankan-dari-klon-bersih">jalankan</a> · <a href="#ujian-dan-apa-yang-diukur">ujian</a> · <a href="CREDITS.md">kredit</a> · <a href="CHANGELOG.md">changelog</a> · <a href="README.md">English</a> · Dibina di Malaysia oleh <a href="https://aimanmalib.com">Aiman Malib</a></p>
 
 <p align="center"><img src="docs/media/angkat-rumah.gif" width="560" height="315" alt="Level 7: pengusung menolak kerbau tidur keluar dari tapak baharu; ia terjaga sambil mendengus, dan rumah diletakkan"></p>
 
@@ -31,12 +31,12 @@ Dibina untuk **Game Off 2026**, jam game tahunan GitHub (November 2026), tema "S
 
 ## Main: laluan juri
 
-Main sekarang dalam pelayar di **[aimanmalib.github.io/angkat-rumah](https://aimanmalib.github.io/angkat-rumah/)**: binaan v1.3.5, dibuka daripada zip yang sama
-yang dihantar ke itch.io. Tekan Main dan pilih level (kesemua 26 terbuka; kerbau tidur muncul di level 7 dan rumah kedua di level 11): kekunci
-anak panah atau WASD menggerakkan rumah dan Q serta E memusingkannya; dengan tetikus, seret di papan; di telefon, leret dan tekan butang pusing. Pautan halaman itch ditambah di sini selepas entri dihantar. Anda juga boleh membinanya sendiri
-dengan dua arahan (di bawah). Binaan keluaran ialah zip 101,172 bait dengan 19
-fail, tanpa sebarang permintaan rangkaian, dan berjalan dari mana-mana subfolder pelayan web; zip itu dilampirkan pada
-[keluaran v1.3.5](https://github.com/aimanmalib/angkat-rumah/releases/tag/v1.3.5).
+Main sekarang dalam pelayar di **[aimanmalib.github.io/angkat-rumah](https://aimanmalib.github.io/angkat-rumah/)**: binaan v1.3.6, dibuka daripada zip yang dilampirkan
+pada keluaran v1.3.6. v1.3.6 menambah ikon halaman dan pratonton pautan kepada v1.3.5; permainannya sama. Tekan Main dan pilih level (kesemua 26 terbuka; kerbau tidur muncul di level 7 dan rumah kedua di level 11): kekunci
+anak panah atau WASD menggerakkan rumah dan Q serta E memusingkannya; dengan tetikus, seret di papan; di telefon, leret dan tekan butang pusing. Di itch.io, halaman game ialah [aimanmalib.itch.io/angkat-rumah](https://aimanmalib.itch.io/angkat-rumah), yang menjalankan binaan v1.3.5, dan [entri Game Off 2026](https://itch.io/jam/game-off-2026/rate/5486852) ialah tempat peserta jam menilainya. Anda juga boleh membinanya sendiri
+dengan dua arahan (di bawah). Binaan keluaran ialah zip 102,357 bait dengan 19
+fail, tanpa permintaan ke pelayan lain (ia memuat failnya sendiri sahaja), dan berjalan dari mana-mana subfolder pelayan web; zip itu dilampirkan pada
+[keluaran v1.3.6](https://github.com/aimanmalib/angkat-rumah/releases/tag/v1.3.6).
 
 ## Kawalan
 
@@ -132,7 +132,7 @@ pnpm build                      # binaan statik dalam dist/, berjalan dari mana-
 bash scripts/gerbang-ujian.sh   # lint, typecheck, ujian unit, penyelesai, binaan, saiz, tiada URL luar, pariti i18n
 pnpm levels:par                 # penyelesai menulis par ke levels/*.json
 pnpm e2e                        # Playwright: WebKit (iPhone 13) dan Chromium
-pnpm zip v1.3.5                 # zip itch, dibina dari tag dalam eksport bersih (sha256 sama setiap kali)
+pnpm zip v1.3.6                 # zip itch, dibina dari tag dalam eksport bersih (sha256 sama setiap kali)
 pnpm zip:semak                  # membuka zip, melayannya dari subfolder bersarang dan memainkannya dalam dua pelayar
 pnpm shots                      # kulit itch, tangkapan skrin dan GIF dalam docs/media/ (perlukan ffmpeg)
 ```
@@ -152,20 +152,21 @@ Entri Game Off dinilai oleh peserta lain. Di sinilah setiap kategori boleh dinil
 
 ## Ujian dan apa yang diukur
 
-Diukur pada 1 Disember 2026 (UTC) atas kod tag `v1.3.5`; sejak tag itu, hanya dokumentasi berubah.
+Diukur pada 1 Disember 2026 (UTC) atas kod tag `v1.3.6`, kecuali baris yang menyebut versi lain. v1.3.6 hanya mengubah
+kepala halaman (ikon dan pratonton pautan) dan semakan config; sejak tag itu, hanya dokumentasi berubah.
 
 | Semakan | Arahan | Keputusan |
 |---|---|---|
 | Lint dan typecheck | `bash scripts/gerbang-ujian.sh` | bersih |
-| Ujian unit (enjin peraturan, gerbang penyelesai, peraturan lukisan, audio, config, i18n) | sama | 434 ujian dalam 28 fail lulus |
+| Ujian unit (enjin peraturan, gerbang penyelesai, peraturan lukisan, audio, config, i18n) | sama | 441 ujian dalam 29 fail lulus |
 | Setiap level boleh diselesaikan pada par yang ditulis | `pnpm levels:semak` | 26 daripada 26; jumlah par 512 (134 dalam bahagian 1); 5 hingga 7,633 kedudukan boleh dicapai dalam langkah par setiap level, rumah dan kerbau dicari bersama |
-| Saiz binaan | sama | `dist/` 187,881 bait, had 1,572,864 (1.5 MB) |
-| Tiada URL luar dalam binaan | sama | tiada, selain sumber yang dipetik kad tradisi dan pautan repo |
-| Teks Inggeris dan Melayu | sama | 115 kunci dalam setiap fail, kunci sama |
+| Saiz binaan | sama | `dist/` 192,506 bait, had 1,572,864 (1.5 MB) |
+| Tiada URL luar dalam binaan | sama | tiada, selain sumber yang dipetik kad tradisi, pautan repo, serta alamat halaman dan imej pratonton dalam kepala halaman |
+| Teks Inggeris dan Melayu | sama | 117 kunci dalam setiap fail, kunci sama |
 | Hujung ke hujung dalam enjin pelayar sebenar | `pnpm e2e --workers=2` | 40 ujian fungsi lulus terhadap binaan v1.3.5 yang dideploy, dalam WebKit dengan profil iPhone 13 dan Chromium desktop: kesemua 26 level pada par dengan kedua-dua kenduri, bunyi suasana mengikut adegan, pilih level dengan kekunci anak panah, susun atur bingkai lebar dengan dan tanpa pad tanpa sebarang kawalan di atas papan, bingkai 16:10, seretan tetikus di papan, klik pada adegan tajuk yang tidak memunculkan pad, butang mula semula jauh dari sudut tempat itch melukis butang skrin penuhnya, dan petunjuk sentuh (ujian seretan tetikus dan klik tajuk melangkau sendiri dalam profil sentuh). 4 ujian prestasi melangkau sendiri bila purata beban hos melebihi 24, seperti ketika ujian itu berjalan (kira-kira 55); kali terakhir lulus pada v1.3.3, dengan Chromium 60 fps pada tajuk dan animasi menang dan masa skrip median 1.1 dan 1.4 ms setiap bingkai. v1.3.4 dan v1.3.5 tidak mengubah kod lukisan |
-| Skrin tajuk pada sambungan perlahan | sebahagian `pnpm e2e` | 1,843 ms dalam WebKit dan 1,815 ms dalam Chromium pada Fast 3G, had 2 s, diukur pada v1.3.3 (sebelum itu, pada v1.3.1: 1,801 hingga 1,819 ms dalam WebKit, empat larian); v1.3.4 dan v1.3.5 menambah 185 bait |
+| Skrin tajuk pada sambungan perlahan | sebahagian `pnpm e2e` | 1,843 ms dalam WebKit dan 1,815 ms dalam Chromium pada Fast 3G, had 2 s, diukur pada v1.3.3 (sebelum itu, pada v1.3.1: 1,801 hingga 1,819 ms dalam WebKit, empat larian); v1.3.4 hingga v1.3.6 menambah 4,998 bait (dist 187,508 → 192,506), kebanyakannya ikon halaman dan tag pratonton pautan v1.3.6 |
 | Enjin pelayar lain | `playwright test` dengan profil `Desktop Firefox` dan `Desktop Safari` Playwright ditambah | 21 ujian larian Chromium desktop, terhadap binaan v1.3.5 yang dideploy dengan tetikus: kesemua 21 lulus dalam WebKit desktop, enjin Safari, dan kesemua 21 dalam Firefox 157. Pelayan ini tiada peranti bunyi, dan di situ Firefox membiarkan setiap AudioContext tergantung, walaupun pada halaman kosong, jadi dua ujian yang memerlukan audio berjalan lulus dalam Firefox di dalam bekas dengan output PulseAudio senyap |
-| Zip itch boleh diulang | `pnpm zip v1.3.5` | 101,172 bait, 19 fail, sha256 `b0927540b7b384e6a01ea6c9bed769ab566cc21ee80f6b9ed2f809d26067e393`, cincangan sama pada dua binaan |
+| Zip itch boleh diulang | `pnpm zip v1.3.6` | 102,357 bait, 19 fail, sha256 `82535b9b6b41c96d18d425da7fec84e9ce5bb3e3865743911213777b46739955`, cincangan sama pada dua binaan (v1.3.5: 101,172 bait, sha256 `b0927540…`) |
 
 ## Had dan nota jujur
 
@@ -196,6 +197,7 @@ Diukur pada 1 Disember 2026 (UTC) atas kod tag `v1.3.5`; sejak tag itu, hanya do
   untuk level yang selesai pada par (D-60). `v1.3.4` menjauhkan butang mula semula daripada butang skrin penuh yang itch
   lukis di atas game terbenam (D-61). `v1.3.5` membawa pembaikan daripada semakan bebas keempat: klik pada adegan tajuk tidak
   lagi memunculkan pad dan papan yang lebih kecil, dan ruang untuk butang itch hanya dipakai dalam susun atur lebar embed (D-62).
+  `v1.3.6` memberi halaman binaan pelayar logo game sebagai ikonnya dan pratonton pautan untuk dikongsi; permainannya sama (D-63).
 
 ## Cara AI dipakai
 

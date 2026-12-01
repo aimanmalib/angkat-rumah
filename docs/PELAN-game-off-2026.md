@@ -26,9 +26,12 @@ semasa runtime, tiada imej AI, tiada lebih 10 level, tiada muat naik itch atau r
 (Pembina: GANTI blok ini setiap potongan; jangan tambah blok bertarikh.)
 
 - **P0 hingga P11 ✅, J1 hingga J9 ✅ (J3 dilangkau, J5 separa; D-48 hingga D-51), PJ1 ✅ (kerbau tidur, D-53), v1.2.x ✅ (D-54, D-55).**
-- **Pakej hantar = tag `v1.3.5` (`8052a2a`), Release v1.3.5 IMMUTABLE, zip 101,172 bait sha256 `b0927540…`** (dua binaan sama, zip:semak
-  14/14) di FILE DROP (`game-off-2026-angkat-rumah-web-v1.3.5.zip`); Pages https://aimanmalib.github.io/angkat-rumah/ = v1.3.5; draf itch
-  memainkan v1.3.5 (upload 20990675; yang lebih lama disorok). v1.3.5 (D-62, red team keempat atas diff v1.3.2..v1.3.4, pemilik «double cek
+- **DIHANTAR 2 Dis 2026 01:05 MYT:** halaman game https://aimanmalib.itch.io/angkat-rumah (Public), entri jam
+  https://itch.io/jam/game-off-2026/rate/5486852. Embed itch = **v1.3.5** (`8052a2a`, upload 20990675, zip 101,172 bait sha256 `b0927540…`).
+- **v1.3.6 (D-63) = tag `119041a`, Release IMMUTABLE, zip 102,357 bait sha256 `82535b9b…`** (dua binaan sama) di FILE DROP
+  (`game-off-2026-angkat-rumah-web-v1.3.6.zip`); Pages https://aimanmalib.github.io/angkat-rumah/ = v1.3.6. Game sama dengan v1.3.5:
+  ikon halaman = logo (data URI SVG) + pratonton pautan (OG/Twitter; kad `docs/media/social-1200x630.jpg` dari `pnpm shots`, dihos raw
+  GitHub dipin tag), nilai config `laman` + i18n `laman.*`; GIF README di tengah. Belum dimuat naik ke itch (pilihan sesi utama). v1.3.5 (D-62, red team keempat atas diff v1.3.2..v1.3.4, pemilik «double cek
   n red team»): klik adegan tajuk tidak lagi memunculkan pad + papan kecil; ruang sudut itch hanya dalam susun atur lebar; had config;
   ujian «tiada kawalan di atas papan» (diuji dalam bingkai itch sebenar). Red team yang sama: Firefox + WebKit desktop (enjin Safari)
   atas Pages buat kali pertama (Firefox: ujian audio dalam bekas PulseAudio, hos tiada peranti bunyi; kit PL-123, PL-124). v1.3.4 (D-61):
@@ -38,8 +41,8 @@ semasa runtime, tiada imej AI, tiada lebih 10 level, tiada muat naik itch atau r
   (26 level tanpa suasana), v1.2.1 (10 level).
 - **Beku kod 2 Dis 01:37 MYT (D-54).** FAQ jam: kemas kini dibenarkan dalam tempoh hantar (hingga 2 Dis 05:37 MYT); selepas undian bermula,
   pembaikan pepijat kritikal sahaja, dengan nota. Release repo ini immutable: versi baharu = tag + release baharu.
-- **Seterusnya P12 (pemilik «go» → sesi set Public + borang jam ikut `docs/HANTAR.md` §3 → pemilik tekan Submit)**, kemudian tertib J9
-  (pautan itch ke README DAHULU, baru `dihantar`) dan P13. Belum: pemilik padam 9 tangkapan lama di draf itch (kedudukan 7–15).
+- **Seterusnya (tertib J9):** pautan itch dalam README + README.ms SIAP (komit docs v1.3.6) → sesi utama `entri.py status … dihantar`
+  + `legasi rekod-terbit` (`docs/AWAM.md` langkah 5) → P13: pemilik menilai ≥ 30 game 2–8 Dis.
 
 ## Peraturan setiap potongan
 

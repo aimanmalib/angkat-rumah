@@ -7,6 +7,10 @@ Label medan borang jam dibaca dari halaman entri awam jam (24 Nov 2026).
 
 - Log masuk itch.io dengan akaun GitHub dan tekan **Join jam** di https://itch.io/jam/game-off-2026 jika belum.
 - Repo `aimanmalib/angkat-rumah` sudah AWAM (30 Nov 2026 UTC = 1 Dis MYT, D-48). Tutup hantar: **Rabu 2 Dis 2026 05:37 MYT** (1 Dis 13:37 PST).
+- **DIHANTAR 2 Dis 2026 01:05 MYT** («Entry submitted to jam», sesi utama selepas «go» pemilik): halaman game
+  https://aimanmalib.itch.io/angkat-rumah (Public) · entri jam https://itch.io/jam/game-off-2026/rate/5486852. Embed itch = v1.3.5
+  (upload 20990675). Pages = v1.3.6 (sama main, tambah ikon halaman + pratonton pautan, D-63); zip v1.3.6 di FILE DROP
+  (`game-off-2026-angkat-rumah-web-v1.3.6.zip`). Jika embed itch ditukar ke v1.3.6: huraian §2 «101,172 byte zip» → 102,357.
 - Zip: `game-off-2026-angkat-rumah-web-v1.3.5.zip` di FILE DROP (dari tag `v1.3.5`, bahagian «Zip» di bawah; SUDAH dimuat naik ke draf itch,
   upload 20990675). Sandaran: `…-v1.3.4.zip` (klik adegan tajuk memunculkan pad dan papan kecil; ruang sudut dalam semua susun atur bingkai), `…-v1.3.3.zip` (butang mula semula masih di bawah butang skrin penuh itch), `…-v1.3.2.zip` (papan kecil + pad sentiasa), `…-v1.3.1.zip` (tanpa pembaikan semakan ketiga), `…-v1.3.0.zip` (26 level tanpa bunyi suasana), `…-v1.2.1.zip` (10 level), `…-v1.2.0.zip` (amaran buntu tidak lengkap), `…-v1.1.0.zip` (kerbau tanpa
   amaran buntu) dan `…-v1.0.1.zip` (tanpa kerbau).
@@ -89,7 +93,7 @@ Jangan tambah "play-tested" atau bilangan pemain melainkan benar (D-46).
 | Medan | Isi |
 |---|---|
 | GitHub repository URL | `https://github.com/aimanmalib/angkat-rumah` |
-| Game description | A turn-based puzzle about a village tradition in Malaysia and Sulawesi: neighbours lift a whole wooden stilt house and carry it to a new plot. You steer the house one tile at a time. The floor passes over low fences and streams, but the carriers need ground under their feet. From level 7 a sleeping water buffalo lies in the way: the carriers can nudge it, the floor cannot pass over it. 26 levels in two parts, all open from the start, keyboard or touch, in English and Malay. Sources on the tradition: https://github.com/aimanmalib/angkat-rumah#the-tradition-and-sources |
+| Game description | A turn-based puzzle about a village tradition in Malaysia and Sulawesi: neighbours lift a whole wooden stilt house and carry it to a new plot. You steer the house one tile at a time. The floor passes over low fences and streams, but the carriers need ground under their feet. From level 7 a sleeping water buffalo lies in the way: the carriers can nudge it, the floor cannot pass over it. 26 levels in two parts, all open from the start, keyboard, mouse or touch, in English and Malay. Sources on the tradition: https://github.com/aimanmalib/angkat-rumah#the-tradition-and-sources |
 | Theme interpreation (ejaan hos) | Shift, taken literally: you shift a house. A whole village lifts it and you move it tile by tile, turning it to fit through the kampung. The title screen says it in one line: shift (verb): to move house. |
 | AI usage (kotak semak) | Code / programming · Art / graphics / animation · Music / sound effects / voice · Writing / dialogue / narrative · Game design / brainstorming · Testing / debugging |
 | Extent of AI usage | **Almost everything - predominantly AI-generated** |
@@ -115,7 +119,11 @@ manusia = idea, kelulusan rupa dari tangkapan skrin, dan kesan bunyi CC0 pihak k
 
 ## Zip
 
-- **v1.3.5 (untuk dihantar):** tag `v1.3.5` = komit `8052a2a` (1 Disember 2026 UTC, Release immutable). `pnpm zip v1.3.5`: 101,172 bait,
+- **v1.3.6 (Pages; game sama dengan v1.3.5, tambah ikon halaman + pratonton pautan, D-63):** tag `v1.3.6` = komit `119041a`
+  (1 Disember 2026 UTC, Release immutable). `pnpm zip v1.3.6`: 102,357 bait, 19 fail, sha256
+  `82535b9b6b41c96d18d425da7fec84e9ce5bb3e3865743911213777b46739955` (sama dua binaan). FILE DROP:
+  `game-off-2026-angkat-rumah-web-v1.3.6.zip`; juga dilampirkan pada Release v1.3.6 di GitHub; Pages = binaan ini. Belum dimuat naik ke itch.
+- **v1.3.5 (DIHANTAR, embed itch):** tag `v1.3.5` = komit `8052a2a` (1 Disember 2026 UTC, Release immutable). `pnpm zip v1.3.5`: 101,172 bait,
   19 fail, sha256 `b0927540b7b384e6a01ea6c9bed769ab566cc21ee80f6b9ed2f809d26067e393`. FILE DROP: `game-off-2026-angkat-rumah-web-v1.3.5.zip`;
   juga dilampirkan pada Release v1.3.5 di GitHub; Pages = binaan ini; draf itch upload 20990675.
 - v1.3.4 (sandaran, klik adegan tajuk memunculkan pad): tag `v1.3.4` = komit `0b8f2c0` (1 Disember 2026 UTC, Release immutable). `pnpm zip v1.3.4`:

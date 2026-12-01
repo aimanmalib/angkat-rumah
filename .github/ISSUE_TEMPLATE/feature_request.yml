@@ -1,5 +1,5 @@
 name: Suggestion
-description: An idea for the game. New features wait until after the jam; the jam build is frozen at v1.0.0.
+description: An idea for the game. New features wait until after the jam; the jam build is frozen at v1.3.6.
 labels: [enhancement]
 body:
   - type: textarea

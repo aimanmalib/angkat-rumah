@@ -52,7 +52,7 @@ The README section "Tests and what was measured" gives the measured results.
 
 ## At runtime
 
-The game uses no AI while it is played. It makes no network requests apart from the tradition card's links to its cited
+The game uses no AI while it is played. It makes no requests to other servers (it loads only its own files), apart from the tradition card's links to its cited
 sources, which open only when the player chooses them. There is no analytics and no account.
 
 ## Jam form
