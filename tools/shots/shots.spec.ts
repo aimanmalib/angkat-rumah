@@ -6,7 +6,7 @@ import { expect, test, type Browser, type Page } from '@playwright/test';
 import { bacaLevel, kunciPar } from '../../e2e/jalan';
 
 /**
- * `pnpm shots` (PRD §8, H8): the itch cover (630×500), five 1280×720 screenshots and a 10 s GIF of level 7 (crossing the streams,
+ * `pnpm shots` (PRD §8, H8): the itch cover (630×500), seven 1280×720 screenshots and a 10 s GIF of level 7 (crossing the streams,
  * nudging the sleeping buffalo off the new plot, winning). Every size, file name, level and timing lives in tools/shots/shots.json. Output goes to docs/media/.
  */
 
@@ -46,9 +46,18 @@ const C = JSON.parse(readFileSync(new URL('./shots.json', import.meta.url), 'utf
     had_bait: number;
     cubaan: Cubaan[];
   };
+  bahagian2: {
+    /** Level select with part 1 finished: the part 2 heading and its first cards in view. */
+    pilih: string;
+    /** A part 2 level, captured partway through its par path. */
+    level: number;
+    langkah: number;
+    fail_level: string;
+  };
 };
 const folder = new URL(`../../${C.folder}/`, import.meta.url).pathname;
 const T = C.tangkapan;
+// The screenshot run plays part 1 (levels 1 to 10), which ends in the first feast (v1.3.0: one feast per part).
 const bilangan = 10;
 
 async function tangkap(page: Page, fail: string, tunggu = T.tunggu_ms): Promise<void> {
@@ -142,6 +151,22 @@ test('tangkapan 1280x720: tajuk, level, menang, kenduri', async ({ browser }) =>
   }
   await expect(page.locator('#lapisan')).toBeVisible();
   await tangkap(page, T.fail.kenduri, T.tunggu_menang_ms);
+  await ctx.close();
+});
+
+test('tangkapan bahagian 2: pilih level dan satu level', async ({ browser }) => {
+  const B = C.bahagian2;
+  const ctx = await konteks(browser, T.lebar, T.tinggi, simpananHingga(bilangan));
+  const page = await ctx.newPage();
+  await bukaTajuk(page);
+  await page.locator('#b-main').click();
+  await expect(page.locator('#pilih')).toBeVisible();
+  await expect(page.locator('.kad-level.semasa')).toHaveAttribute('data-perintah', `mainLevel:${bilangan}`);
+  await tangkap(page, B.pilih);
+  await page.locator(`[data-perintah="mainLevel:${B.level - 1}"]`).click();
+  await expect(page.locator('#hud')).toBeVisible();
+  for (const k of kunciPar(bacaLevel(B.level)).slice(0, B.langkah)) await page.keyboard.press(k);
+  await tangkap(page, B.fail_level);
   await ctx.close();
 });
 
