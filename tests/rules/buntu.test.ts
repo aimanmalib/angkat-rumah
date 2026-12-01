@@ -85,7 +85,8 @@ describe('fast dead-end search (v1.2.1)', () => {
     expect(LEVELS.map((l) => l.id)).toEqual([7, 8, 9, 10, 11, 13, 14, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26]);
   });
 
-  it('allows exactly the moves the reference rules allow, on every reachable position', () => {
+  // v1.3.0 has 17 buffalo levels; checking every reachable position takes about 2 s alone and 5 s on a loaded host.
+  it('allows exactly the moves the reference rules allow, on every reachable position', { timeout: 60_000 }, () => {
     for (const level of LEVELS) {
       const r = RUANG.get(level.id)!;
       for (const [k, s] of r.keadaan) {

@@ -148,7 +148,9 @@ export function mulaPermainan(cfg: ConfigGame, levels: readonly Level[], bahasaM
     if (aliran.skrin === 'pilih') {
       const semasa = pasangKad($('#pilih-kad'), senaraiKad(aliran, bahasa), hantar);
       semasa?.focus({ preventScroll: true });
-      // v1.3.0: 26 cards scroll inside the select; bring the current one into view without moving the page.
+      // v1.3.0: 26 cards scroll inside the select; bring the current one into view without moving the page. v1.3.2: start from
+      // the top, so a select reopened after a late level does not keep its old scroll and hide its title and Back button.
+      pilih.scrollTop = 0;
       semasa?.scrollIntoView({ block: 'nearest' });
     }
   }
@@ -294,6 +296,11 @@ export function mulaPermainan(cfg: ConfigGame, levels: readonly Level[], bahasaM
   // Every key press and pointer press is a gesture that may create or resume the AudioContext (WebKit, PRD §4.5).
   window.addEventListener('keydown', () => enjin.buka());
   window.addEventListener('pointerdown', () => enjin.buka(), { passive: true });
+  // v1.3.2 review: for touch, the HTML spec counts the release (pointerup, touchend), not the press, as user activation, and
+  // iOS Safari may refuse to start audio on pointerdown; the release and the click open it as well (buka is idempotent).
+  for (const ev of ['pointerup', 'touchend', 'click'] as const) window.addEventListener(ev, () => enjin.buka(), { passive: true });
+  // A voter who opens the next entry in another tab should not keep hearing this one: audio pauses while the page is hidden.
+  document.addEventListener('visibilitychange', () => enjin.setLatar(document.hidden));
   window.addEventListener('keydown', (e) => {
     const p = perintahKekunci(e);
     if (!p) return;

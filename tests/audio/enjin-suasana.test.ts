@@ -110,7 +110,15 @@ class KonteksPalsu extends KonteksAsas {
     super();
     KonteksPalsu.terakhir = this;
   }
+  panggilan: string[] = [];
   resume(): Promise<void> {
+    this.panggilan.push('resume');
+    this.state = 'running';
+    return Promise.resolve();
+  }
+  suspend(): Promise<void> {
+    this.panggilan.push('suspend');
+    this.state = 'suspended';
     return Promise.resolve();
   }
   addEventListener(): void {}
@@ -185,6 +193,22 @@ describe('ambience wiring in the audio engine (v1.3.1)', () => {
     // Mute is the master gain, which the ambience bus feeds.
     e.setSenyap(true);
     expect(induk.gain.sasaran.at(-1)).toBe(0);
+  });
+
+  it('pauses all audio while the page is in a background tab and resumes when it comes back (v1.3.2)', async () => {
+    const e = new EnjinAudio(cfg.audio, async () => new ArrayBuffer(0));
+    e.setLatar(true); // before the first gesture: nothing to pause, nothing created
+    expect(KonteksPalsu.terakhir).toBeNull();
+    e.buka();
+    await tunggu();
+    const ctx = KonteksPalsu.terakhir!;
+    ctx.panggilan.length = 0;
+    e.setLatar(true);
+    expect(ctx.panggilan).toEqual(['suspend']);
+    e.setLatar(false);
+    expect(ctx.panggilan).toEqual(['suspend', 'resume']);
+    e.setLatar(false); // already running: no second resume
+    expect(ctx.panggilan).toEqual(['suspend', 'resume']);
   });
 
   it('stays silent and keeps the game going when the offline render fails', async () => {

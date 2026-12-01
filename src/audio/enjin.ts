@@ -331,7 +331,11 @@ export class EnjinAudio {
       [...fail].map(async (f) => {
         try {
           const data = await this.pemuat(this.cfg.laluan + f);
-          const buf = await new Promise<AudioBuffer>((res, rej) => void ctx.decodeAudioData(data, res, rej));
+          // decodeAudioData also returns a promise in current browsers; catch it too, or a failed decode logs an unhandled error.
+          const buf = await new Promise<AudioBuffer>((res, rej) => {
+            const janji = ctx.decodeAudioData(data, res, rej) as Promise<AudioBuffer> | undefined;
+            janji?.catch?.(() => undefined);
+          });
           this.buffer.set(f, buf);
         } catch {
           // A missing or undecodable file only silences that sound; the game goes on.
@@ -351,6 +355,13 @@ export class EnjinAudio {
     } catch {
       // No music is not an error the player needs to see.
     }
+  }
+
+  /** v1.3.2: the page went to a background tab (true) or came back (false): suspend and resume the whole context. */
+  setLatar(tersorok: boolean): void {
+    if (!this.ctx) return;
+    if (tersorok) void this.ctx.suspend().catch(() => undefined);
+    else if (this.ctx.state !== 'running') void this.ctx.resume().catch(() => undefined);
   }
 
   /** Master mute (persisted by the caller, D14). */
