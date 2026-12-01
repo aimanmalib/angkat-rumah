@@ -12,6 +12,9 @@ import { pantauRalat } from './ralat';
 const folder = process.env.AUTOPILOT_BUKTI_DIR ?? 'test-results/level';
 const en = JSON.parse(readFileSync(new URL('../src/i18n/en.json', import.meta.url), 'utf8')) as Record<string, string>;
 const bilangan = readdirSync(new URL('../levels/', import.meta.url)).filter((f) => /^\d\d-.*\.json$/.test(f)).length;
+// v1.3.0: the feast follows the last level of each part (config `bahagian`), then the select opens on the next part.
+const cfg = JSON.parse(readFileSync(new URL('../public/config/game.json', import.meta.url), 'utf8')) as { bahagian: { dari: number }[] };
+const akhirBahagian = new Set([...cfg.bahagian.slice(1).map((b) => b.dari - 1), bilangan]);
 const teks = (kunci: string, nilai: Record<string, number>): string =>
   en[kunci]!.replace(/\{(\w+)\}/g, (_, k: string) => String(nilai[k]));
 
@@ -36,7 +39,8 @@ async function kadMuat(page: Page, bahagianMaks: number): Promise<void> {
 }
 
 test('semua level selesai pada par, kemudian kenduri, kad tradisi dan pilih level penuh', async ({ page }, info) => {
-  test.setTimeout(180_000);
+  // 26 levels since v1.3.0 (10 took 41.7 s on WebKit); the host is shared, so the budget is generous.
+  test.setTimeout(900_000);
   mkdirSync(folder, { recursive: true });
   const { ralat, tangkap } = pantauRalat(page);
   await page.goto('./');
@@ -57,6 +61,20 @@ test('semua level selesai pada par, kemudian kenduri, kad tradisi dan pilih leve
     await expect(page.locator('#lapisan')).toBeVisible();
     await expect(page.locator('#lapisan-teks')).toHaveText(teks('menang.teks', { langkah: level.par, par: level.par }));
     await page.keyboard.press('Enter');
+    if (akhirBahagian.has(id) && id < bilangan) {
+      // End of a part before the last: feast, tradition card, then the select with the next part's first card current.
+      await expect(page.locator('#lapisan-tajuk')).toHaveText(en['kenduri.tajuk']!);
+      await page.keyboard.press('Enter');
+      await expect(page.locator('#lapisan-tajuk')).toHaveText(en['tradisi.tajuk']!);
+      await page.keyboard.press('Enter');
+      await expect(page.locator('#pilih')).toBeVisible();
+      const semasa = page.locator('.kad-level.semasa');
+      await expect(semasa).toHaveAttribute('data-perintah', `mainLevel:${id}`);
+      await expect(semasa).toBeFocused();
+      await expect(semasa).toBeInViewport();
+      await page.keyboard.press('Enter');
+      await expect(page.locator('#hud')).toBeVisible();
+    }
   }
   // Feast over the dusk scene, then the tradition card with its sources, then the level select with every card finished.
   await expect(page.locator('#lapisan')).toBeVisible();

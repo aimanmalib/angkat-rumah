@@ -1,4 +1,4 @@
-import { mkdirSync, readFileSync } from 'node:fs';
+import { mkdirSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { expect, test } from '@playwright/test';
 import { bacaLevel, kunciPar } from './jalan';
@@ -12,6 +12,7 @@ const semuaDibuka = (JSON.parse(readFileSync(new URL('../public/config/game.json
 // a replay keeps the best step count; the level select and the pause menu fit a 320 px screen.
 
 const folder = process.env.AUTOPILOT_BUKTI_DIR ?? 'test-results/langkau';
+const bilangan = readdirSync(new URL('../levels/', import.meta.url)).filter((f) => /^\d\d-.*\.json$/.test(f)).length;
 
 test('Langkau selepas 2 mula semula, kemajuan kekal selepas muat semula', async ({ page }, info) => {
   mkdirSync(folder, { recursive: true });
@@ -20,8 +21,8 @@ test('Langkau selepas 2 mula semula, kemajuan kekal selepas muat semula', async 
   await expect(page.locator('#b-main')).not.toBeEmpty(); // config loaded, handlers attached
   await page.locator('#b-main').click();
   await expect(page.locator('#pilih')).toBeVisible();
-  await expect(page.locator('.kad-level')).toHaveCount(10);
-  await expect(page.locator('.kad-level:disabled')).toHaveCount(semuaDibuka ? 0 : 9);
+  await expect(page.locator('.kad-level')).toHaveCount(bilangan);
+  await expect(page.locator('.kad-level:disabled')).toHaveCount(semuaDibuka ? 0 : bilangan - 1);
   await page.locator('[data-perintah="mainLevel:0"]').click();
   await expect(page.locator('#hud')).toBeVisible();
   const langkau = page.locator('#b-langkau');
@@ -42,7 +43,7 @@ test('Langkau selepas 2 mula semula, kemajuan kekal selepas muat semula', async 
   await page.locator('#b-main').click();
   await expect(page.locator('.kad-level.dilangkau')).toHaveCount(1);
   await expect(page.locator('.kad-level.selesai')).toHaveCount(1);
-  await expect(page.locator('.kad-level:disabled')).toHaveCount(semuaDibuka ? 0 : 7);
+  await expect(page.locator('.kad-level:disabled')).toHaveCount(semuaDibuka ? 0 : bilangan - 3);
   await expect(page.locator('.kad-level.semasa')).toHaveAttribute('data-perintah', 'mainLevel:0');
   await page.waitForTimeout(300);
   await tangkap(join(folder, `p4b-pilih-${info.project.name}.png`));
