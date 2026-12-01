@@ -1,5 +1,4 @@
 import { EnjinAudio } from '../audio/enjin';
-import { masaAdegan } from '../audio/suasana';
 import { bunyiPeralihan } from '../audio/peristiwa';
 import type { ConfigGame } from '../config';
 import { KAMUS, t, tf, type Bahasa } from '../i18n';
@@ -9,7 +8,7 @@ import { lukisKenduri, type Pandang } from '../render/seni/kenduri';
 import { lukisPapan, type Pandangan } from '../render/seni/papan';
 import { lukisTajuk } from '../render/seni/tajuk';
 import type { Level } from '../rules';
-import { bolehLangkau, jalankan, mulaAliran, padamTolakan, type Aliran, type Skrin } from './aliran';
+import { adeganSkrin, bolehLangkau, jalankan, masaAdegan, mulaAliran, padamTolakan, type Aliran, type Skrin } from './aliran';
 import { kunciPetunjukMain, arahSwipe, perintahKekunci, perintahDariData, type Perintah } from './input';
 import { isiLapisan, type ButangKad, type Peranti } from './kad';
 import { kadJiran, pasangKad, senaraiKad } from './pilih';
@@ -80,6 +79,9 @@ export function mulaPermainan(cfg: ConfigGame, levels: readonly Level[], bahasaM
   const enjin = new EnjinAudio(cfg.audio);
   enjin.onKeadaan = (k) => {
     document.documentElement.dataset.audio = k;
+  };
+  enjin.onSuasana = (burung, cengkerik) => {
+    document.documentElement.dataset.suasana = `${burung.toFixed(2)},${cengkerik.toFixed(2)}`;
   };
   enjin.setSenyap(aliran.senyap);
   enjin.setMasaHari(masaAdegan(aliran.skrin, aliran.keadaan.level.masa_hari, cfg.seni));
@@ -172,8 +174,9 @@ export function mulaPermainan(cfg: ConfigGame, levels: readonly Level[], bahasaM
   function lukis(masa = performance.now()): void {
     g!.setTransform(jelma.skala, 0, 0, jelma.skala, jelma.x, jelma.y);
     const gerak = !kurang();
-    if (aliran.skrin === 'tajuk' || aliran.skrin === 'pilih') lukisTajuk(g!, cfg, masa, gerak);
-    else if (aliran.skrin === 'kenduri' || aliran.skrin === 'tradisi') lukisKenduri(g!, cfg, masa, gerak, pandangKenduri());
+    const adegan = adeganSkrin(aliran.skrin);
+    if (adegan === 'tajuk') lukisTajuk(g!, cfg, masa, gerak);
+    else if (adegan === 'kenduri') lukisKenduri(g!, cfg, masa, gerak, pandangKenduri());
     else lukisPapan(g!, cfg, aliran, pandangan, masa, gerak);
   }
 

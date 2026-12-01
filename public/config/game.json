@@ -155,10 +155,11 @@
     },
     "suasana": {
       "volum": 0.5,
-      "saat": 19.2,
+      "saat": 16,
       "benih": 7,
       "pagi_hingga": 0.45,
       "senja_dari": 0.66,
+      "pudar_saat": 0.4,
       "burung": { "jeda_min": 1.6, "jeda_maks": 4.2, "hz_min": 3000, "hz_maks": 4600, "merbuk_hz": 560, "merbuk_jeda": 6 },
       "cengkerik": { "bilangan": 3, "hz": 4300, "rentak_saat": 0.62, "denyut": 3, "denyut_saat": 0.034 }
     }

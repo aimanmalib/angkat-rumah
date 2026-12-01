@@ -1,7 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { semakConfig, type ConfigGame } from '../../src/config';
-import { campurSuasana, masaAdegan, susunBurung, susunCengkerik } from '../../src/audio/suasana';
+import { campurSuasana, susunBurung, susunCengkerik } from '../../src/audio/suasana';
+import { adeganSkrin, masaAdegan } from '../../src/ui/aliran';
 
 // v1.3.1: the kampung ambience is generated in code; these tests pin what the pure module decides.
 const cfg = JSON.parse(readFileSync(new URL('../../public/config/game.json', import.meta.url), 'utf8')) as ConfigGame;
@@ -30,9 +31,19 @@ describe('ambience calls (suasana)', () => {
     for (const x of merbuk) expect(x.hz).toBeLessThan(S.burung.merbuk_hz * 1.1);
   });
 
-  it('crickets: trains of short pulses near the configured pitch, all inside the loop', () => {
+  it('crickets: trains of short pulses near the configured pitch, all inside the loop, spread across the stereo field', () => {
     const c = susunCengkerik(S);
     expect(c).toEqual(susunCengkerik(S));
+    // One group per cricket (rendered as one oscillator each); their places run from left to right (review v1.3.1: all three
+    // once sat on the left, 4.4 dB louder on that side).
+    const pan = [...new Set(c.map((x) => `${x.kumpulan}:${x.pan}`))].map((x) => Number(x.split(':')[1]));
+    expect(pan).toHaveLength(S.cengkerik.bilangan);
+    expect(Math.min(...pan)).toBeLessThan(-0.4);
+    expect(Math.max(...pan)).toBeGreaterThan(0.4);
+    for (let k = 0; k < S.cengkerik.bilangan; k++) {
+      const satu = c.filter((x) => x.kumpulan === k);
+      for (let i = 1; i < satu.length; i++) expect(satu[i]!.mula).toBeGreaterThanOrEqual(satu[i - 1]!.mula + satu[i - 1]!.tempoh);
+    }
     expect(c.length).toBeGreaterThan(S.cengkerik.bilangan * S.cengkerik.denyut * 5);
     for (const x of c) {
       expect(x.jenis).toBe('cengkerik');
@@ -61,12 +72,15 @@ describe('ambience calls (suasana)', () => {
   });
 
   it('the scene behind each screen sets the hour: title and select, feast and tradition card, otherwise the level', () => {
+    expect(['tajuk', 'pilih', 'kenduri', 'tradisi', 'main', 'jeda', 'menang', 'tetapan'].map((x) => adeganSkrin(x as never))).toEqual([
+      'tajuk', 'tajuk', 'kenduri', 'kenduri', 'papan', 'papan', 'papan', 'papan',
+    ]);
     const seni = { masa_hari_tajuk: 0.74, masa_hari_kenduri: 1 };
     expect(masaAdegan('tajuk', 0.1, seni)).toBe(0.74);
     expect(masaAdegan('pilih', 0.1, seni)).toBe(0.74);
     expect(masaAdegan('kenduri', 0.1, seni)).toBe(1);
     expect(masaAdegan('tradisi', 0.1, seni)).toBe(1);
-    for (const skrin of ['main', 'jeda', 'menang', 'tetapan']) expect(masaAdegan(skrin, 0.1, seni)).toBe(0.1);
+    for (const skrin of ['main', 'jeda', 'menang', 'tetapan'] as const) expect(masaAdegan(skrin, 0.1, seni)).toBe(0.1);
   });
 });
 
@@ -81,6 +95,15 @@ describe('semakConfig ambience (v1.3.1)', () => {
     expect(s).toMatch(/pagi_hingga/);
     expect(s).toMatch(/cengkerik/);
     expect(s).toMatch(/suasana\.volum/);
+    // A pulse shorter than its 4 ms attack never closes its envelope (review v1.3.1): refused, as are absurd counts.
+    for (const ubah of [{ denyut_saat: 0.006 }, { bilangan: 40 }, { hz: 20000 }, { denyut: 3, denyut_saat: 0.3, rentak_saat: 0.62 }]) {
+      const r = structuredClone(cfg);
+      Object.assign(r.audio.suasana.cengkerik, ubah);
+      expect(semakConfig(r).join(), JSON.stringify(ubah)).toMatch(/cengkerik tidak sah/);
+    }
+    const tanpaPudar = structuredClone(cfg) as unknown as { audio: { suasana: { pudar_saat?: number } } };
+    delete tanpaPudar.audio.suasana.pudar_saat;
+    expect(semakConfig(tanpaPudar).join()).toMatch(/pudar_saat/);
     const tiada = structuredClone(cfg) as unknown as { audio: { suasana?: unknown } };
     delete tiada.audio.suasana;
     expect(semakConfig(tiada).join()).toMatch(/audio\.suasana tiada/);

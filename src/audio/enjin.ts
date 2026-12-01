@@ -190,23 +190,44 @@ function mainSuasana(ctx: BaseAudioContext, keluar: AudioNode, b: BunyiSuasana):
     osc.start(t);
     osc.stop(t + b.tempoh + 0.02);
     return;
-  } else {
-    // A cricket: one short, bright pulse; trains of them make the chirp.
-    osc.frequency.value = b.hz;
-    kuat.gain.setValueAtTime(0.0001, t);
-    kuat.gain.exponentialRampToValueAtTime(0.2 * b.kuat, t + 0.004);
-    kuat.gain.exponentialRampToValueAtTime(0.0001, t + b.tempoh);
   }
   osc.connect(kuat).connect(pan).connect(keluar);
   osc.start(t);
   osc.stop(t + b.tempoh + 0.02);
 }
 
+/** One cricket (all its pulses, in time order): a single oscillator whose loudness is pulsed, so a field of crickets costs
+ *  three nodes per cricket instead of three per pulse (v1.3.1 review: about 800 nodes took 10 to 60 ms to build in WebKit). */
+function mainCengkerik(ctx: BaseAudioContext, keluar: AudioNode, denyut: readonly BunyiSuasana[], saat: number): void {
+  const pertama = denyut[0];
+  if (!pertama) return;
+  const osc = ctx.createOscillator();
+  const kuat = ctx.createGain();
+  const pan = ctx.createStereoPanner();
+  osc.type = 'sine';
+  osc.frequency.value = pertama.hz;
+  pan.pan.value = pertama.pan;
+  kuat.gain.setValueAtTime(0, 0);
+  for (const b of denyut) {
+    kuat.gain.setValueAtTime(0.0001, b.mula);
+    kuat.gain.exponentialRampToValueAtTime(0.2 * b.kuat, b.mula + 0.004);
+    kuat.gain.exponentialRampToValueAtTime(0.0001, b.mula + b.tempoh);
+    kuat.gain.setValueAtTime(0, b.mula + b.tempoh);
+  }
+  osc.connect(kuat).connect(pan).connect(keluar);
+  osc.start(0);
+  osc.stop(saat);
+}
+
 /** Renders one ambience loop (birds or crickets) once, offline, in stereo. */
 export async function renderSuasana(sampleRate: number, s: ConfigSuasana, jenis: 'burung' | 'cengkerik'): Promise<AudioBuffer> {
   const ctx = new OfflineAudioContext(2, Math.ceil(s.saat * sampleRate), sampleRate);
-  const bunyi = jenis === 'burung' ? susunBurung(s) : susunCengkerik(s);
-  for (const b of bunyi) mainSuasana(ctx, ctx.destination, b);
+  if (jenis === 'burung') for (const b of susunBurung(s)) mainSuasana(ctx, ctx.destination, b);
+  else {
+    const ikut = new Map<number, BunyiSuasana[]>();
+    for (const b of susunCengkerik(s)) ikut.set(b.kumpulan ?? 0, [...(ikut.get(b.kumpulan ?? 0) ?? []), b]);
+    for (const denyut of ikut.values()) mainCengkerik(ctx, ctx.destination, denyut, s.saat);
+  }
   return ctx.startRendering();
 }
 
@@ -218,12 +239,15 @@ export class EnjinAudio {
   /** Ambience (v1.3.1): one gain per loop under a shared bus, faded by `setMasaHari`. */
   private kuatBurung: GainNode | null = null;
   private kuatCengkerik: GainNode | null = null;
-  private masaHari = 0.74;
+  /** The scene's time of day, set by the caller before the first gesture; NaN until then (both layers silent). */
+  private masaHari = Number.NaN;
   private readonly buffer = new Map<string, AudioBuffer>();
   private hingar: AudioBuffer | null = null;
   private senyap = false;
   /** Called with the context state whenever it changes (the DOM layer mirrors it for the e2e check, H7). */
   onKeadaan?: (keadaan: string) => void;
+  /** Called with the ambience mix (birds, crickets) whenever the scene's time of day changes (mirrored for the e2e check). */
+  onSuasana?: (burung: number, cengkerik: number) => void;
 
   constructor(
     private readonly cfg: ConfigAudio,
@@ -260,7 +284,7 @@ export class EnjinAudio {
     const busSuasana = ctx.createGain();
     busSuasana.gain.value = this.cfg.suasana.volum;
     busSuasana.connect(this.induk);
-    const campur = campurSuasana(this.cfg.suasana, this.masaHari);
+    const campur = Number.isFinite(this.masaHari) ? campurSuasana(this.cfg.suasana, this.masaHari) : { burung: 0, cengkerik: 0 };
     this.kuatBurung = ctx.createGain();
     this.kuatBurung.gain.value = campur.burung;
     this.kuatBurung.connect(busSuasana);
@@ -289,14 +313,16 @@ export class EnjinAudio {
     }
   }
 
-  /** The scene's time of day (0 morning .. 1 dusk): birds fade out and crickets in over about a second. */
+  /** The scene's time of day (0 morning .. 1 dusk): birds fade out and crickets in (time constant `pudar_saat`). */
   setMasaHari(m: number): void {
     if (m === this.masaHari) return;
     this.masaHari = m;
-    if (!this.ctx || !this.kuatBurung || !this.kuatCengkerik) return;
     const campur = campurSuasana(this.cfg.suasana, m);
-    this.kuatBurung.gain.setTargetAtTime(campur.burung, this.ctx.currentTime, 0.4);
-    this.kuatCengkerik.gain.setTargetAtTime(campur.cengkerik, this.ctx.currentTime, 0.4);
+    this.onSuasana?.(campur.burung, campur.cengkerik);
+    if (!this.ctx || !this.kuatBurung || !this.kuatCengkerik) return;
+    const pudar = this.cfg.suasana.pudar_saat;
+    this.kuatBurung.gain.setTargetAtTime(campur.burung, this.ctx.currentTime, pudar);
+    this.kuatCengkerik.gain.setTargetAtTime(campur.cengkerik, this.ctx.currentTime, pudar);
   }
 
   private async muatSemua(ctx: AudioContext): Promise<void> {

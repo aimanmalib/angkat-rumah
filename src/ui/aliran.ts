@@ -32,6 +32,20 @@ export interface HadLangkau {
   mula_semula: number;
 }
 
+/** Which scene is drawn behind a screen (v1.3.1): the title scene behind the title and the level select, the feast behind
+ *  the feast and tradition cards, otherwise the board. The renderer and the ambience both read it. */
+export function adeganSkrin(skrin: Skrin): 'tajuk' | 'kenduri' | 'papan' {
+  if (skrin === 'tajuk' || skrin === 'pilih') return 'tajuk';
+  if (skrin === 'kenduri' || skrin === 'tradisi') return 'kenduri';
+  return 'papan';
+}
+
+/** The time of day of that scene: the configured title or feast hour, or the level's own. */
+export function masaAdegan(skrin: Skrin, masaLevel: number, seni: { masa_hari_tajuk: number; masa_hari_kenduri: number }): number {
+  const a = adeganSkrin(skrin);
+  return a === 'tajuk' ? seni.masa_hari_tajuk : a === 'kenduri' ? seni.masa_hari_kenduri : masaLevel;
+}
+
 /** Pure level-flow state. The DOM layer feeds it commands (with its clock) and draws whatever it holds. */
 export interface Aliran {
   levels: readonly Level[];

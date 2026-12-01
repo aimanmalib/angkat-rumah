@@ -88,6 +88,8 @@ export interface ConfigSuasana {
   /** Birds at full volume up to this time of day, crickets at full volume from `senja_dari`; a cross-fade between. */
   pagi_hingga: number;
   senja_dari: number;
+  /** Time constant of the fade when the scene changes, in seconds. */
+  pudar_saat: number;
   burung: { jeda_min: number; jeda_maks: number; hz_min: number; hz_maks: number; merbuk_hz: number; merbuk_jeda: number };
   cengkerik: { bilangan: number; hz: number; rentak_saat: number; denyut: number; denyut_saat: number };
 }
@@ -257,16 +259,23 @@ function semakSuasana(x: Partial<ConfigSuasana> | undefined): string[] {
   const salah: string[] = [];
   if (!pecahan(x.volum)) salah.push('audio.suasana.volum 0..1');
   if (!nomborPositif(x.saat) || x.saat > 30) salah.push('audio.suasana.saat 0..30');
+  if (!nomborPositif(x.pudar_saat) || x.pudar_saat > 5) salah.push('audio.suasana.pudar_saat 0..5');
   if (typeof x.benih !== 'number' || !Number.isInteger(x.benih)) salah.push('audio.suasana.benih mesti integer');
   if (!pecahan(x.pagi_hingga) || !pecahan(x.senja_dari) || x.pagi_hingga! >= x.senja_dari!) salah.push('audio.suasana pagi_hingga < senja_dari, 0..1');
   const b = x.burung;
-  if (!b || !(['jeda_min', 'jeda_maks', 'hz_min', 'hz_maks', 'merbuk_hz', 'merbuk_jeda'] as const).every((k) => nomborPositif(b[k])) || b.jeda_min > b.jeda_maks || b.hz_min > b.hz_maks) {
-    salah.push('audio.suasana.burung tidak sah');
-  }
+  const burungOk =
+    b &&
+    (['jeda_min', 'jeda_maks', 'hz_min', 'hz_maks', 'merbuk_hz', 'merbuk_jeda'] as const).every((k) => nomborPositif(b[k])) &&
+    b.jeda_min >= 0.3 && b.jeda_min <= b.jeda_maks && b.hz_min <= b.hz_maks && b.hz_maks <= 9000 && b.merbuk_hz <= 2000 && b.merbuk_jeda >= 2;
+  if (!burungOk) salah.push('audio.suasana.burung tidak sah');
   const c = x.cengkerik;
-  if (!c || !(['bilangan', 'hz', 'rentak_saat', 'denyut', 'denyut_saat'] as const).every((k) => nomborPositif(c[k])) || !Number.isInteger(c.bilangan) || !Number.isInteger(c.denyut)) {
-    salah.push('audio.suasana.cengkerik tidak sah');
-  }
+  // A pulse must outlast its 4 ms attack (0.55 of `denyut_saat`), or its envelope never closes and every pulse clicks.
+  const cengkerikOk =
+    c &&
+    (['bilangan', 'hz', 'rentak_saat', 'denyut', 'denyut_saat'] as const).every((k) => nomborPositif(c[k])) &&
+    Number.isInteger(c.bilangan) && Number.isInteger(c.denyut) && c.bilangan <= 8 && c.denyut <= 8 && c.hz <= 9000 &&
+    c.denyut_saat * 0.55 > 0.004 && c.denyut * c.denyut_saat < c.rentak_saat;
+  if (!cengkerikOk) salah.push('audio.suasana.cengkerik tidak sah');
   return salah;
 }
 
