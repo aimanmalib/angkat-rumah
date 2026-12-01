@@ -2,7 +2,7 @@
 
 <h1 align="center">Angkat Rumah</h1>
 
-<p align="center"><a href="https://github.com/aimanmalib/angkat-rumah/actions/workflows/ci.yml"><img src="https://github.com/aimanmalib/angkat-rumah/actions/workflows/ci.yml/badge.svg" alt="CI"></a> <img src="https://img.shields.io/badge/Game%20Off-2026-f0b53c" alt="Game Off 2026"> <img src="https://img.shields.io/badge/tema-Shift-a5652e" alt="Tema: Shift"> <a href="https://aimanmalib.github.io/angkat-rumah/"><img src="https://img.shields.io/badge/main%20dalam-pelayar-3f8f8a" alt="Main dalam pelayar"></a> <img src="https://img.shields.io/badge/tag-v1.2.1-5e4a44" alt="Tag v1.2.1"> <a href="LICENSE"><img src="https://img.shields.io/badge/lesen-MIT-informational" alt="Lesen: MIT"></a></p>
+<p align="center"><a href="https://github.com/aimanmalib/angkat-rumah/actions/workflows/ci.yml"><img src="https://github.com/aimanmalib/angkat-rumah/actions/workflows/ci.yml/badge.svg" alt="CI"></a> <img src="https://img.shields.io/badge/Game%20Off-2026-f0b53c" alt="Game Off 2026"> <img src="https://img.shields.io/badge/tema-Shift-a5652e" alt="Tema: Shift"> <a href="https://aimanmalib.github.io/angkat-rumah/"><img src="https://img.shields.io/badge/main%20dalam-pelayar-3f8f8a" alt="Main dalam pelayar"></a> <img src="https://img.shields.io/badge/tag-v1.3.0-5e4a44" alt="Tag v1.3.0"> <a href="LICENSE"><img src="https://img.shields.io/badge/lesen-MIT-informational" alt="Lesen: MIT"></a></p>
 
 <p align="center"><b>Sekampung mengangkat rumah panggung. Anda memandunya, petak demi petak.</b> · <i>The whole village lifts a wooden stilt house. You steer it, one tile at a time.</i><br>
 <a href="https://aimanmalib.github.io/angkat-rumah/"><b>&#9654;&#xFE0E; main dalam pelayar, tanpa pasang</b></a> · <a href="#kawalan">kawalan</a> · <a href="#jalankan-dari-klon-bersih">jalankan</a> · <a href="#ujian-dan-apa-yang-diukur">ujian</a> · <a href="CREDITS.md">kredit</a> · <a href="CHANGELOG.md">changelog</a> · <a href="README.md">English</a> · Dibina di Malaysia oleh <a href="https://aimanmalib.com">Aiman Malib</a></p>
@@ -31,12 +31,12 @@ Dibina untuk **Game Off 2026**, jam game tahunan GitHub (November 2026), tema "S
 
 ## Main: laluan juri
 
-Main sekarang dalam pelayar di **[aimanmalib.github.io/angkat-rumah](https://aimanmalib.github.io/angkat-rumah/)**: binaan v1.2.1, dibuka daripada zip yang sama
+Main sekarang dalam pelayar di **[aimanmalib.github.io/angkat-rumah](https://aimanmalib.github.io/angkat-rumah/)**: binaan v1.3.0, dibuka daripada zip yang sama
 yang dihantar ke itch.io. Tekan Main dan pilih level (kesemua 26 terbuka; kerbau tidur muncul di level 7 dan rumah kedua di level 11): kekunci
 anak panah atau WASD menggerakkan rumah dan Q serta E memusingkannya; di telefon, leret dan tekan butang pusing. Pautan halaman itch ditambah di sini selepas entri dihantar. Anda juga boleh membinanya sendiri
-dengan dua arahan (di bawah). Binaan keluaran ialah zip 96,909 bait dengan 19
+dengan dua arahan (di bawah). Binaan keluaran ialah zip 99,086 bait dengan 19
 fail, tanpa sebarang permintaan rangkaian, dan berjalan dari mana-mana subfolder pelayan web; zip itu dilampirkan pada
-[keluaran v1.2.1](https://github.com/aimanmalib/angkat-rumah/releases/tag/v1.2.1).
+[keluaran v1.3.0](https://github.com/aimanmalib/angkat-rumah/releases/tag/v1.3.0).
 
 ## Kawalan
 
@@ -131,7 +131,7 @@ pnpm build                      # binaan statik dalam dist/, berjalan dari mana-
 bash scripts/gerbang-ujian.sh   # lint, typecheck, ujian unit, penyelesai, binaan, saiz, tiada URL luar, pariti i18n
 pnpm levels:par                 # penyelesai menulis par ke levels/*.json
 pnpm e2e                        # Playwright: WebKit (iPhone 13) dan Chromium
-pnpm zip v1.2.1                 # zip itch, dibina dari tag dalam eksport bersih (sha256 sama setiap kali)
+pnpm zip v1.3.0                 # zip itch, dibina dari tag dalam eksport bersih (sha256 sama setiap kali)
 pnpm zip:semak                  # membuka zip, melayannya dari subfolder bersarang dan memainkannya dalam dua pelayar
 pnpm shots                      # kulit itch, tangkapan skrin dan GIF dalam docs/media/ (perlukan ffmpeg)
 ```
@@ -151,19 +151,19 @@ Entri Game Off dinilai oleh peserta lain. Di sinilah setiap kategori boleh dinil
 
 ## Ujian dan apa yang diukur
 
-Diukur pada 30 November 2026 (UTC) atas kod tag `v1.2.1`; sejak tag itu, hanya dokumentasi berubah.
+Diukur pada 1 Disember 2026 (UTC) atas kod tag `v1.3.0`; sejak tag itu, hanya dokumentasi berubah.
 
 | Semakan | Arahan | Keputusan |
 |---|---|---|
 | Lint dan typecheck | `bash scripts/gerbang-ujian.sh` | bersih |
-| Ujian unit (enjin peraturan, gerbang penyelesai, peraturan lukisan, audio, config, i18n) | sama | 306 ujian dalam 26 fail lulus |
-| Setiap level boleh diselesaikan pada par yang ditulis | `pnpm levels:semak` | 10 daripada 10; jumlah par 134; 5 hingga 1,284 kedudukan boleh dicapai dalam langkah par setiap level, rumah dan kerbau dicari bersama |
-| Saiz binaan | sama | `dist/` 171,799 bait, had 1,572,864 (1.5 MB) |
+| Ujian unit (enjin peraturan, gerbang penyelesai, peraturan lukisan, audio, config, i18n) | sama | 424 ujian dalam 26 fail lulus |
+| Setiap level boleh diselesaikan pada par yang ditulis | `pnpm levels:semak` | 26 daripada 26; jumlah par 512 (134 dalam bahagian 1); 5 hingga 7,633 kedudukan boleh dicapai dalam langkah par setiap level, rumah dan kerbau dicari bersama |
+| Saiz binaan | sama | `dist/` 180,596 bait, had 1,572,864 (1.5 MB) |
 | Tiada URL luar dalam binaan | sama | tiada, selain sumber yang dipetik kad tradisi dan pautan repo |
-| Teks Inggeris dan Melayu | sama | 93 kunci dalam setiap fail, kunci sama |
-| Hujung ke hujung dalam enjin pelayar sebenar | `pnpm e2e --workers=1` | 38 daripada 38 lulus terhadap binaan yang dideploy, dalam WebKit dengan profil iPhone 13 dan Chromium desktop: setiap level pada par, pilih level yang terbuka, susun atur bingkai lebar, petunjuk sentuh, dan bajet bingkai (Chromium kekal 60 fps pada tajuk dan animasi menang, masa skrip median 1.4 ms setiap bingkai) |
-| Skrin tajuk pada sambungan perlahan | sebahagian `pnpm e2e` | 1,791 ms dalam WebKit dan 1,818 ms dalam Chromium pada Fast 3G, had 2 s |
-| Zip itch boleh diulang | `pnpm zip v1.2.1` | 96,909 bait, 19 fail, sha256 `2bdfc71c11e7eb93bd3b8bf43931bbce1c28c12e06f46a1c872e8c20df120fa1`, cincangan sama pada dua binaan |
+| Teks Inggeris dan Melayu | sama | 113 kunci dalam setiap fail, kunci sama |
+| Hujung ke hujung dalam enjin pelayar sebenar | `pnpm e2e --workers=1` | 38 daripada 38 lulus terhadap binaan yang dideploy, dalam WebKit dengan profil iPhone 13 dan Chromium desktop: kesemua 26 level pada par dengan kedua-dua kenduri, pilih level yang terbuka, susun atur bingkai lebar, petunjuk sentuh, dan bajet bingkai (Chromium kekal 60 fps pada tajuk dan animasi menang, masa skrip median 1.1 hingga 1.5 ms setiap bingkai) |
+| Skrin tajuk pada sambungan perlahan | sebahagian `pnpm e2e` | 1,962 ms dalam WebKit dan 1,853 ms dalam Chromium pada Fast 3G, had 2 s |
+| Zip itch boleh diulang | `pnpm zip v1.3.0` | 99,086 bait, 19 fail, sha256 `ffff097ca2561411f9efbbd9ee554669d512ae5f8c64473c56156992594c956f`, cincangan sama pada dua binaan |
 
 ## Had dan nota jujur
 

@@ -2,7 +2,7 @@
 
 <h1 align="center">Angkat Rumah</h1>
 
-<p align="center"><a href="https://github.com/aimanmalib/angkat-rumah/actions/workflows/ci.yml"><img src="https://github.com/aimanmalib/angkat-rumah/actions/workflows/ci.yml/badge.svg" alt="CI"></a> <img src="https://img.shields.io/badge/Game%20Off-2026-f0b53c" alt="Game Off 2026"> <img src="https://img.shields.io/badge/theme-Shift-a5652e" alt="Theme: Shift"> <a href="https://aimanmalib.github.io/angkat-rumah/"><img src="https://img.shields.io/badge/plays%20in-the%20browser-3f8f8a" alt="Plays in the browser"></a> <img src="https://img.shields.io/badge/tag-v1.2.1-5e4a44" alt="Tag v1.2.1"> <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-informational" alt="Licence: MIT"></a></p>
+<p align="center"><a href="https://github.com/aimanmalib/angkat-rumah/actions/workflows/ci.yml"><img src="https://github.com/aimanmalib/angkat-rumah/actions/workflows/ci.yml/badge.svg" alt="CI"></a> <img src="https://img.shields.io/badge/Game%20Off-2026-f0b53c" alt="Game Off 2026"> <img src="https://img.shields.io/badge/theme-Shift-a5652e" alt="Theme: Shift"> <a href="https://aimanmalib.github.io/angkat-rumah/"><img src="https://img.shields.io/badge/plays%20in-the%20browser-3f8f8a" alt="Plays in the browser"></a> <img src="https://img.shields.io/badge/tag-v1.3.0-5e4a44" alt="Tag v1.3.0"> <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-informational" alt="Licence: MIT"></a></p>
 
 <p align="center"><b>The whole village lifts a wooden stilt house. You steer it, one tile at a time.</b> · <i>Sekampung mengangkat rumah panggung. Anda memandunya, petak demi petak.</i><br>
 <a href="https://aimanmalib.github.io/angkat-rumah/"><b>&#9654;&#xFE0E; play in the browser, no install</b></a> · <a href="#controls">controls</a> · <a href="#run-it-from-a-clean-clone">run it</a> · <a href="#tests-and-what-was-measured">tests</a> · <a href="CREDITS.md">credits</a> · <a href="CHANGELOG.md">changelog</a> · <a href="README.ms.md">Bahasa Melayu</a> · Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a></p>
@@ -33,12 +33,12 @@ jam on 7 November 2026; its first commit is `61ffb43` and the history shows the 
 
 ## Play it: judging quick start
 
-Play it now in the browser at **[aimanmalib.github.io/angkat-rumah](https://aimanmalib.github.io/angkat-rumah/)**: the v1.2.1 build, unpacked from the same zip that
+Play it now in the browser at **[aimanmalib.github.io/angkat-rumah](https://aimanmalib.github.io/angkat-rumah/)**: the v1.3.0 build, unpacked from the same zip that
 goes to itch.io. Press Play and pick a level (all 26 are open; the sleeping buffalo arrives at level 7 and the second house at level 11): arrow keys or WASD
 move the house and Q and E turn it; on a phone, swipe and tap the turn buttons. The itch page link is added here once the entry is submitted. You can also build it yourself in two
-commands (below). The release build is a 96,909 byte zip with 19 files
+commands (below). The release build is a 99,086 byte zip with 19 files
 that makes no network requests and runs from any subfolder of a web server; it is attached to the
-[v1.2.1 release](https://github.com/aimanmalib/angkat-rumah/releases/tag/v1.2.1).
+[v1.3.0 release](https://github.com/aimanmalib/angkat-rumah/releases/tag/v1.3.0).
 
 ## Controls
 
@@ -133,7 +133,7 @@ pnpm build                      # static build in dist/, works from any subfolde
 bash scripts/gerbang-ujian.sh   # lint, typecheck, unit tests, solver, build, size, no external URLs, i18n parity
 pnpm levels:par                 # the solver writes par into levels/*.json
 pnpm e2e                        # Playwright: WebKit (iPhone 13) and Chromium
-pnpm zip v1.2.1                 # the itch zip, built from the tag in a clean export (same sha256 every time)
+pnpm zip v1.3.0                 # the itch zip, built from the tag in a clean export (same sha256 every time)
 pnpm zip:semak                  # unpacks the zip, serves it from a nested subfolder and plays it in both browsers
 pnpm shots                      # itch cover, screenshots and the GIF in docs/media/ (needs ffmpeg)
 ```
@@ -153,19 +153,19 @@ Game Off entries are rated by other participants. This is where each category ca
 
 ## Tests and what was measured
 
-Measured on 30 November 2026 (UTC) on the code of the `v1.2.1` tag; since the tag, only documentation has changed.
+Measured on 1 December 2026 (UTC) on the code of the `v1.3.0` tag; since the tag, only documentation has changed.
 
 | Check | Command | Result |
 |---|---|---|
 | Lint and typecheck | `bash scripts/gerbang-ujian.sh` | clean |
-| Unit tests (rules engine, solver gates, render rules, audio, config, i18n) | same | 306 tests in 26 files passed |
-| Every level solvable at its written par | `pnpm levels:semak` | 10 of 10; total par 134; 5 to 1,284 positions reachable within par moves per level, house and buffaloes searched together |
-| Build size | same | `dist/` 171,799 bytes, limit 1,572,864 (1.5 MB) |
+| Unit tests (rules engine, solver gates, render rules, audio, config, i18n) | same | 424 tests in 26 files passed |
+| Every level solvable at its written par | `pnpm levels:semak` | 26 of 26; total par 512 (134 in part 1); 5 to 7,633 positions reachable within par moves per level, house and buffaloes searched together |
+| Build size | same | `dist/` 180,596 bytes, limit 1,572,864 (1.5 MB) |
 | No external URL in the build | same | none, apart from the tradition card's cited sources and the repository link |
-| English and Malay strings | same | 93 keys in each file, same keys |
-| End-to-end in real browser engines | `pnpm e2e --workers=1` | 38 of 38 passed against the deployed build, in WebKit with the iPhone 13 profile and desktop Chromium: every level at par, the open level select, the wide-frame layout, the touch hints, and the frame budget (Chromium held 60 fps on the title and the win, with 1.4 ms median script time per frame) |
-| Title screen on a throttled connection | part of `pnpm e2e` | 1,791 ms in WebKit and 1,818 ms in Chromium on Fast 3G, against a 2 s limit |
-| Itch zip is reproducible | `pnpm zip v1.2.1` | 96,909 bytes, 19 files, sha256 `2bdfc71c11e7eb93bd3b8bf43931bbce1c28c12e06f46a1c872e8c20df120fa1`, the same hash on two builds |
+| English and Malay strings | same | 113 keys in each file, same keys |
+| End-to-end in real browser engines | `pnpm e2e --workers=1` | 38 of 38 passed against the deployed build, in WebKit with the iPhone 13 profile and desktop Chromium: all 26 levels at par with both feasts, the open level select, the wide-frame layout, the touch hints, and the frame budget (Chromium held 60 fps on the title and the win, with 1.1 to 1.5 ms median script time per frame) |
+| Title screen on a throttled connection | part of `pnpm e2e` | 1,962 ms in WebKit and 1,853 ms in Chromium on Fast 3G, against a 2 s limit |
+| Itch zip is reproducible | `pnpm zip v1.3.0` | 99,086 bytes, 19 files, sha256 `ffff097ca2561411f9efbbd9ee554669d512ae5f8c64473c56156992594c956f`, the same hash on two builds |
 
 The end-to-end suite plays every level at par and checks each win card's shift count, then the feast, the tradition card
 and the level select. It also wins level 1 with the on-screen pad, drives touch, pause, mute, language and fullscreen,
@@ -245,7 +245,7 @@ the Philippines. The game's tradition card links these sources:
 | File | What it covers |
 |---|---|
 | [`CREDITS.md`](CREDITS.md) | Font, every sound file with its pack, URL and original name, and what is generated in code |
-| [`CHANGELOG.md`](CHANGELOG.md) | What went into each version, `v1.0.0` to `v1.2.1` |
+| [`CHANGELOG.md`](CHANGELOG.md) | What went into each version, `v1.0.0` to `v1.3.0` |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | Setting up, the test gate, the rules for levels, text and art |
 | [`SECURITY.md`](SECURITY.md) | How to report a security problem privately |
 | [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) | Contributor Covenant 2.0 |
