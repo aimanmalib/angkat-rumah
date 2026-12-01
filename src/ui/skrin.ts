@@ -343,12 +343,16 @@ export function mulaPermainan(cfg: ConfigGame, levels: readonly Level[], bahasaM
     b.addEventListener('click', () => hantar({ jenis: 'bahasa', bahasa: b.dataset.bahasa as Bahasa }));
   }
 
-  // D-pad appears once touch or a mouse is used (PRD §3.3); keyboard-only players never see it.
+  // D-pad appears once touch is used, or when a mouse presses the board (PRD §3.3); keyboard-only players never see it.
+  // v1.3.3: no longer on mere mouse movement or menu clicks, so a desktop player in the 960 × 540 itch frame keeps the large
+  // board (789 × 444 instead of 632 × 355) while playing with the keyboard; `tanpa-dpad` narrows the side columns.
   const tunjukDpad = (): void => {
     dpad.hidden = false;
+    pentas.classList.remove('tanpa-dpad');
     saiz();
   };
   if (window.matchMedia('(pointer: coarse)').matches) dpad.hidden = false;
+  pentas.classList.toggle('tanpa-dpad', dpad.hidden === true);
   let adaInput = false;
   const inputPertama = (e: Event): void => {
     if (adaInput) return;
@@ -360,8 +364,13 @@ export function mulaPermainan(cfg: ConfigGame, levels: readonly Level[], bahasaM
   };
   window.addEventListener('pointerdown', inputPertama, { passive: true, capture: true });
   window.addEventListener('keydown', inputPertama, { passive: true, capture: true });
-  window.addEventListener('pointerdown', () => dpad.hidden && tunjukDpad(), { passive: true });
-  window.addEventListener('pointermove', (e) => e.pointerType === 'mouse' && dpad.hidden && tunjukDpad(), { passive: true });
+  window.addEventListener(
+    'pointerdown',
+    (e) => {
+      if (dpad.hidden && (e.pointerType !== 'mouse' || papan.contains(e.target as Node))) tunjukDpad();
+    },
+    { passive: true },
+  );
 
   // Swipe on the board moves the house.
   let mulaSentuh: { x: number; y: number; id: number } | null = null;

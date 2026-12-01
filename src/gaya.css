@@ -285,6 +285,10 @@ html, body {
   }
   #aksi { grid-template-columns: repeat(2, var(--sasaran)); align-content: end; }
   #dpad { align-content: end; }
+  /* v1.3.3: without the D-pad (keyboard, or a mouse that has not pressed the board) both side columns shrink to one button
+     wide and the action buttons stack, so the board grows from 43 % to 68 % of a 960 × 540 frame. */
+  #pentas.tanpa-dpad { --sisi: var(--sasaran); }
+  #pentas.tanpa-dpad #aksi { grid-template-columns: var(--sasaran); }
 }
 
 /* Very narrow phones (320 px): action buttons in two rows so nothing leaves the screen. */

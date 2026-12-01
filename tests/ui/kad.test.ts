@@ -26,7 +26,12 @@ describe('overlay cards', () => {
 
   it('the win card reports steps and par', () => {
     const a = jalankan(jalankan(mulaAliran(LEVELS), { jenis: 'gerak', arah: 'kanan' }), { jenis: 'gerak', arah: 'kanan' });
-    expect(isiLapisan(a, 'en', cfg.tradisi, 0)!.teks).toBe('2 shifts · par 2');
+    // Two shifts on a par-2 level: at par, so the card says so with a star (v1.3.3).
+    expect(isiLapisan(a, 'en', cfg.tradisi, 0)!.teks).toBe('2 shifts · par 2 · ★ at par');
+    // Over par: right, back left, then right twice (4 shifts on the par-2 level).
+    const lebih = jalankan(jalankan(jalankan(jalankan(mulaAliran(LEVELS), { jenis: 'gerak', arah: 'kanan' }), { jenis: 'gerak', arah: 'kiri' }), { jenis: 'gerak', arah: 'kanan' }), { jenis: 'gerak', arah: 'kanan' });
+    expect(lebih.skrin).toBe('menang');
+    expect(isiLapisan(lebih, 'en', cfg.tradisi, 0)!.teks).toBe('4 shifts · par 2');
   });
 
   it('the win card says the feast comes next on the last level of a part, and "next level" elsewhere (v1.3.0)', () => {
@@ -132,5 +137,8 @@ describe('level select cards', () => {
     expect(kad.map((k) => k.status)).toEqual(['selesai', 'dilangkau']);
     expect(kad[0]!.teks).toBe(ms['pilih.selesai'].replace('{langkah}', '3'));
     expect(kad[1]!.semasa).toBe(true);
+    // At par (level fixtures have par 2): a star (v1.3.3).
+    const par = senaraiKad(mulaAliran(LEVELS, 0, 'pilih', { kemajuan: { selesai: { '1': 2 }, dilangkau: [] } }), 'en');
+    expect(par[0]!.teks).toBe(en['pilih.selesai_par'].replace('{langkah}', '2'));
   });
 });

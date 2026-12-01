@@ -61,7 +61,8 @@ export function isiLapisan(a: Aliran, bahasa: Bahasa, tradisi: ConfigTradisi, ki
       return {
         kelas: 'menang',
         tajuk: t(bahasa, 'menang.tajuk'),
-        teks: tf(bahasa, 'menang.teks', { langkah: keadaan.langkah, par: keadaan.level.par }),
+        // v1.3.3: finishing at par earns a star, shown here and on the level's card.
+        teks: tf(bahasa, keadaan.langkah <= keadaan.level.par ? 'menang.teks_par' : 'menang.teks', { langkah: keadaan.langkah, par: keadaan.level.par }),
         sumber: [],
         // v1.3.0: the last level of a part leads to the feast, and the button says so.
         butang: [[akhirBahagian(a, a.indeks) ? 'menang.kenduri' : 'menang.seterusnya', SAHKAN], ['menang.ulang', MULA_SEMULA], ['menang.pilih', PILIH]],

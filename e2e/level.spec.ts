@@ -59,7 +59,8 @@ test('semua level selesai pada par, kemudian kenduri, kad tradisi dan pilih leve
     }
     for (const k of kunciPar(level)) await page.keyboard.press(k);
     await expect(page.locator('#lapisan')).toBeVisible();
-    await expect(page.locator('#lapisan-teks')).toHaveText(teks('menang.teks', { langkah: level.par, par: level.par }));
+    // Played at par, so the win card carries the star (v1.3.3).
+    await expect(page.locator('#lapisan-teks')).toHaveText(teks('menang.teks_par', { langkah: level.par, par: level.par }));
     await page.keyboard.press('Enter');
     if (akhirBahagian.has(id) && id < bilangan) {
       // End of a part before the last: feast, tradition card, then the select with the next part's first card current.

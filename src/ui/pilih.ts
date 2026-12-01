@@ -34,7 +34,9 @@ export function senaraiKad(a: Aliran, bahasa: Bahasa): KadLevel[] {
     let teks = t(bahasa, 'pilih.terkunci');
     if (sudahSelesai(a.kemajuan, level.id)) {
       status = 'selesai';
-      teks = tf(bahasa, 'pilih.selesai', { langkah: a.kemajuan.selesai[String(level.id)]! });
+      // v1.3.3: a star when the best is at par (or below, which the solver rules out), a goal worth replaying a level for.
+      const terbaik = a.kemajuan.selesai[String(level.id)]!;
+      teks = tf(bahasa, terbaik <= level.par ? 'pilih.selesai_par' : 'pilih.selesai', { langkah: terbaik });
     } else if (sudahDilangkau(a.kemajuan, level.id)) {
       status = 'dilangkau';
       teks = t(bahasa, 'pilih.dilangkau');

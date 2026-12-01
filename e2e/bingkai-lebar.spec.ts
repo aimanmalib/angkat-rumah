@@ -1,13 +1,15 @@
 import { expect, test } from '@playwright/test';
 
 // J1 (v1.0.1): in a wide frame (the itch embed at 960 × 540, any 16:9 fullscreen) the controls move to the sides so the
-// board keeps the frame's height. Measured after a real mouse click on Play, as an itch player starts the game. Each test
-// opens its own desktop-shaped context, so the iPhone project checks the same frames in WebKit with a mouse.
+// board keeps the frame's height. Measured after real mouse clicks on Play and level 1, as an itch player starts the game. Each test
+// opens its own desktop-shaped context; in the iPhone project that context inherits the touch profile (coarse pointer).
 const SISI = 'dpad papan aksi';
+// v1.3.3: the D-pad no longer appears on mouse movement or menu clicks, only when the board is pressed (or on touch), so a
+// keyboard player in the itch frame keeps the large board; pressing the board brings the pad back at the J1 size.
 const BINGKAI = [
-  { lebar: 960, tinggi: 540, sisi: true, minKanvas: 620 },
-  { lebar: 1152, tinggi: 648, sisi: true, minKanvas: 800 },
-  { lebar: 1440, tinggi: 900, sisi: false, minKanvas: 0 }, // 16:10, below 5:3: the v1.0.0 layout
+  { lebar: 960, tinggi: 540, sisi: true, minKanvas: 780, minDenganPad: 620 },
+  { lebar: 1152, tinggi: 648, sisi: true, minKanvas: 970, minDenganPad: 800 },
+  { lebar: 1440, tinggi: 900, sisi: false, minKanvas: 1300, minDenganPad: 1100 }, // 16:10, below 5:3: the v1.0.0 layout
 ];
 
 for (const b of BINGKAI) {
@@ -26,7 +28,18 @@ for (const b of BINGKAI) {
     if (b.sisi) await expect.poll(susun).toContain(SISI);
     else await expect.poll(susun).not.toContain(SISI);
     const lebar = () => page.locator('#kanvas').evaluate((el) => el.getBoundingClientRect().width);
-    await expect.poll(lebar).toBeGreaterThanOrEqual(b.minKanvas);
+    if (await page.evaluate(() => matchMedia('(pointer: coarse)').matches)) {
+      // A touch device (this project's context inherits the iPhone profile): the pad is there from the start, J1 size.
+      await expect(page.locator('#dpad')).toBeVisible();
+      await expect.poll(lebar).toBeGreaterThanOrEqual(b.minDenganPad);
+    } else {
+      await expect.poll(lebar).toBeGreaterThanOrEqual(b.minKanvas);
+      await expect(page.locator('#dpad')).toBeHidden();
+      // A mouse player who presses the board gets the on-screen pad, and the board keeps the J1 size beside it.
+      await page.locator('#papan').click();
+      await expect(page.locator('#dpad')).toBeVisible();
+      await expect.poll(lebar).toBeGreaterThanOrEqual(b.minDenganPad);
+    }
     const h = await page.evaluate(() => ({ s: document.documentElement.scrollWidth, c: document.documentElement.clientWidth }));
     expect(h.s).toBeLessThanOrEqual(h.c);
     expect(ralat).toEqual([]);
