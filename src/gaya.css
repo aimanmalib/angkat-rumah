@@ -117,8 +117,6 @@ html, body {
   grid-template-columns: repeat(4, var(--sasaran));
   justify-content: end;
   align-content: end;
-  /* Set only in a frame (skrin.ts, config sentuhan.sudut_bingkai_px): the host's fullscreen button sits in that corner. */
-  padding-bottom: var(--sudut-bingkai, 0px);
 }
 
 .butang {
@@ -285,7 +283,10 @@ html, body {
     grid-template-rows: auto minmax(0, 1fr) auto;
     grid-template-areas: 'hud hud hud' 'dpad papan aksi' 'dpad petunjuk aksi';
   }
-  #aksi { grid-template-columns: repeat(2, var(--sasaran)); align-content: end; }
+  /* --sudut-bingkai is set only in a frame (skrin.ts, config sentuhan.sudut_bingkai_px): itch draws its fullscreen button over
+     the bottom-right corner of the 960 × 540 embed. v1.3.5: only in this layout, the one that embed uses. itch's own fullscreen
+     shows the frame alone, without that button, so on a 16:10 screen the gap only took 40 px off the board. */
+  #aksi { grid-template-columns: repeat(2, var(--sasaran)); align-content: end; padding-bottom: var(--sudut-bingkai, 0px); }
   #dpad { align-content: end; }
   /* v1.3.3: without the D-pad (keyboard, or a mouse that has not pressed the board) both side columns shrink to one button
      wide and the action buttons stack, so the board grows from 43 % to 68 % of a 960 × 540 frame. */

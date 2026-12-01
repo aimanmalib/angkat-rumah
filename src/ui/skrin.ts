@@ -369,10 +369,14 @@ export function mulaPermainan(cfg: ConfigGame, levels: readonly Level[], bahasaM
   };
   window.addEventListener('pointerdown', inputPertama, { passive: true, capture: true });
   window.addEventListener('keydown', inputPertama, { passive: true, capture: true });
+  // v1.3.5: a mouse press counts only on the board of a level being played. The title, level select and feast scenes are
+  // drawn on the same canvas, and a click there (an itch voter giving the frame focus before Play) brought the pad, and
+  // the smaller board, for the whole session.
   window.addEventListener(
     'pointerdown',
     (e) => {
-      if (dpad.hidden && (e.pointerType !== 'mouse' || papan.contains(e.target as Node))) tunjukDpad();
+      if (!dpad.hidden) return;
+      if (e.pointerType !== 'mouse' || (aliran.skrin === 'main' && papan.contains(e.target as Node))) tunjukDpad();
     },
     { passive: true },
   );
