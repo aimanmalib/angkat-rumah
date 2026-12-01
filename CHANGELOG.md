@@ -5,6 +5,23 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.3.5] - 2026-12-01
+
+A fourth independent review, of the changes in v1.3.3 and v1.3.4, found no blocker and no high-severity issue. The fixes
+below follow from it.
+
+### Fixed
+
+- A click on the title scene no longer brings up the on-screen pad. The title, the level select and the feast are drawn on
+  the same canvas as the board, so a desktop player who clicked the game to give it focus before pressing Play got the
+  pad, and the smaller board, for the whole session: 632 × 355 pixels instead of 789 × 444 in the 960 × 540 itch frame.
+  Only a press on the board of a level being played brings it up now.
+- The space kept clear of itch's fullscreen button now applies only in the wide layout that the 960 × 540 embed uses.
+  itch's own fullscreen shows the game without that button, and on a 16:10 screen the space took 40 pixels of height off
+  the board: 1,266 × 712 instead of 1,337 × 752 at 1440 × 900.
+- The config check limits `sentuhan.sudut_bingkai_px` to twice the button size, and now also checks
+  `sentuhan.jarak_min_px`.
+
 ## [1.3.4] - 2026-12-01
 
 ### Fixed
@@ -194,7 +211,8 @@ The first frozen build, made from 7 to 20 November 2026.
 - `pnpm zip`: the itch.io zip built from a git tag in a clean export, with the same sha256 every time; `pnpm zip:semak`
   serves it from a nested subfolder and plays it in WebKit and Chromium.
 
-[Unreleased]: https://github.com/aimanmalib/angkat-rumah/compare/v1.3.4...HEAD
+[Unreleased]: https://github.com/aimanmalib/angkat-rumah/compare/v1.3.5...HEAD
+[1.3.5]: https://github.com/aimanmalib/angkat-rumah/compare/v1.3.4...v1.3.5
 [1.3.4]: https://github.com/aimanmalib/angkat-rumah/compare/v1.3.3...v1.3.4
 [1.3.3]: https://github.com/aimanmalib/angkat-rumah/compare/v1.3.2...v1.3.3
 [1.3.2]: https://github.com/aimanmalib/angkat-rumah/compare/v1.3.1...v1.3.2
