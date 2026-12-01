@@ -117,6 +117,8 @@ html, body {
   grid-template-columns: repeat(4, var(--sasaran));
   justify-content: end;
   align-content: end;
+  /* Set only in a frame (skrin.ts, config sentuhan.sudut_bingkai_px): the host's fullscreen button sits in that corner. */
+  padding-bottom: var(--sudut-bingkai, 0px);
 }
 
 .butang {

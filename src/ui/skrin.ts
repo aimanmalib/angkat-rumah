@@ -53,6 +53,11 @@ export function mulaPermainan(cfg: ConfigGame, levels: readonly Level[], bahasaM
 
   document.documentElement.style.setProperty('--sasaran', `${cfg.sentuhan.sasaran_min_px}px`);
   document.documentElement.style.setProperty('--jarak', `${cfg.sentuhan.jarak_min_px}px`);
+  // v1.3.3: in a frame (the itch embed), keep the bottom-right corner clear of the action buttons: itch draws its fullscreen
+  // button there, over the restart button, so a click on restart went fullscreen instead. At the top level nothing moves.
+  if (window.self !== window.top) {
+    document.documentElement.style.setProperty('--sudut-bingkai', `${cfg.sentuhan.sudut_bingkai_px}px`);
+  }
 
   const stor = ambilStor();
   const simpanan = bacaSimpanan(stor);

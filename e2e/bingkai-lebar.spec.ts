@@ -47,6 +47,56 @@ for (const b of BINGKAI) {
   });
 }
 
+// v1.3.3: itch draws its fullscreen button (30 × 30, 8 px from the edges; measured on the draft page) over the bottom-right
+// corner of the 960 × 540 embed, where the restart button sat, so a click on restart went fullscreen. In a frame the action
+// buttons now keep that corner clear; at the top level (Pages) they stay where they were.
+const SUDUT_ITCH = 38;
+test('J1: in a 960 × 540 embed the restart button keeps clear of the host fullscreen button', async ({ browser, baseURL }) => {
+  const ctx = await browser.newContext({ viewport: { width: 1100, height: 640 }, baseURL });
+  const page = await ctx.newPage();
+  const ralat: string[] = [];
+  page.on('pageerror', (e) => ralat.push(e.message));
+  // A host page on the game's origin that only holds the frame, as itch's page does.
+  await page.route('**/hos-bingkai.html', (r) =>
+    r.fulfill({
+      contentType: 'text/html',
+      body: `<!doctype html><iframe src="./" width="960" height="540" style="border:0;position:absolute;left:0;top:0"></iframe>`,
+    }),
+  );
+  await page.goto('./hos-bingkai.html');
+  const f = page.frameLocator('iframe');
+  await expect(f.locator('#b-main')).not.toBeEmpty();
+  await f.locator('#b-main').click();
+  await f.locator('[data-perintah="mainLevel:0"]').click();
+  await expect(f.locator('#kanvas')).toBeVisible();
+  const butang = f.locator('[data-perintah="mulaSemula"]');
+  await expect(butang).toBeVisible();
+  // The frame sits at the page's top left, so page coordinates are frame coordinates.
+  const kotak = async () => (await butang.boundingBox())!;
+  const bawah = async () => {
+    const k = await kotak();
+    return k.y + k.height;
+  };
+  await expect.poll(bawah).toBeLessThanOrEqual(540 - SUDUT_ITCH);
+  expect((await kotak()).x + (await kotak()).width).toBeGreaterThan(960 - SUDUT_ITCH); // still the right-hand column
+  // Pressing the board brings the pad on a mouse device; the corner stays clear in that layout too.
+  await f.locator('#papan').click();
+  await expect(f.locator('#dpad')).toBeVisible();
+  await expect.poll(bawah).toBeLessThanOrEqual(540 - SUDUT_ITCH);
+  // At the top level nothing moves: the restart button sits in the corner, within one gap of the bottom.
+  await page.goto('./');
+  await page.setViewportSize({ width: 960, height: 540 });
+  await expect(page.locator('#b-main')).not.toBeEmpty();
+  await page.locator('#b-main').click();
+  await page.locator('[data-perintah="mainLevel:0"]').click();
+  const atas = page.locator('[data-perintah="mulaSemula"]');
+  await expect(atas).toBeVisible();
+  const k = (await atas.boundingBox())!;
+  expect(k.y + k.height).toBeGreaterThan(540 - SUDUT_ITCH);
+  expect(ralat).toEqual([]);
+  await ctx.close();
+});
+
 // v1.3.3: with the pad hidden, a mouse-only player still moves the house by dragging on the board (the level 1 hint says
 // so). The press brings the pad and resizes the board mid-drag; the move must still count.
 test('J1: a mouse drag on the board moves the house in the itch frame', async ({ browser, baseURL }) => {

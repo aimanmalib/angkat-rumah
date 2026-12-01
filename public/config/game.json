@@ -53,7 +53,8 @@
   "sentuhan": {
     "swipe_min_px": 24,
     "sasaran_min_px": 44,
-    "jarak_min_px": 8
+    "jarak_min_px": 8,
+    "sudut_bingkai_px": 40
   },
   "had_dist_bait": 1572864,
   "palet": {

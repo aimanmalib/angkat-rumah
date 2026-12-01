@@ -125,7 +125,9 @@ export interface ConfigGame {
   juice: ConfigJuice;
   lantai_alpha: number;
   lampu_mulai: number;
-  sentuhan: { swipe_min_px: number; sasaran_min_px: number; jarak_min_px: number };
+  /** `sudut_bingkai_px` (v1.3.3): space kept below the action buttons when the game runs in a frame. itch draws its
+   *  fullscreen button (30 × 30, 8 px in) over the embed's bottom-right corner, where the restart button sat; 0 = none. */
+  sentuhan: { swipe_min_px: number; sasaran_min_px: number; jarak_min_px: number; sudut_bingkai_px: number };
   had_dist_bait: number;
   palet: { pagi: Palet; senja: Palet };
   seni: ConfigSeni;
@@ -315,7 +317,13 @@ export function semakConfig(d: unknown): string[] {
     if (!c.masa_ms || !nomborPositif(c.masa_ms[k])) salah.push(`masa_ms.${k} tidak sah`);
   }
   salah.push(...semakJuice(c.juice));
-  if (!c.sentuhan || !nomborPositif(c.sentuhan.swipe_min_px) || !nomborPositif(c.sentuhan.sasaran_min_px)) {
+  if (
+    !c.sentuhan ||
+    !nomborPositif(c.sentuhan.swipe_min_px) ||
+    !nomborPositif(c.sentuhan.sasaran_min_px) ||
+    typeof c.sentuhan.sudut_bingkai_px !== 'number' ||
+    !(c.sentuhan.sudut_bingkai_px >= 0)
+  ) {
     salah.push('sentuhan tidak sah');
   }
   salah.push(...semakSeni(c.seni), ...semakTradisi(c.tradisi), ...semakAudio(c.audio));
