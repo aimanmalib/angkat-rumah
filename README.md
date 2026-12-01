@@ -2,7 +2,7 @@
 
 <h1 align="center">Angkat Rumah</h1>
 
-<p align="center"><a href="https://github.com/aimanmalib/angkat-rumah/actions/workflows/ci.yml"><img src="https://github.com/aimanmalib/angkat-rumah/actions/workflows/ci.yml/badge.svg" alt="CI"></a> <img src="https://img.shields.io/badge/Game%20Off-2026-f0b53c" alt="Game Off 2026"> <img src="https://img.shields.io/badge/theme-Shift-a5652e" alt="Theme: Shift"> <a href="https://aimanmalib.github.io/angkat-rumah/"><img src="https://img.shields.io/badge/plays%20in-the%20browser-3f8f8a" alt="Plays in the browser"></a> <img src="https://img.shields.io/badge/tag-v1.3.6-5e4a44" alt="Tag v1.3.6"> <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-informational" alt="Licence: MIT"></a></p>
+<p align="center"><a href="https://github.com/aimanmalib/angkat-rumah/actions/workflows/ci.yml"><img src="https://github.com/aimanmalib/angkat-rumah/actions/workflows/ci.yml/badge.svg" alt="CI"></a> <img src="https://img.shields.io/badge/Game%20Off-2026-f0b53c" alt="Game Off 2026"> <img src="https://img.shields.io/badge/theme-Shift-a5652e" alt="Theme: Shift"> <a href="https://aimanmalib.github.io/angkat-rumah/"><img src="https://img.shields.io/badge/plays%20in-the%20browser-3f8f8a" alt="Plays in the browser"></a> <img src="https://img.shields.io/badge/tag-v1.3.7-5e4a44" alt="Tag v1.3.7"> <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-informational" alt="Licence: MIT"></a></p>
 
 <p align="center"><b>The whole village lifts a wooden stilt house. You steer it, one tile at a time.</b> · <i>Sekampung mengangkat rumah panggung. Anda memandunya, petak demi petak.</i><br>
 <a href="https://aimanmalib.github.io/angkat-rumah/"><b>&#9654;&#xFE0E; play in the browser, no install</b></a> · <a href="https://aimanmalib.itch.io/angkat-rumah"><b>itch.io page</b></a> · <a href="https://itch.io/jam/game-off-2026/rate/5486852">jam entry</a> · <a href="#controls">controls</a> · <a href="#run-it-from-a-clean-clone">run it</a> · <a href="#tests-and-what-was-measured">tests</a> · <a href="CREDITS.md">credits</a> · <a href="CHANGELOG.md">changelog</a> · <a href="README.ms.md">Bahasa Melayu</a> · Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a></p>
@@ -33,12 +33,12 @@ jam on 7 November 2026; its first commit is `61ffb43` and the history shows the 
 
 ## Play it: judging quick start
 
-Play it now in the browser at **[aimanmalib.github.io/angkat-rumah](https://aimanmalib.github.io/angkat-rumah/)**: the v1.3.6 build, unpacked from the zip attached to the
-v1.3.6 release. v1.3.6 adds the page icon and the link preview to v1.3.5; the game plays the same. Press Play and pick a level (all 26 are open; the sleeping buffalo arrives at level 7 and the second house at level 11): arrow keys or WASD
-move the house and Q and E turn it; with a mouse, drag on the board; on a phone, swipe and tap the turn buttons. On itch.io the game page is [aimanmalib.itch.io/angkat-rumah](https://aimanmalib.itch.io/angkat-rumah), which runs the v1.3.5 build, and the [Game Off 2026 entry](https://itch.io/jam/game-off-2026/rate/5486852) is where jam participants rate it. You can also build it yourself in two
-commands (below). The release build is a 102,357 byte zip with 19 files
+Play it now in the browser at **[aimanmalib.github.io/angkat-rumah](https://aimanmalib.github.io/angkat-rumah/)**: the v1.3.7 build, unpacked from the zip attached to the
+v1.3.7 release. v1.3.7 asks Safari for sound that plays on an iPhone set to silent, and v1.3.6 added the page icon and the link preview; the game plays the same as in v1.3.5. Press Play and pick a level (all 26 are open; the sleeping buffalo arrives at level 7 and the second house at level 11): arrow keys or WASD
+move the house and Q and E turn it; with a mouse, drag on the board; on a phone, swipe and tap the turn buttons. On itch.io the game page is [aimanmalib.itch.io/angkat-rumah](https://aimanmalib.itch.io/angkat-rumah), which runs the same v1.3.7 build, and the [Game Off 2026 entry](https://itch.io/jam/game-off-2026/rate/5486852) is where jam participants rate it. You can also build it yourself in two
+commands (below). The release build is a 102,468 byte zip with 19 files
 that makes no requests to other servers (it loads only its own files) and runs from any subfolder of a web server; it is attached to the
-[v1.3.6 release](https://github.com/aimanmalib/angkat-rumah/releases/tag/v1.3.6).
+[v1.3.7 release](https://github.com/aimanmalib/angkat-rumah/releases/tag/v1.3.7).
 
 ## Controls
 
@@ -134,7 +134,7 @@ pnpm build                      # static build in dist/, works from any subfolde
 bash scripts/gerbang-ujian.sh   # lint, typecheck, unit tests, solver, build, size, no external URLs, i18n parity
 pnpm levels:par                 # the solver writes par into levels/*.json
 pnpm e2e                        # Playwright: WebKit (iPhone 13) and Chromium
-pnpm zip v1.3.6                 # the itch zip, built from the tag in a clean export (same sha256 every time)
+pnpm zip v1.3.7                 # the itch zip, built from the tag in a clean export (same sha256 every time)
 pnpm zip:semak                  # unpacks the zip, serves it from a nested subfolder and plays it in both browsers
 pnpm shots                      # itch cover, screenshots and the GIF in docs/media/ (needs ffmpeg)
 ```
@@ -154,8 +154,8 @@ Game Off entries are rated by other participants. This is where each category ca
 
 ## Tests and what was measured
 
-Measured on 1 December 2026 (UTC) on the code of the `v1.3.6` tag, except where a row names another version. v1.3.6 changed
-only the page head (icon and link preview) and the config check; since the tag, only documentation has changed.
+Measured on 1 December 2026 (UTC) on the code of the `v1.3.7` tag, except where a row names another version. v1.3.6 changed
+only the page head (icon and link preview) and the config check, and v1.3.7 only the audio session request (D-64); since the tag, only documentation has changed.
 
 | Check | Command | Result |
 |---|---|---|
@@ -165,10 +165,10 @@ only the page head (icon and link preview) and the config check; since the tag, 
 | Build size | same | `dist/` 192,506 bytes, limit 1,572,864 (1.5 MB) |
 | No external URL in the build | same | none, apart from the tradition card's cited sources, the repository link, and the page address and preview image in the page head |
 | English and Malay strings | same | 117 keys in each file, same keys |
-| End-to-end in real browser engines | `pnpm e2e --workers=2` | 46 tests passed against the deployed v1.3.6 build on 2 December, with the server's load average at 13 (2 skipped), in WebKit with the iPhone 13 profile and desktop Chromium: all 26 levels at par with both feasts, the ambience following the scene, the open level select with arrow keys, the wide-frame layout with and without the pad and no control on the board, a 16:10 frame, a mouse drag on the board, a click on the title scene that leaves the pad hidden, the restart button clear of the corner where itch draws its fullscreen button, and the touch hints (the mouse-drag and title-click tests skip themselves in the touch profile). The 4 performance tests passed in that run: the title in under 2 s on Fast 3G and the frame-rate and frame-cost checks on the title and the win, in both engines. They skip themselves when the host's load average is over 24; the last numbers written down are from v1.3.3, with Chromium at 60 fps on the title and the win and 1.1 and 1.4 ms median script time per frame |
+| End-to-end in real browser engines | `pnpm e2e --workers=2` | 46 tests passed against the deployed v1.3.7 build on 2 December, with the server's load average at 14 (2 skipped), in WebKit with the iPhone 13 profile and desktop Chromium: all 26 levels at par with both feasts, the ambience following the scene, the open level select with arrow keys, the wide-frame layout with and without the pad and no control on the board, a 16:10 frame, a mouse drag on the board, a click on the title scene that leaves the pad hidden, the restart button clear of the corner where itch draws its fullscreen button, and the touch hints (the mouse-drag and title-click tests skip themselves in the touch profile). The 4 performance tests passed in that run: the title in under 2 s on Fast 3G and the frame-rate and frame-cost checks on the title and the win, in both engines. In that run Chromium drew the title at 60 fps and the win at 55, with 1.0 and 1.3 ms median script time per frame, and the title appeared in 1,833 ms (WebKit) and 1,820 ms (Chromium) on Fast 3G. They skip themselves when the host's load average is over 24 |
 | Title screen on a throttled connection | part of `pnpm e2e` | 1,843 ms in WebKit and 1,815 ms in Chromium on Fast 3G against a 2 s limit, measured on v1.3.3 (earlier, on v1.3.1: 1,801 to 1,819 ms in WebKit over four runs); v1.3.4 to v1.3.6 add 4,998 bytes (dist 187,508 → 192,506), most of them the page icon and link-preview tags of v1.3.6 |
 | Other browser engines | `playwright test` with Playwright's `Desktop Firefox` and `Desktop Safari` profiles added | The 21 tests of the desktop Chromium run, against the deployed v1.3.5 build with a mouse: all 21 passed in desktop WebKit, the engine of Safari, and all 21 in Firefox 157. This server has no sound device, and Firefox there keeps every AudioContext suspended, even on an empty page, so the two tests that need running audio passed in Firefox inside a container with a silent PulseAudio output |
-| Itch zip is reproducible | `pnpm zip v1.3.6` | 102,357 bytes, 19 files, sha256 `82535b9b6b41c96d18d425da7fec84e9ce5bb3e3865743911213777b46739955`, the same hash on two builds (v1.3.5: 101,172 bytes, sha256 `b0927540…`) |
+| Itch zip is reproducible | `pnpm zip v1.3.7` | 102,468 bytes, 19 files, sha256 `2b3db1f221396f0b0b982407feda55ba9eb35c640d732e80a9887def9a332b5f`, the same hash on two builds (v1.3.6: 102,357 bytes, sha256 `82535b9b…`; v1.3.5: 101,172 bytes, sha256 `b0927540…`) |
 
 The end-to-end suite plays every level at par and checks each win card's shift count, then the feast, the tradition card
 and the level select. It also wins level 1 with the on-screen pad, drives touch, pause, mute, language and fullscreen,
@@ -185,6 +185,9 @@ Node 22.23.1, pnpm 12.9.1, Vite 8.3.6, TypeScript 6.0.3, Vitest 5.1.0, Playwrigh
 
 - **Not tested on a real phone by the automated suite.** It runs WebKit with the iPhone 13 screen and touch profile, which is
   close to Safari on an iPhone but not the same thing.
+- **Sound on an iPhone set to silent is not tested here.** v1.3.7 asks Safari for a "playback" audio session through
+  Safari's Audio Session API, which the build server's WebKit does not have. A unit test checks that the request comes
+  before the audio starts; only a real iPhone shows that the sound plays.
 - **Frame rate numbers from the build server are not meaningful.** The suite measures frame times, but the shared server it
   runs on was under heavy load on 20 November (load average 14 to 26 on 16 cores), and headless WebKit there drew the title
   screen at about 13 frames per second while Chromium held 60. A fair frame rate figure needs a quiet machine or a real
@@ -210,7 +213,8 @@ Node 22.23.1, pnpm 12.9.1, Vite 8.3.6, TypeScript 6.0.3, Vitest 5.1.0, Playwrigh
   keeps the restart button clear of the fullscreen button that itch draws over the embedded game (D-61). `v1.3.5` holds the
   fixes from a fourth independent review: a click on the title scene no longer brings the pad and the smaller board, and the
   space kept for itch's button applies only in the embed's wide layout (D-62). `v1.3.6` gives the browser build's page the
-  game's logo as its icon and a link preview for sharing; the game plays the same (D-63).
+  game's logo as its icon and a link preview for sharing; the game plays the same (D-63). `v1.3.7` asks Safari for a
+  "playback" audio session before the sound starts, so an iPhone set to silent still plays it, like a video (D-64).
 
 ## How the code is laid out
 
@@ -257,7 +261,7 @@ the Philippines. The game's tradition card links these sources:
 | File | What it covers |
 |---|---|
 | [`CREDITS.md`](CREDITS.md) | Font, every sound file with its pack, URL and original name, and what is generated in code |
-| [`CHANGELOG.md`](CHANGELOG.md) | What went into each version, `v1.0.0` to `v1.3.6` |
+| [`CHANGELOG.md`](CHANGELOG.md) | What went into each version, `v1.0.0` to `v1.3.7` |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | Setting up, the test gate, the rules for levels, text and art |
 | [`SECURITY.md`](SECURITY.md) | How to report a security problem privately |
 | [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) | Contributor Covenant 2.0 |

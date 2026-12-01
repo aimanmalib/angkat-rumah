@@ -27,11 +27,16 @@ semasa runtime, tiada imej AI, tiada lebih 10 level, tiada muat naik itch atau r
 
 - **P0 hingga P11 ✅, J1 hingga J9 ✅ (J3 dilangkau, J5 separa; D-48 hingga D-51), PJ1 ✅ (kerbau tidur, D-53), v1.2.x ✅ (D-54, D-55).**
 - **DIHANTAR 2 Dis 2026 01:05 MYT:** halaman game https://aimanmalib.itch.io/angkat-rumah (Public), entri jam
-  https://itch.io/jam/game-off-2026/rate/5486852. Embed itch = **v1.3.5** (`8052a2a`, upload 20990675, zip 101,172 bait sha256 `b0927540…`).
+  https://itch.io/jam/game-off-2026/rate/5486852. Embed itch = **v1.3.7** (upload 20999854 sejak 2 Dis 01:47 MYT; v1.3.5 upload
+  20990675 disorok); «Automatically start» hidup (PL-127). Selepas hantar: post Community jam (topik 7584202) + LinkedIn (sesi utama).
+- **v1.3.7 (D-64) = tag `d351ce4`, Release IMMUTABLE + Latest, zip 102,468 bait sha256 `2b3db1f2…`** (dua binaan sama, zip:semak 16/16)
+  di FILE DROP; Pages = v1.3.7 (gh-pages `074fbb2`). Game sama: `EnjinAudio.mintaSesi()` meminta `navigator.audioSession.type` =
+  config `audio.sesi` («playback») sebelum AudioContext pertama — suis senyap iPhone tidak lagi membisukan Web Audio (tidak boleh diuji
+  di hos; ujian unit + mutan). Aduan pemilik 2 Dis 01:31 MYT «x de pun bunyi ayam ke lembu»; peranti belum diketahui.
 - **v1.3.6 (D-63) = tag `119041a`, Release IMMUTABLE, zip 102,357 bait sha256 `82535b9b…`** (dua binaan sama) di FILE DROP
-  (`game-off-2026-angkat-rumah-web-v1.3.6.zip`); Pages https://aimanmalib.github.io/angkat-rumah/ = v1.3.6. Game sama dengan v1.3.5:
+  (`game-off-2026-angkat-rumah-web-v1.3.6.zip`); Pages ketika itu = v1.3.6. Game sama dengan v1.3.5:
   ikon halaman = logo (data URI SVG) + pratonton pautan (OG/Twitter; kad `docs/media/social-1200x630.jpg` dari `pnpm shots`, dihos raw
-  GitHub dipin tag), nilai config `laman` + i18n `laman.*`; GIF README di tengah. Belum dimuat naik ke itch (pilihan sesi utama). v1.3.5 (D-62, red team keempat atas diff v1.3.2..v1.3.4, pemilik «double cek
+  GitHub dipin tag), nilai config `laman` + i18n `laman.*`; GIF README di tengah. Tidak dimuat naik ke itch (v1.3.7 menggantikan v1.3.5 terus). v1.3.5 (D-62, red team keempat atas diff v1.3.2..v1.3.4, pemilik «double cek
   n red team»): klik adegan tajuk tidak lagi memunculkan pad + papan kecil; ruang sudut itch hanya dalam susun atur lebar; had config;
   ujian «tiada kawalan di atas papan» (diuji dalam bingkai itch sebenar). Red team yang sama: Firefox + WebKit desktop (enjin Safari)
   atas Pages buat kali pertama (Firefox: ujian audio dalam bekas PulseAudio, hos tiada peranti bunyi; kit PL-123, PL-124). v1.3.4 (D-61):
