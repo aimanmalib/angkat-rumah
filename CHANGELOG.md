@@ -5,6 +5,15 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.3.1] - 2026-12-01
+
+### Added
+
+- A kampung ambience, generated in code like the music: sparrows and the soft coo of a zebra dove (*burung merbuk*) in
+  the morning, crickets at dusk. It follows the time of day of the scene, fading from one to the other over about a
+  second, and sits well under the music (birds -37.7 LUFS, crickets -41.0 LUFS, music -22.9 LUFS). Mute silences it with
+  everything else; config `audio.suasana` sets its volume, and 0 turns it off.
+
 ## [1.3.0] - 2026-12-01
 
 Part 2: a second house and sixteen new levels, 26 in all. Levels 1 to 10 keep their layouts and par; an independent review
@@ -144,7 +153,8 @@ The first frozen build, made from 7 to 20 November 2026.
 - `pnpm zip`: the itch.io zip built from a git tag in a clean export, with the same sha256 every time; `pnpm zip:semak`
   serves it from a nested subfolder and plays it in WebKit and Chromium.
 
-[Unreleased]: https://github.com/aimanmalib/angkat-rumah/compare/v1.3.0...HEAD
+[Unreleased]: https://github.com/aimanmalib/angkat-rumah/compare/v1.3.1...HEAD
+[1.3.1]: https://github.com/aimanmalib/angkat-rumah/compare/v1.3.0...v1.3.1
 [1.3.0]: https://github.com/aimanmalib/angkat-rumah/compare/v1.2.1...v1.3.0
 [1.2.1]: https://github.com/aimanmalib/angkat-rumah/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/aimanmalib/angkat-rumah/compare/v1.1.0...v1.2.0

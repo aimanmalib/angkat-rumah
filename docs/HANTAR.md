@@ -67,7 +67,7 @@ Tiga baris pendek "Controls", "How it was made" dan "Credits" ialah tajuk kecil:
 >
 > I'm Aiman, a solo founder in Malaysia. I chose the idea and approved the look from screenshots. An AI coding agent
 > (Claude) wrote the code, drew all the art in code, laid out the levels and wrote the text, working from a plan I
-> approved. The sound effects are CC0 recordings by Kenney. The music, the rooster and the buffalo's snort are generated in code. No image,
+> approved. The sound effects are CC0 recordings by Kenney. The music, the birds and crickets of the kampung, the rooster and the buffalo's snort are generated in code. No image,
 > voice or music generator was used, and the game uses no AI while it runs.
 >
 > The whole game is a 99,086 byte zip with no image files. Every level is checked by a solver. The source, the credits and
