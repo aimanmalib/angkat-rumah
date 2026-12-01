@@ -6,7 +6,7 @@ import { expect, test, type Browser, type Page } from '@playwright/test';
 import { bacaLevel, kunciPar } from '../../e2e/jalan';
 
 /**
- * `pnpm shots` (PRD §8, H8): the itch cover (630×500), seven 1280×720 screenshots and a 10 s GIF of level 7 (crossing the streams,
+ * `pnpm shots` (PRD §8, H8): the itch cover (630×500), the link-preview card (1200×630, v1.3.6), seven 1280×720 screenshots and a 10 s GIF of level 7 (crossing the streams,
  * nudging the sleeping buffalo off the new plot, winning). Every size, file name, level and timing lives in tools/shots/shots.json. Output goes to docs/media/.
  */
 
@@ -26,6 +26,20 @@ const C = JSON.parse(readFileSync(new URL('./shots.json', import.meta.url), 'utf
     kanvas_atas: number;
     tajuk_px: number;
     kamus_px: number;
+  };
+  /** v1.3.6 (D-63): the link-preview card for the browser build's page (og:image), laid out like the cover; JPEG under `had_bait`. */
+  sosial: {
+    fail: string;
+    lebar: number;
+    tinggi: number;
+    skala_peranti: number;
+    masa_hari: number;
+    kanvas_lebar: number;
+    kanvas_atas: number;
+    tajuk_px: number;
+    kamus_px: number;
+    kualiti_jpeg: number;
+    had_bait: number;
   };
   tangkapan: {
     lebar: number;
@@ -95,7 +109,9 @@ test.beforeAll(() => mkdirSync(folder, { recursive: true }));
  * no buttons, the canvas enlarged so the house and its bearers fill about 60 % of the frame, and the title words from the DOM laid
  * over a plain dark fade at the top. Every pixel is still the game's own drawing.
  */
-function gayaKulit(K: typeof C.kulit): string {
+type Kulit = Pick<typeof C.kulit, 'lebar' | 'tinggi' | 'skala_peranti' | 'masa_hari' | 'kanvas_lebar' | 'kanvas_atas' | 'tajuk_px' | 'kamus_px'>;
+
+function gayaKulit(K: Kulit): string {
   return `
     #pentas.di-tajuk { display: block !important; padding: 0 !important; }
     #tajuk-butang, #status { display: none !important; }
@@ -108,8 +124,8 @@ function gayaKulit(K: typeof C.kulit): string {
     #tajuk-kamus { font-size: ${K.kamus_px}px; color: var(--krim); max-width: none; }`;
 }
 
-test('kulit itch', async ({ browser }) => {
-  const K = C.kulit;
+/** The title scene laid out as a cover (`gayaKulit`) at the hour `K.masa_hari`, then `simpan` takes the picture. */
+async function adeganKulit(browser: Browser, K: Kulit, simpan: (page: Page) => Promise<unknown>): Promise<void> {
   const ctx = await browser.newContext({ viewport: { width: K.lebar, height: K.tinggi }, deviceScaleFactor: K.skala_peranti });
   await ctx.route('**/config/game.json', async (route) => {
     const jawapan = await route.fetch();
@@ -121,8 +137,23 @@ test('kulit itch', async ({ browser }) => {
   await bukaTajuk(page);
   await page.addStyleTag({ content: gayaKulit(K) });
   await page.waitForTimeout(T.tunggu_ms);
-  await page.screenshot({ path: join(folder, K.fail), scale: 'css', caret: 'initial' });
+  await simpan(page);
   await ctx.close();
+}
+
+test('kulit itch', async ({ browser }) => {
+  const K = C.kulit;
+  await adeganKulit(browser, K, (page) => page.screenshot({ path: join(folder, K.fail), scale: 'css', caret: 'initial' }));
+});
+
+test('kad sosial 1200x630', async ({ browser }) => {
+  const S = C.sosial;
+  const keluar = join(folder, S.fail);
+  await adeganKulit(browser, S, (page) =>
+    page.screenshot({ path: keluar, scale: 'css', caret: 'initial', type: 'jpeg', quality: S.kualiti_jpeg }),
+  );
+  const saiz = statSync(keluar).size;
+  expect(saiz, `kad sosial ${saiz} bait`).toBeLessThanOrEqual(S.had_bait);
 });
 
 test('tangkapan 1280x720: tajuk, level, menang, kenduri', async ({ browser }) => {

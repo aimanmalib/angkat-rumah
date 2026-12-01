@@ -11,6 +11,19 @@
     "tajuk_px": 66,
     "kamus_px": 21
   },
+  "sosial": {
+    "fail": "social-1200x630.jpg",
+    "lebar": 1200,
+    "tinggi": 630,
+    "skala_peranti": 2,
+    "masa_hari": 0.15,
+    "kanvas_lebar": 1200,
+    "kanvas_atas": 0,
+    "tajuk_px": 104,
+    "kamus_px": 32,
+    "kualiti_jpeg": 86,
+    "had_bait": 300000
+  },
   "tangkapan": {
     "lebar": 1280,
     "tinggi": 720,
