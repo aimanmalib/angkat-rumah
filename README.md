@@ -44,7 +44,7 @@ that makes no network requests and runs from any subfolder of a web server; it i
 
 | Action | Keyboard | Touch and mouse |
 |---|---|---|
-| Move the house one tile | Arrow keys or WASD | Swipe, or the on-screen pad |
+| Move the house one tile | Arrow keys or WASD | Swipe or drag on the board, or the on-screen pad |
 | Turn 90° | Q (anticlockwise), E (clockwise) | On-screen turn buttons |
 | Undo (no limit) | Z | Undo button |
 | Restart the level | R | Restart button |
@@ -52,7 +52,8 @@ that makes no network requests and runs from any subfolder of a web server; it i
 | Mute | M | Settings |
 | Fullscreen | F | Settings |
 
-Enter and Space confirm menus. Shift is never bound, so holding it cannot open the Windows Sticky Keys prompt. While a turn
+On a computer the pad stays hidden until the mouse presses the board, which leaves the board more room; phones and tablets
+show it from the start. Enter and Space confirm menus. Shift is never bound, so holding it cannot open the Windows Sticky Keys prompt. While a turn
 button is hovered or focused, the board shows a faint outline of where the house would stand after that turn, drawn in red
 when the turn is not allowed, and a refused move marks the tiles that broke the rule. The game runs in English or Malay (Bahasa Melayu); it follows the browser language and can be switched on the title
 screen. Progress is saved in the browser. A Skip button appears after 90 seconds on one level or after two restarts, so

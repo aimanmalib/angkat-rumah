@@ -5,6 +5,20 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.3.3] - 2026-12-01
+
+### Changed
+
+- A larger board for desktop players. The on-screen pad no longer appears when the mouse only moves over the game or
+  clicks a menu; it appears on touch, or when the mouse presses the board. Until then the side columns hold a single
+  column of buttons, so in the 960 × 540 itch frame the board grows from 632 × 355 to 789 × 444 pixels (from 43 % to 68 %
+  of the frame), and from 824 × 463 to 981 × 552 at 1152 × 648. Phones and tablets keep the pad from the start.
+- On a computer, the level 1 hint now says the house can also be moved by dragging on the board.
+
+### Added
+
+- A star for par: the level select marks a level finished at par with ★, and the win card says "at par".
+
 ## [1.3.2] - 2026-12-01
 
 A third independent review, of the v1.3.1 build as deployed, found no blocker and no confirmed high-severity issue. This
@@ -171,7 +185,8 @@ The first frozen build, made from 7 to 20 November 2026.
 - `pnpm zip`: the itch.io zip built from a git tag in a clean export, with the same sha256 every time; `pnpm zip:semak`
   serves it from a nested subfolder and plays it in WebKit and Chromium.
 
-[Unreleased]: https://github.com/aimanmalib/angkat-rumah/compare/v1.3.2...HEAD
+[Unreleased]: https://github.com/aimanmalib/angkat-rumah/compare/v1.3.3...HEAD
+[1.3.3]: https://github.com/aimanmalib/angkat-rumah/compare/v1.3.2...v1.3.3
 [1.3.2]: https://github.com/aimanmalib/angkat-rumah/compare/v1.3.1...v1.3.2
 [1.3.1]: https://github.com/aimanmalib/angkat-rumah/compare/v1.3.0...v1.3.1
 [1.3.0]: https://github.com/aimanmalib/angkat-rumah/compare/v1.2.1...v1.3.0

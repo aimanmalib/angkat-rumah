@@ -42,7 +42,7 @@ fail, tanpa sebarang permintaan rangkaian, dan berjalan dari mana-mana subfolder
 
 | Tindakan | Papan kekunci | Sentuhan dan tetikus |
 |---|---|---|
-| Gerak rumah satu petak | Anak panah atau WASD | Leret, atau pad di skrin |
+| Gerak rumah satu petak | Anak panah atau WASD | Leret atau seret di papan, atau pad di skrin |
 | Pusing 90° | Q (lawan jam), E (ikut jam) | Butang pusing pada skrin |
 | Buat asal (tanpa had) | Z | Butang buat asal |
 | Mula semula level | R | Butang mula semula |
@@ -50,7 +50,8 @@ fail, tanpa sebarang permintaan rangkaian, dan berjalan dari mana-mana subfolder
 | Senyap | M | Tetapan |
 | Skrin penuh | F | Tetapan |
 
-Enter dan Space mengesahkan menu. Kekunci Shift tidak diikat, jadi menahannya tidak membuka tetingkap Sticky Keys Windows.
+Pada komputer, pad tersembunyi sehingga tetikus menekan papan, jadi papan mendapat lebih ruang; telefon dan tablet
+menunjukkannya sejak awal. Enter dan Space mengesahkan menu. Kekunci Shift tidak diikat, jadi menahannya tidak membuka tetingkap Sticky Keys Windows.
 Semasa butang pusing dihalakan tetikus atau difokus, papan menunjukkan garis samar kedudukan rumah selepas pusingan itu, merah bila tidak dibenarkan,
 dan gerakan yang ditolak menanda petak yang melanggar peraturan. Game ini dalam bahasa Inggeris atau Melayu; ia mengikut
 bahasa pelayar dan boleh ditukar di skrin tajuk. Kemajuan disimpan dalam pelayar. Butang Langkau muncul selepas 90 saat

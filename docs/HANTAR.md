@@ -61,6 +61,8 @@ Tiga baris pendek "Controls", "How it was made" dan "Credits" ialah tajuk kecil:
 >
 > Phone or tablet: swipe to move, or use the pad. The turn, undo and restart buttons are on the screen.
 >
+> Mouse: drag on the board to move, or click the board to show the pad.
+>
 > The game runs in English or Malay and saves your progress in the browser. No account is needed.
 >
 > How it was made
