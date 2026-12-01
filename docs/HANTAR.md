@@ -118,7 +118,7 @@ manusia = idea, kelulusan rupa dari tangkapan skrin, dan kesan bunyi CC0 pihak k
   juga dilampirkan pada Release v1.3.1 di GitHub; Pages = binaan ini.
 - v1.3.0 (sandaran, tanpa bunyi suasana): tag `v1.3.0` = komit `64ee394` (1 Disember 2026 UTC, Release immutable). `pnpm zip v1.3.0`: 99,086 bait,
   19 fail, sha256 `ffff097ca2561411f9efbbd9ee554669d512ae5f8c64473c56156992594c956f`. FILE DROP: `game-off-2026-angkat-rumah-web-v1.3.0.zip`;
-  juga dilampirkan pada Release v1.3.0 di GitHub; Pages = binaan ini.
+  juga dilampirkan pada Release v1.3.0 di GitHub.
 - v1.2.1 (sandaran, 10 level): tag `v1.2.1` = komit `c57d201` (30 November 2026 UTC, Release immutable). `pnpm zip v1.2.1`: 96,909 bait,
   19 fail, sha256 `2bdfc71c11e7eb93bd3b8bf43931bbce1c28c12e06f46a1c872e8c20df120fa1`. FILE DROP: `game-off-2026-angkat-rumah-web-v1.2.1.zip`;
   juga dilampirkan pada Release v1.2.1 di GitHub.

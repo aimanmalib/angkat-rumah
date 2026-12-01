@@ -5,6 +5,22 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.3.2] - 2026-12-01
+
+A third independent review, of the v1.3.1 build as deployed, found no blocker and no confirmed high-severity issue. This
+version fixes what it raised.
+
+### Fixed
+
+- Sound on phones: a tap now also starts audio when the finger is lifted (`pointerup`, `touchend`, `click`), which is what
+  the HTML specification counts as a gesture for touch; iOS Safari could otherwise stay silent.
+- Audio pauses while the page is in a background tab and resumes when it comes back, so a voter who opens the next entry
+  does not keep hearing this one.
+- Sound effects are 1.5 dB quieter (`audio.volum_sfx` 0.42), so a footstep on a music peak no longer clips.
+- The title's sound button reads "Sound: on" or "Sound: off", like Settings, so it reads as a state, not as a command.
+- The level select opens at the top again when reopened after a late level, with its title and Back button in view.
+- A sound file that fails to decode no longer leaves an unhandled error in the console.
+
 ## [1.3.1] - 2026-12-01
 
 ### Added
@@ -155,7 +171,8 @@ The first frozen build, made from 7 to 20 November 2026.
 - `pnpm zip`: the itch.io zip built from a git tag in a clean export, with the same sha256 every time; `pnpm zip:semak`
   serves it from a nested subfolder and plays it in WebKit and Chromium.
 
-[Unreleased]: https://github.com/aimanmalib/angkat-rumah/compare/v1.3.1...HEAD
+[Unreleased]: https://github.com/aimanmalib/angkat-rumah/compare/v1.3.2...HEAD
+[1.3.2]: https://github.com/aimanmalib/angkat-rumah/compare/v1.3.1...v1.3.2
 [1.3.1]: https://github.com/aimanmalib/angkat-rumah/compare/v1.3.0...v1.3.1
 [1.3.0]: https://github.com/aimanmalib/angkat-rumah/compare/v1.2.1...v1.3.0
 [1.2.1]: https://github.com/aimanmalib/angkat-rumah/compare/v1.2.0...v1.2.1
