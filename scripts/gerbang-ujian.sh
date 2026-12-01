@@ -32,13 +32,21 @@ echo "dist = $saiz bait (had $had)"
 langkah "tiada URL luar dalam dist (D18)"
 # XML namespaces are identifiers, not network requests. The only other links allowed are the tradition card's cited
 # sources and the repository link, exactly as listed in public/config/game.json `tradisi` (PRD D17); they are clicked by
-# the player, never fetched by the game. Anything else in dist/ (fonts, CDNs, analytics, licence texts) still fails.
+# the player, never fetched by the game. v1.3.6 (D-63): plus the page address and the link-preview image in config `laman`,
+# read only by link-preview crawlers from index.html. Anything else in dist/ (fonts, CDNs, analytics, licence texts) still fails.
 dibenarkan=$(node -e '
-const t = JSON.parse(require("fs").readFileSync("public/config/game.json", "utf8")).tradisi;
-console.log([t.repo, ...t.sumber.map((s) => s.url)].join("\n"));
+const c = JSON.parse(require("fs").readFileSync("public/config/game.json", "utf8"));
+const t = c.tradisi;
+console.log([t.repo, ...t.sumber.map((s) => s.url), c.laman.url, c.laman.imej_sosial.url].join("\n"));
 ')
 luar=$(grep -rEoh 'https?://[^"'"'"' )>]+' dist | grep -vE '^https?://www\.w3\.org/' | sort -u | grep -vxF -f <(printf '%s\n' "$dibenarkan") || true)
 [ -z "$luar" ] || gagal "URL luar dalam dist: $luar"
+
+langkah "kepala laman dalam dist/index.html (D-63)"
+# The favicon and the link-preview tags come from the build plugin in vite.config.ts; a build without them fails here.
+grep -q 'rel="icon" type="image/svg+xml" href="data:image/svg+xml,' dist/index.html || gagal "dist/index.html tiada ikon logo"
+grep -q 'property="og:image"' dist/index.html || gagal "dist/index.html tiada og:image"
+! grep -q 'kepala-laman' dist/index.html || gagal "penanda kepala-laman masih dalam dist/index.html"
 
 langkah "pariti i18n"
 node -e '

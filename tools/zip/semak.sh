@@ -23,8 +23,10 @@ mkdir -p "$sub"
 unzip -q "$zipf" -d "$sub"
 
 dibenarkan=$(node -e '
-const t = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")).tradisi;
-console.log([t.repo, ...t.sumber.map((s) => s.url)].join("\n"));
+const c = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"));
+const t = c.tradisi;
+const laman = c.laman ? [c.laman.url, c.laman.imej_sosial.url] : []; // v1.3.6 (D-63); older zips have no laman block
+console.log([t.repo, ...t.sumber.map((s) => s.url), ...laman].join("\n"));
 ' "$sub/config/game.json")
 luar=$(grep -rEoh --exclude=OFL-YoungSerif.txt 'https?://[^"'"'"' )>]+' "$sub" | grep -vE '^https?://www\.w3\.org/' | sort -u \
   | grep -vxF -f <(printf '%s\n' "$dibenarkan") || true)

@@ -59,6 +59,17 @@ export interface ConfigTradisi {
   sumber: SumberTradisi[];
 }
 
+/**
+ * v1.3.6 (D-63): the browser build's page and its link-preview card. vite.config.ts writes them into index.html at build time
+ * (og:url, og:image); the game never fetches either, and the build gate allows exactly these two URLs besides `tradisi`.
+ */
+export interface ConfigLaman {
+  url: string;
+  imej_sosial: { url: string; lebar: number; tinggi: number };
+  /** The page's theme-color (browser bar on phones), the page background `--latar`. */
+  warna_tema: string;
+}
+
 /** Only `https://` links; the build gate allows exactly these URLs in `dist/` (D18 otherwise forbids any). */
 const URL_HTTPS = /^https:\/\/[^\s"'<>]+$/;
 
@@ -133,6 +144,7 @@ export interface ConfigGame {
   palet: { pagi: Palet; senja: Palet };
   seni: ConfigSeni;
   tradisi: ConfigTradisi;
+  laman: ConfigLaman;
   audio: ConfigAudio;
 }
 
@@ -228,6 +240,18 @@ function semakTradisi(t: Partial<ConfigTradisi> | undefined): string[] {
     const ok = s && typeof s === 'object' && typeof s.id === 'string' && s.id && typeof s.nama === 'string' && s.nama.trim();
     if (!ok || typeof s.url !== 'string' || !URL_HTTPS.test(s.url)) salah.push(`tradisi.sumber[${i}] perlu id, nama dan URL https`);
   }
+  return salah;
+}
+
+function semakLaman(l: Partial<ConfigLaman> | undefined): string[] {
+  if (!l || typeof l !== 'object') return ['laman tiada'];
+  const salah: string[] = [];
+  if (typeof l.url !== 'string' || !URL_HTTPS.test(l.url)) salah.push('laman.url bukan URL https');
+  const i = l.imej_sosial;
+  if (!i || typeof i.url !== 'string' || !URL_HTTPS.test(i.url) || !nomborPositif(i.lebar) || !nomborPositif(i.tinggi)) {
+    salah.push('laman.imej_sosial perlu URL https, lebar dan tinggi');
+  }
+  if (typeof l.warna_tema !== 'string' || !HEX.test(l.warna_tema)) salah.push('laman.warna_tema bukan #rrggbb');
   return salah;
 }
 
@@ -329,7 +353,7 @@ export function semakConfig(d: unknown): string[] {
   ) {
     salah.push('sentuhan tidak sah');
   }
-  salah.push(...semakSeni(c.seni), ...semakTradisi(c.tradisi), ...semakAudio(c.audio));
+  salah.push(...semakSeni(c.seni), ...semakTradisi(c.tradisi), ...semakLaman(c.laman), ...semakAudio(c.audio));
   for (const waktu of ['pagi', 'senja'] as const) {
     const p = c.palet?.[waktu];
     for (const k of KUNCI_PALET) {

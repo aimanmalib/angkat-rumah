@@ -34,6 +34,19 @@ test('tajuk dimuat dan L1 menang dengan anak panah kanan', async ({ page }) => {
   expect(ralat).toEqual([]);
 });
 
+// v1.3.6 (D-63): the page carries the logo as its icon (a data URI, no /favicon.ico request) and the link-preview tags.
+test('kepala laman: ikon logo dan pratonton pautan', async ({ page, request }) => {
+  const ralat = kumpulRalat(page);
+  await page.goto('./');
+  await expect(page.locator('#b-main')).not.toBeEmpty();
+  const cfg = (await (await request.get('./config/game.json')).json()) as { laman: { url: string; imej_sosial: { url: string } } };
+  await expect(page.locator('link[rel="icon"]')).toHaveAttribute('href', /^data:image\/svg\+xml,%3Csvg/);
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', cfg.laman.imej_sosial.url);
+  await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', cfg.laman.url);
+  await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute('content', 'summary_large_image');
+  expect(ralat).toEqual([]);
+});
+
 test('L1 menang dengan butang D-pad skrin', async ({ page }) => {
   const ralat = kumpulRalat(page);
   await page.goto('./');

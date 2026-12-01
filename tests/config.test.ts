@@ -89,6 +89,24 @@ describe('semakConfig tradition sources (D17)', () => {
   });
 });
 
+describe('semakConfig page and link preview (v1.3.6, D-63)', () => {
+  it('needs an https page, an https preview image with its size, and a #rrggbb theme colour', () => {
+    const rosak = structuredClone(configFail) as {
+      laman: { url: string; imej_sosial: { url: string; lebar: number; tinggi: number }; warna_tema: string };
+    };
+    rosak.laman.url = 'http://example.test/';
+    rosak.laman.imej_sosial.lebar = 0;
+    rosak.laman.warna_tema = 'dark';
+    const s = semakConfig(rosak).join();
+    expect(s).toMatch(/laman\.url/);
+    expect(s).toMatch(/laman\.imej_sosial/);
+    expect(s).toMatch(/laman\.warna_tema/);
+    const kosong = structuredClone(configFail) as { laman?: unknown };
+    delete kosong.laman;
+    expect(semakConfig(kosong).join()).toMatch(/laman tiada/);
+  });
+});
+
 describe('semakConfig motion values (P6)', () => {
   it('flags a missing juice block, a bad juice number and a bad leaf colour', () => {
     const tiada = structuredClone(configFail) as { juice?: unknown };
