@@ -27,7 +27,7 @@ Dibina untuk **Game Off 2026**, jam game tahunan GitHub (November 2026), tema "S
 |---|---|
 | ![Skrin tajuk waktu senja: dua puluh orang kampung mengusung rumah ke arah kerbau yang tidur di laluan](docs/media/shot-1-title.png) | ![Level 6 separuh jalan: rumah di sebelah pagar rendah](docs/media/shot-2-level-6.png) |
 | ![Level 7 menang: lampion naik dan daun gugur](docs/media/shot-3-level-won.png) | ![Kenduri selepas level 10, di penghujung rumah pertama](docs/media/shot-5-feast.png) |
-| ![Pilih level: bahagian 1 selesai, bahagian 2 (rumah kedua) terbuka di level 11](docs/media/shot-6-level-select.png) | ![Level 17, antara dua sungai: rumah menyeberang di atas titi dan kerbau yang ditolak terjaga](docs/media/shot-7-level-17.png) |
+| ![Pilih level: bahagian 1 selesai, bahagian 2 (rumah kedua) terbuka di level 11](docs/media/shot-6-level-select.png) | ![Level 19, antara dua sungai: rumah menyeberang di atas titi dan kerbau yang ditolak terjaga](docs/media/shot-7-level-19.png) |
 
 ## Main: laluan juri
 
@@ -91,7 +91,7 @@ berakhir dengan kenduri.
 | 7 | Kerbau tidur | 12 | kerbau berbaring di tapak baharu: tolak ia keluar |
 | 8 | Kerbau di lorong | 19 | kerbau tidur di satu-satunya celah; rumah mesti dipusing dahulu |
 | 9 | Labirin pagar | 28 | pagar dan dua ekor kerbau, satu laluan terpendek |
-| 10 | Tapak terakhir | 25 | semuanya sekali gus, kemudian kenduri |
+| 10 | Tapak pertama | 25 | semuanya sekali gus, kemudian kenduri |
 
 ### Bahagian 2: rumah kedua
 
@@ -103,16 +103,16 @@ berakhir dengan kenduri.
 | 14 | Barisan pagar | 20 | lantai melintasi pagar, pengusung di celahnya, dua kerbau |
 | 15 | Dua lintasan | 15 | tanpa kerbau: anak sungai lebar diseberangi di atas dua titi berjarak tiga petak |
 | 16 | Pusing lagi | 20 | lima pusingan di laman sempit dengan seekor kerbau |
-| 17 | Antara dua sungai | 28 | dua anak sungai bertiti, dua kerbau |
-| 18 | Tiga ekor kerbau | 24 | tiga kerbau dalam satu kandang |
-| 19 | Kandang pagar | 22 | kandang pagar dan dua kerbau |
+| 17 | Kerbau di titi | 22 | tiga kerbau di sekitar titi |
+| 18 | Kandang pagar | 22 | kandang pagar dan dua kerbau |
+| 19 | Antara dua sungai | 28 | dua anak sungai bertiti, dua kerbau |
 | 20 | Parit sawah | 18 | tanpa kerbau: parit diseberangi di atas titi sekeping |
-| 21 | Kerbau di titi | 22 | tiga kerbau di sekitar titi |
-| 22 | Dusun | 28 | dua kerbau di celah semak dan pokok kelapa |
+| 21 | Dusun | 28 | dua kerbau di celah semak dan pokok kelapa |
+| 22 | Sungai dan pagar | 25 | sungai, pagar dan tiga kerbau |
 | 23 | Ayam dan kerbau | 30 | ayam menghalang pengusung, kerbau menghalang lantai |
-| 24 | Sungai dan pagar | 25 | sungai, pagar dan tiga kerbau |
+| 24 | Tiga ekor kerbau | 24 | tiga kerbau dalam satu kandang |
 | 25 | Semak samun | 38 | tiga kerbau dalam semak, level paling panjang |
-| 26 | Tapak baharu | 31 | semua peraturan dan enam belas tolakan, kemudian kenduri kedua |
+| 26 | Tapak kedua | 31 | semua peraturan dan enam belas tolakan, kemudian kenduri kedua |
 
 Jumlah par ialah 134 untuk bahagian 1 dan 512 untuk seluruh game.
 

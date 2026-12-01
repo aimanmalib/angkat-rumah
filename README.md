@@ -29,7 +29,7 @@ jam on 7 November 2026; its first commit is `61ffb43` and the history shows the 
 |---|---|
 | ![Title screen at dusk: twenty villagers carry the house towards a buffalo asleep on the track](docs/media/shot-1-title.png) | ![Level 6 halfway: the house beside a low fence](docs/media/shot-2-level-6.png) |
 | ![Level 7 won: lanterns rise and leaves fall](docs/media/shot-3-level-won.png) | ![The feast after level 10, at the end of the first house](docs/media/shot-5-feast.png) |
-| ![The level select: part 1 finished, part 2 (the second house) open at level 11](docs/media/shot-6-level-select.png) | ![Level 17, between two rivers: the house crosses on the planks and a nudged buffalo wakes](docs/media/shot-7-level-17.png) |
+| ![The level select: part 1 finished, part 2 (the second house) open at level 11](docs/media/shot-6-level-select.png) | ![Level 19, between two rivers: the house crosses on the planks and a nudged buffalo wakes](docs/media/shot-7-level-19.png) |
 
 ## Play it: judging quick start
 
@@ -93,7 +93,7 @@ There are two parts, one house each. Each part runs from morning to dusk and end
 | 7 | The sleeping buffalo | Kerbau tidur | 12 | a buffalo lies on the new plot: nudge it off |
 | 8 | Buffalo in the lane | Kerbau di lorong | 19 | a buffalo asleep in the only gap; the house must turn first |
 | 9 | Fence maze | Labirin pagar | 28 | fences and two buffaloes, one shortest route |
-| 10 | The last plot | Tapak terakhir | 25 | everything at once, then the feast |
+| 10 | The first plot | Tapak pertama | 25 | everything at once, then the feast |
 
 ### Part 2: the second house
 
@@ -105,16 +105,16 @@ There are two parts, one house each. Each part runs from morning to dusk and end
 | 14 | Rows of fences | Barisan pagar | 20 | the floor over the fences, the carriers between them, two buffaloes |
 | 15 | Two crossings | Dua lintasan | 15 | no buffalo: a wide stream crossed on two planks three tiles apart |
 | 16 | Turn and turn again | Pusing lagi | 20 | five turns in a tight yard with one buffalo |
-| 17 | Between two rivers | Antara dua sungai | 28 | two streams with planks, two buffaloes |
-| 18 | Three buffaloes | Tiga ekor kerbau | 24 | three buffaloes in one paddock |
-| 19 | The fence pens | Kandang pagar | 22 | fence pens and two buffaloes |
+| 17 | Buffaloes at the bridge | Kerbau di titi | 22 | three buffaloes around a footbridge |
+| 18 | The fence pens | Kandang pagar | 22 | fence pens and two buffaloes |
+| 19 | Between two rivers | Antara dua sungai | 28 | two streams with planks, two buffaloes |
 | 20 | Paddy channels | Parit sawah | 18 | no buffalo: channels crossed on single planks |
-| 21 | Buffaloes at the bridge | Kerbau di titi | 22 | three buffaloes around a footbridge |
-| 22 | The orchard | Dusun | 28 | two buffaloes among bushes and palms |
+| 21 | The orchard | Dusun | 28 | two buffaloes among bushes and palms |
+| 22 | River and fence | Sungai dan pagar | 25 | a river, fences and three buffaloes |
 | 23 | Chickens and buffaloes | Ayam dan kerbau | 30 | chickens stop the carriers, buffaloes stop the floor |
-| 24 | River and fence | Sungai dan pagar | 25 | a river, fences and three buffaloes |
+| 24 | Three buffaloes | Tiga ekor kerbau | 24 | three buffaloes in one paddock |
 | 25 | The thicket | Semak samun | 38 | three buffaloes in the bushes, the longest level |
-| 26 | The new plot | Tapak baharu | 31 | every rule and sixteen nudges, then the second feast |
+| 26 | The second plot | Tapak kedua | 31 | every rule and sixteen nudges, then the second feast |
 
 Total par is 134 for part 1 and 512 for the whole game.
 

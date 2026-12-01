@@ -28,7 +28,7 @@ Label medan borang jam dibaca dari halaman entri awam jam (24 Nov 2026).
 | AI disclosure (medan halaman projek) | Ya, ada kandungan dijana AI: **Code, Graphics, Sounds, Text**. Seni dan gelung muzik ditulis sebagai kod oleh ejen; kesan bunyi = rakaman CC0 buatan manusia. |
 | Community | Comments: ya |
 | Cover image | `docs/media/cover-630x500.png` |
-| Screenshots | `docs/media/angkat-rumah.gif` dahulu, kemudian `shot-1-title.png`, `shot-2-level-6.png`, `shot-4-level-10.png`, `shot-5-feast.png` |
+| Screenshots | `docs/media/angkat-rumah.gif` dahulu, kemudian `shot-1-title.png`, `shot-6-level-select.png` (v1.3.0: dua bahagian), `shot-7-level-19.png` (v1.3.0), `shot-2-level-6.png`, `shot-4-level-10.png`, `shot-5-feast.png` |
 | Release status · Pricing | Released · No payments |
 | Visibility | **Public** sebelum menekan Submit di halaman jam |
 

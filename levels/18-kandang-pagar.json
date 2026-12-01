@@ -1,6 +1,6 @@
 {
-  "id": 19,
-  "nama_kunci": "level.19.nama",
+  "id": 18,
+  "nama_kunci": "level.18.nama",
   "baris": [
     "HHPTPPPPTPHH",
     "HHS.......HH",
@@ -24,5 +24,5 @@
   },
   "par": 22,
   "konsep": "kerbau",
-  "masa_hari": 0.4
+  "masa_hari": 0.35
 }

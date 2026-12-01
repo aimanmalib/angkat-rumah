@@ -51,8 +51,8 @@
   },
   "bahagian2": {
     "pilih": "shot-6-level-select.png",
-    "level": 17,
+    "level": 19,
     "langkah": 8,
-    "fail_level": "shot-7-level-17.png"
+    "fail_level": "shot-7-level-19.png"
   }
 }
