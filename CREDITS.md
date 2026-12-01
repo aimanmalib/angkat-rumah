@@ -30,6 +30,7 @@ in personal and commercial projects").
 | `kenduri.mp3` | the feast card | Music Jingles, https://kenney.nl/assets/music-jingles | `Pizzicato jingles/jingles_PIZZI07.ogg` |
 
 Generated in code (Web Audio, no files): the rooster's crow (no CC0 crow was found), the sleeping buffalo's snort
-(v1.2.0), and the music loop. Since v1.2.0 the loop is a composed eight-bar pentatonic tune with a bass line, a rebana
+(v1.2.0), the kampung ambience (v1.3.1: sparrow chirps and the coo of a zebra dove, burung merbuk, by morning; crickets by
+dusk; `src/audio/suasana.ts`, config `audio.suasana`), and the music loop. Since v1.2.0 the loop is a composed eight-bar pentatonic tune with a bass line, a rebana
 (frame drum) pattern and a soft gong, at most 20 s long, written in `src/audio/gelung.ts` and shaped by
 `public/config/game.json` `audio.muzik` (seed, tempo, scale). Audio: partly generated in code.

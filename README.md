@@ -146,7 +146,7 @@ Game Off entries are rated by other participants. This is where each category ca
 |---|---|
 | Gameplay | 26 levels in two parts, each checked by a breadth-first solver: par, number of shortest solutions and the rules it must need. Levels 1 to 6 have no dead end further than three steps from a shortest path. From level 7 a sleeping buffalo the carriers can nudge joins in, so the house and the buffaloes are searched together. The second house (levels 11 to 26) mixes every rule: thirteen levels with one to three buffaloes, up to 7,633 positions within par moves, one or two shortest solutions each, and three without buffaloes that keep the three-step rule. A nudge cannot be walked back: when one blocks the plot, the game says so at once and Undo takes it back, and a Skip button is there for anyone stuck. |
 | Graphics | Every pixel is drawn in code with Canvas 2D (`src/render/seni/`): a top-down kampung from morning to dusk in each part (levels 1 to 10, then 11 to 26), twenty villagers on the title screen, lanterns, a Malay roof with crossed gable ends, and a sleeping water buffalo that wakes with a start when nudged. No image files, no image generator. |
-| Audio | Human-made CC0 sound effects by Kenney for footsteps, wood creaks and a three-beat drum on a win. The rooster, the buffalo's snort and the music, a composed eight-bar pentatonic tune with a rebana (frame drum) pattern and a soft gong, are generated in code with Web Audio (`src/audio/`). Full list in `CREDITS.md`. |
+| Audio | Human-made CC0 sound effects by Kenney for footsteps, wood creaks and a three-beat drum on a win. The rooster, the buffalo's snort, a kampung ambience that follows the time of day (sparrows and the soft coo of a zebra dove, *burung merbuk*, in the morning; crickets at dusk) and the music, a composed eight-bar pentatonic tune with a rebana (frame drum) pattern and a soft gong, are generated in code with Web Audio (`src/audio/`). Full list in `CREDITS.md`. |
 | Innovation | The house is the cursor. Its two kinds of tile (floor that passes over, ends that need ground) turn a plain grid into a puzzle about where twelve people put their feet. A sleeping buffalo that only the carriers can nudge adds pushing: the floor that passes over fences cannot pass over it. |
 | Theme interpretation | "Shift" read as a verb a whole village once did together: to shift house. The title screen says it: *shift (verb): to move house.* |
 | Overall | A finished game in two languages with 26 levels in two parts, playable on a phone or a desktop browser, with a tradition card that cites its sources. |
@@ -208,7 +208,7 @@ Node 22.23.1, pnpm 12.9.1, Vite 8.3.6, TypeScript 6.0.3, Vitest 5.1.0, Playwrigh
 | `tools/selesai.ts` | The breadth-first solver behind `pnpm levels:par` and the level tests. |
 | `levels/NN-slug.json` | One file per level: the grid, the start, the stones, the par. |
 | `src/render/seni/` | All the art, drawn in code: ground, house, villagers, objects, lanterns, the feast. |
-| `src/audio/` | Web Audio engine, the generated rooster, buffalo snort and music loop. |
+| `src/audio/` | Web Audio engine, the generated rooster, buffalo snort, kampung ambience and music loop. |
 | `public/config/game.json` | Every value that may change: palette, art and animation timings, Skip thresholds, swipe distances, audio files and music seed, size limit, tradition sources. Read at runtime and checked on load. |
 | `src/i18n/en.json`, `ms.json` | Every word on screen, in English and Malay. |
 | `e2e/` | Playwright tests for WebKit (iPhone 13) and Chromium. |
@@ -218,8 +218,8 @@ Node 22.23.1, pnpm 12.9.1, Vite 8.3.6, TypeScript 6.0.3, Vitest 5.1.0, Playwrigh
 - An AI coding agent (Claude, run by the author's own build pipeline) wrote the code, the level layouts, the in-code art and
   the English and Malay text.
 - A person chose the idea and approved the art direction from screenshots of the title screen and level 3.
-- The sound effects are human-made CC0 recordings by Kenney; the rooster, the buffalo's snort and the music loop are
-  generated in code.
+- The sound effects are human-made CC0 recordings by Kenney; the rooster, the buffalo's snort, the ambience and the music
+  loop are generated in code.
 - Every level was checked by a solver; no image in the game or this repository was made by an image generator.
 - The full account, with tools, checks and limits, is in [`AI_USAGE.md`](AI_USAGE.md).
 - The commit history shows the order the work was done in; technical decisions are logged in `docs/02-DECISIONS.md` (in
@@ -228,7 +228,7 @@ Node 22.23.1, pnpm 12.9.1, Vite 8.3.6, TypeScript 6.0.3, Vitest 5.1.0, Playwrigh
 ### AI disclosure
 
 Jam AI disclosure: **Almost everything - predominantly AI-generated**. AI wrote the code, the art (drawn in code), the
-levels, the text and the code that generates the music loop, the rooster and the buffalo's snort. The sound effects are human-made CC0
+levels, the text and the code that generates the music loop, the ambience, the rooster and the buffalo's snort. The sound effects are human-made CC0
 recordings by Kenney (see `CREDITS.md`). The game uses no AI at runtime and sends nothing over the network.
 
 ## The tradition and sources

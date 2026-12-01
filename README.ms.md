@@ -144,7 +144,7 @@ Entri Game Off dinilai oleh peserta lain. Di sinilah setiap kategori boleh dinil
 |---|---|
 | Gameplay | 26 level dalam dua bahagian, setiap satu disemak penyelesai carian luas: par, bilangan penyelesaian terpendek dan peraturan yang mesti diperlukan. Level 1 hingga 6 tiada jalan mati lebih tiga langkah dari laluan terpendek. Dari level 7 kerbau tidur yang boleh ditolak pengusung turut serta, jadi rumah dan kerbau dicari bersama. Rumah kedua (level 11 hingga 26) mencampur semua peraturan: tiga belas level dengan satu hingga tiga ekor kerbau, sehingga 7,633 kedudukan dalam langkah par, satu atau dua penyelesaian terpendek setiap satu, dan tiga level tanpa kerbau yang kekal dengan peraturan tiga langkah. Tolakan tidak boleh diundur dengan berjalan: bila satu tolakan menutup tapak, game memberitahunya serta-merta dan Buat asal mengambilnya balik, dan butang Langkau ada untuk sesiapa yang tersangkut. |
 | Grafik | Setiap piksel dilukis kod dengan Canvas 2D (`src/render/seni/`): kampung dilihat dari atas, dari pagi hingga senja dalam setiap bahagian (level 1 hingga 10, kemudian 11 hingga 26), dua puluh orang kampung di skrin tajuk, lampion, atap Melayu dengan silang gunting, dan kerbau tidur yang terjaga terkejut bila ditolak. Tiada fail imej, tiada penjana imej. |
-| Audio | Kesan bunyi CC0 buatan manusia oleh Kenney untuk langkah kaki, keriut kayu dan tiga pukulan gendang bila menang. Kokok ayam, dengus kerbau dan muzik, lagu pentatonik lapan bar yang digubah dengan corak rebana dan gong lembut, dijana kod dengan Web Audio (`src/audio/`). Senarai penuh dalam `CREDITS.md`. |
+| Audio | Kesan bunyi CC0 buatan manusia oleh Kenney untuk langkah kaki, keriut kayu dan tiga pukulan gendang bila menang. Kokok ayam, dengus kerbau, bunyi suasana kampung yang mengikut waktu (pipit dan dekur burung merbuk pada waktu pagi, cengkerik pada waktu senja) dan muzik, lagu pentatonik lapan bar yang digubah dengan corak rebana dan gong lembut, dijana kod dengan Web Audio (`src/audio/`). Senarai penuh dalam `CREDITS.md`. |
 | Inovasi | Rumah itulah kursor. Dua jenis petaknya (lantai yang melepasi, hujung yang perlukan tanah) mengubah grid biasa menjadi teka-teki tentang di mana dua belas orang meletakkan kaki. Kerbau tidur yang hanya boleh ditolak pengusung menambah unsur tolak: lantai yang melepasi pagar tidak boleh melepasinya. |
 | Tafsiran tema | "Shift" dibaca sebagai kata kerja yang pernah dibuat sekampung bersama: mengalihkan rumah. Skrin tajuk menyebutnya: *shift (verb): to move house.* |
 | Keseluruhan | Game yang siap dalam dua bahasa dengan 26 level dalam dua bahagian, boleh dimainkan di telefon atau pelayar desktop, dengan kad tradisi yang memetik sumbernya. |
@@ -193,7 +193,8 @@ Diukur pada 1 Disember 2026 (UTC) atas kod tag `v1.3.0`; sejak tag itu, hanya do
 - Ejen pengekodan AI (Claude, dijalankan oleh saluran binaan pengarang sendiri) menulis kod, susun atur level, seni dalam
   kod serta teks Inggeris dan Melayu.
 - Seorang manusia memilih idea dan meluluskan arah seni daripada tangkapan skrin tajuk dan level 3.
-- Kesan bunyi ialah rakaman CC0 buatan manusia oleh Kenney; kokok ayam, dengus kerbau dan gelung muzik dijana kod.
+- Kesan bunyi ialah rakaman CC0 buatan manusia oleh Kenney; kokok ayam, dengus kerbau, bunyi suasana dan gelung muzik dijana
+  kod.
 - Setiap level disemak penyelesai; tiada imej dalam game atau repo ini dibuat oleh penjana imej.
 - Butiran penuh (alat, semakan dan had) ada dalam [`AI_USAGE.md`](AI_USAGE.md) (bahasa Inggeris).
 - Sejarah komit menunjukkan urutan kerja; keputusan teknikal direkod dalam `docs/02-DECISIONS.md`.
@@ -201,7 +202,7 @@ Diukur pada 1 Disember 2026 (UTC) atas kod tag `v1.3.0`; sejak tag itu, hanya do
 ### Pengisytiharan AI
 
 Pengisytiharan AI jam: **Almost everything - predominantly AI-generated** (hampir semuanya dijana AI). AI menulis kod, seni
-(dilukis dengan kod), level, teks dan kod yang menjana gelung muzik, kokok ayam dan dengus kerbau. Kesan bunyi ialah rakaman CC0 buatan
+(dilukis dengan kod), level, teks dan kod yang menjana gelung muzik, bunyi suasana, kokok ayam dan dengus kerbau. Kesan bunyi ialah rakaman CC0 buatan
 manusia oleh Kenney (lihat `CREDITS.md`). Game ini tidak menggunakan AI semasa dimainkan dan tidak menghantar apa-apa melalui
 rangkaian.
 
