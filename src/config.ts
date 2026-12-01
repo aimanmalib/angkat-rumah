@@ -79,6 +79,19 @@ export interface ConfigMuzik {
   asas_hz: number;
 }
 
+/** Kampung ambience (v1.3.1): two generated loops, birds by morning and crickets by dusk, mixed by the scene's time of day. */
+export interface ConfigSuasana {
+  volum: number;
+  /** Loop length in seconds. */
+  saat: number;
+  benih: number;
+  /** Birds at full volume up to this time of day, crickets at full volume from `senja_dari`; a cross-fade between. */
+  pagi_hingga: number;
+  senja_dari: number;
+  burung: { jeda_min: number; jeda_maks: number; hz_min: number; hz_maks: number; merbuk_hz: number; merbuk_jeda: number };
+  cengkerik: { bilangan: number; hz: number; rentak_saat: number; denyut: number; denyut_saat: number };
+}
+
 export interface ConfigAudio {
   /** Folder of the sound files, relative to the page (no network beyond the bundle, D18). */
   laluan: string;
@@ -88,6 +101,7 @@ export interface ConfigAudio {
   /** Offsets (ms) of the three kompang hits on a win. */
   kompang_ketuk_ms: number[];
   muzik: ConfigMuzik;
+  suasana: ConfigSuasana;
 }
 
 export interface ConfigGame {
@@ -238,6 +252,24 @@ function semakMuzik(m: Partial<ConfigMuzik> | undefined): string[] {
   return salah;
 }
 
+function semakSuasana(x: Partial<ConfigSuasana> | undefined): string[] {
+  if (!x || typeof x !== 'object') return ['audio.suasana tiada'];
+  const salah: string[] = [];
+  if (!pecahan(x.volum)) salah.push('audio.suasana.volum 0..1');
+  if (!nomborPositif(x.saat) || x.saat > 30) salah.push('audio.suasana.saat 0..30');
+  if (typeof x.benih !== 'number' || !Number.isInteger(x.benih)) salah.push('audio.suasana.benih mesti integer');
+  if (!pecahan(x.pagi_hingga) || !pecahan(x.senja_dari) || x.pagi_hingga! >= x.senja_dari!) salah.push('audio.suasana pagi_hingga < senja_dari, 0..1');
+  const b = x.burung;
+  if (!b || !(['jeda_min', 'jeda_maks', 'hz_min', 'hz_maks', 'merbuk_hz', 'merbuk_jeda'] as const).every((k) => nomborPositif(b[k])) || b.jeda_min > b.jeda_maks || b.hz_min > b.hz_maks) {
+    salah.push('audio.suasana.burung tidak sah');
+  }
+  const c = x.cengkerik;
+  if (!c || !(['bilangan', 'hz', 'rentak_saat', 'denyut', 'denyut_saat'] as const).every((k) => nomborPositif(c[k])) || !Number.isInteger(c.bilangan) || !Number.isInteger(c.denyut)) {
+    salah.push('audio.suasana.cengkerik tidak sah');
+  }
+  return salah;
+}
+
 function semakAudio(a: Partial<ConfigAudio> | undefined): string[] {
   if (!a || typeof a !== 'object') return ['audio tiada'];
   const salah: string[] = [];
@@ -252,7 +284,7 @@ function semakAudio(a: Partial<ConfigAudio> | undefined): string[] {
   if (!Array.isArray(a.kompang_ketuk_ms) || a.kompang_ketuk_ms.length === 0 || !a.kompang_ketuk_ms.every((x) => typeof x === 'number' && x >= 0)) {
     salah.push('audio.kompang_ketuk_ms mesti senarai ms');
   }
-  return [...salah, ...semakMuzik(a.muzik)];
+  return [...salah, ...semakMuzik(a.muzik), ...semakSuasana(a.suasana)];
 }
 
 /** Returns a list of problems; empty list = valid. Pure, so tests and the loader share it. */

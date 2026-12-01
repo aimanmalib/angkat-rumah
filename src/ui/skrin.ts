@@ -1,4 +1,5 @@
 import { EnjinAudio } from '../audio/enjin';
+import { masaAdegan } from '../audio/suasana';
 import { bunyiPeralihan } from '../audio/peristiwa';
 import type { ConfigGame } from '../config';
 import { KAMUS, t, tf, type Bahasa } from '../i18n';
@@ -81,6 +82,7 @@ export function mulaPermainan(cfg: ConfigGame, levels: readonly Level[], bahasaM
     document.documentElement.dataset.audio = k;
   };
   enjin.setSenyap(aliran.senyap);
+  enjin.setMasaHari(masaAdegan(aliran.skrin, aliran.keadaan.level.masa_hari, cfg.seni));
   const pandangan: Pandangan = { sorotPusing: false, gerakan: mulaGerakan(aliran.keadaan) };
   let jelma = { skala: 1, x: 0, y: 0 };
   /** Height of the feast card over the scene, in CSS px, measured when it is shown and kept for the tradition card. */
@@ -261,6 +263,7 @@ export function mulaPermainan(cfg: ConfigGame, levels: readonly Level[], bahasaM
     const sebelum = aliran;
     aliran = jalankan(aliran, p, Date.now());
     enjin.setSenyap(aliran.senyap);
+    enjin.setMasaHari(masaAdegan(aliran.skrin, aliran.keadaan.level.masa_hari, cfg.seni));
     for (const bunyi of bunyiPeralihan(sebelum, aliran, p)) enjin.main(bunyi);
     pandangan.gerakan = kemasGerakan(pandangan.gerakan, sebelum, aliran, p, performance.now(), cfg);
     if (aliran.tolakan && aliran.tolakan !== sebelum.tolakan) {

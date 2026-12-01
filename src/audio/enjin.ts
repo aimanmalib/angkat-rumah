@@ -1,5 +1,6 @@
-import { NAMA_SFX, tempohGelung, type ConfigAudio, type ConfigMuzik, type NamaSfx } from '../config';
+import { NAMA_SFX, tempohGelung, type ConfigAudio, type ConfigMuzik, type ConfigSuasana, type NamaSfx } from '../config';
 import { susunGelung, type Not } from './gelung';
+import { campurSuasana, susunBurung, susunCengkerik, type BunyiSuasana } from './suasana';
 import type { Peristiwa } from './peristiwa';
 
 /**
@@ -153,11 +154,71 @@ export function renderGelung(sampleRate: number, m: ConfigMuzik): Promise<AudioB
   return renderNot(sampleRate, tempohGelung(m), susunGelung(m));
 }
 
+/** One ambience call into `keluar` (offline): a sparrow chirp, a dove's coo or a cricket pulse, placed left or right. */
+function mainSuasana(ctx: BaseAudioContext, keluar: AudioNode, b: BunyiSuasana): void {
+  const t = b.mula;
+  const osc = ctx.createOscillator();
+  const kuat = ctx.createGain();
+  const pan = ctx.createStereoPanner();
+  pan.pan.value = b.pan;
+  osc.type = 'sine';
+  if (b.jenis === 'kicau') {
+    // A sparrow's chirp: a quick fall in pitch.
+    osc.frequency.setValueAtTime(b.hz * 1.18, t);
+    osc.frequency.exponentialRampToValueAtTime(b.hz * 0.82, t + b.tempoh);
+    kuat.gain.setValueAtTime(0.0001, t);
+    kuat.gain.exponentialRampToValueAtTime(0.1 * b.kuat, t + 0.006);
+    kuat.gain.exponentialRampToValueAtTime(0.0001, t + b.tempoh);
+  } else if (b.jenis === 'merbuk') {
+    // A zebra dove's coo: a soft low note that rolls (a fast flutter in loudness) and sinks a little at the end.
+    osc.frequency.setValueAtTime(b.hz, t);
+    osc.frequency.exponentialRampToValueAtTime(b.hz * 0.95, t + b.tempoh);
+    const getar = ctx.createOscillator();
+    const dalam = ctx.createGain();
+    getar.frequency.value = 23;
+    dalam.gain.value = 0.35;
+    const rata = ctx.createGain();
+    rata.gain.value = 0.65;
+    getar.connect(dalam).connect(rata.gain);
+    kuat.gain.setValueAtTime(0.0001, t);
+    kuat.gain.exponentialRampToValueAtTime(0.14 * b.kuat, t + 0.04);
+    kuat.gain.setValueAtTime(0.14 * b.kuat, t + b.tempoh * 0.6);
+    kuat.gain.exponentialRampToValueAtTime(0.0001, t + b.tempoh);
+    osc.connect(rata).connect(kuat).connect(pan).connect(keluar);
+    getar.start(t);
+    getar.stop(t + b.tempoh + 0.02);
+    osc.start(t);
+    osc.stop(t + b.tempoh + 0.02);
+    return;
+  } else {
+    // A cricket: one short, bright pulse; trains of them make the chirp.
+    osc.frequency.value = b.hz;
+    kuat.gain.setValueAtTime(0.0001, t);
+    kuat.gain.exponentialRampToValueAtTime(0.2 * b.kuat, t + 0.004);
+    kuat.gain.exponentialRampToValueAtTime(0.0001, t + b.tempoh);
+  }
+  osc.connect(kuat).connect(pan).connect(keluar);
+  osc.start(t);
+  osc.stop(t + b.tempoh + 0.02);
+}
+
+/** Renders one ambience loop (birds or crickets) once, offline, in stereo. */
+export async function renderSuasana(sampleRate: number, s: ConfigSuasana, jenis: 'burung' | 'cengkerik'): Promise<AudioBuffer> {
+  const ctx = new OfflineAudioContext(2, Math.ceil(s.saat * sampleRate), sampleRate);
+  const bunyi = jenis === 'burung' ? susunBurung(s) : susunCengkerik(s);
+  for (const b of bunyi) mainSuasana(ctx, ctx.destination, b);
+  return ctx.startRendering();
+}
+
 export class EnjinAudio {
   private ctx: AudioContext | null = null;
   private induk: GainNode | null = null;
   private busSfx: GainNode | null = null;
   private busMuzik: GainNode | null = null;
+  /** Ambience (v1.3.1): one gain per loop under a shared bus, faded by `setMasaHari`. */
+  private kuatBurung: GainNode | null = null;
+  private kuatCengkerik: GainNode | null = null;
+  private masaHari = 0.74;
   private readonly buffer = new Map<string, AudioBuffer>();
   private hingar: AudioBuffer | null = null;
   private senyap = false;
@@ -196,10 +257,46 @@ export class EnjinAudio {
     this.busMuzik = ctx.createGain();
     this.busMuzik.gain.value = this.cfg.volum_muzik;
     this.busMuzik.connect(this.induk);
+    const busSuasana = ctx.createGain();
+    busSuasana.gain.value = this.cfg.suasana.volum;
+    busSuasana.connect(this.induk);
+    const campur = campurSuasana(this.cfg.suasana, this.masaHari);
+    this.kuatBurung = ctx.createGain();
+    this.kuatBurung.gain.value = campur.burung;
+    this.kuatBurung.connect(busSuasana);
+    this.kuatCengkerik = ctx.createGain();
+    this.kuatCengkerik.gain.value = campur.cengkerik;
+    this.kuatCengkerik.connect(busSuasana);
     ctx.addEventListener('statechange', () => this.onKeadaan?.(ctx.state));
     this.onKeadaan?.(ctx.state);
     void this.muatSemua(ctx);
     void this.mulaMuzik(ctx);
+    void this.mulaSuasana(ctx);
+  }
+
+  private async mulaSuasana(ctx: AudioContext): Promise<void> {
+    try {
+      for (const [jenis, keluar] of [['burung', this.kuatBurung], ['cengkerik', this.kuatCengkerik]] as const) {
+        const buf = await renderSuasana(ctx.sampleRate, this.cfg.suasana, jenis);
+        const src = ctx.createBufferSource();
+        src.buffer = buf;
+        src.loop = true;
+        src.connect(keluar!);
+        src.start();
+      }
+    } catch {
+      // No ambience is not an error the player needs to see.
+    }
+  }
+
+  /** The scene's time of day (0 morning .. 1 dusk): birds fade out and crickets in over about a second. */
+  setMasaHari(m: number): void {
+    if (m === this.masaHari) return;
+    this.masaHari = m;
+    if (!this.ctx || !this.kuatBurung || !this.kuatCengkerik) return;
+    const campur = campurSuasana(this.cfg.suasana, m);
+    this.kuatBurung.gain.setTargetAtTime(campur.burung, this.ctx.currentTime, 0.4);
+    this.kuatCengkerik.gain.setTargetAtTime(campur.cengkerik, this.ctx.currentTime, 0.4);
   }
 
   private async muatSemua(ctx: AudioContext): Promise<void> {
