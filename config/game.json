@@ -184,5 +184,14 @@
         "url": "https://en.wikipedia.org/wiki/Bayanihan"
       }
     ]
+  },
+  "laman": {
+    "url": "https://aimanmalib.github.io/angkat-rumah/",
+    "imej_sosial": {
+      "url": "https://raw.githubusercontent.com/aimanmalib/angkat-rumah/v1.3.6/docs/media/social-1200x630.jpg",
+      "lebar": 1200,
+      "tinggi": 630
+    },
+    "warna_tema": "#1b1712"
   }
 }
