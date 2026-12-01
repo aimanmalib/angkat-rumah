@@ -25,15 +25,16 @@ semasa runtime, tiada imej AI, tiada lebih 10 level, tiada muat naik itch atau r
 
 (Pembina: GANTI blok ini setiap potongan; jangan tambah blok bertarikh.)
 
-- **P0 hingga P11 ✅, J1 hingga J9 ✅ (J3 dilangkau, J5 separa; D-48 hingga D-51), PJ1 ✅ (kerbau tidur, D-53).**
-- **Pakej hantar = tag `v1.2.1` (`c57d201`, D-55), Release v1.2.1 IMMUTABLE, zip 96,909 bait sha256 `2bdfc71c…`** di FILE DROP
-  (`game-off-2026-angkat-rumah-web-v1.2.1.zip`); cermin Pages https://aimanmalib.github.io/angkat-rumah/ = v1.2.1; draf itch memainkan v1.2.1.
-  v1.2.0 (D-54, atas arahan pemilik): kerbau terjaga + dengus, semua level terbuka, kerbau di skrin tajuk, muzik bersusun, L8 ↔ L9, pembaikan
-  red team v1.1.0. v1.2.1 (D-55): carian buntu khusus selepas red team v1.2.0, lencana kad level 7. Ujian: 306 unit, e2e Pages 38/38.
+- **P0 hingga P11 ✅, J1 hingga J9 ✅ (J3 dilangkau, J5 separa; D-48 hingga D-51), PJ1 ✅ (kerbau tidur, D-53), v1.2.x ✅ (D-54, D-55).**
+- **Pakej hantar = tag `v1.3.1` (`8a1c366`), Release v1.3.1 IMMUTABLE, zip 100,818 bait sha256 `e0ceced8…`** (dua binaan sama, zip:semak
+  14/14) di FILE DROP (`game-off-2026-angkat-rumah-web-v1.3.1.zip`); Pages https://aimanmalib.github.io/angkat-rumah/ = v1.3.1; draf itch
+  memainkan v1.3.1 (upload 20984805; v1.3.0 dan yang lebih lama disorok). v1.3.0 (D-56, D-57, matlamat pemilik 1 Dis 11:36 MYT):
+  bahagian 2 «rumah kedua» L11–L26, kenduri selepas L10 dan L26, tajuk bahagian + anak panah di pilih level, pembaikan red team v1.3.0.
+  v1.3.1 (D-58): bunyi suasana kampung dijana kod, pembaikan semakan bebas. Sandaran: v1.3.0 (26 level tanpa suasana), v1.2.1 (10 level).
 - **Beku kod 2 Dis 01:37 MYT (D-54).** FAQ jam: kemas kini dibenarkan dalam tempoh hantar (hingga 2 Dis 05:37 MYT); selepas undian bermula,
   pembaikan pepijat kritikal sahaja, dengan nota. Release repo ini immutable: versi baharu = tag + release baharu.
-- **Seterusnya P12 (pemilik hantar di itch ikut `docs/HANTAR.md`)**, kemudian tertib J9 (pautan itch ke README DAHULU, baru `dihantar`) dan P13.
-  Belum: pemilik main L7–L10 di telefon; pemilik padam 4 tangkapan lama di draf itch.
+- **Seterusnya P12 (pemilik «go» → sesi set Public + borang jam ikut `docs/HANTAR.md` §3 → pemilik tekan Submit)**, kemudian tertib J9
+  (pautan itch ke README DAHULU, baru `dihantar`) dan P13. Belum: pemilik padam 5 tangkapan lama di draf itch (kedudukan 7–11).
 
 ## Peraturan setiap potongan
 
