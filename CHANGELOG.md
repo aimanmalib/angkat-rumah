@@ -5,6 +5,15 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.3.4] - 2026-12-01
+
+### Fixed
+
+- On the itch page, the restart button no longer sits under itch's own fullscreen button. itch draws that button
+  (30 × 30 pixels) over the bottom-right corner of the embedded game, so a click on restart there made the page go
+  fullscreen instead; earlier versions had the same overlap. When the game runs in a frame, the action buttons now keep
+  that corner clear (config `sentuhan.sudut_bingkai_px`, 40). Played at the top level, as on GitHub Pages, nothing moves.
+
 ## [1.3.3] - 2026-12-01
 
 ### Changed
@@ -185,7 +194,8 @@ The first frozen build, made from 7 to 20 November 2026.
 - `pnpm zip`: the itch.io zip built from a git tag in a clean export, with the same sha256 every time; `pnpm zip:semak`
   serves it from a nested subfolder and plays it in WebKit and Chromium.
 
-[Unreleased]: https://github.com/aimanmalib/angkat-rumah/compare/v1.3.3...HEAD
+[Unreleased]: https://github.com/aimanmalib/angkat-rumah/compare/v1.3.4...HEAD
+[1.3.4]: https://github.com/aimanmalib/angkat-rumah/compare/v1.3.3...v1.3.4
 [1.3.3]: https://github.com/aimanmalib/angkat-rumah/compare/v1.3.2...v1.3.3
 [1.3.2]: https://github.com/aimanmalib/angkat-rumah/compare/v1.3.1...v1.3.2
 [1.3.1]: https://github.com/aimanmalib/angkat-rumah/compare/v1.3.0...v1.3.1
