@@ -43,7 +43,8 @@ repository: the code, `CREDITS.md`, the commit history and the decision log in `
   par (`pnpm levels:par`); `pnpm levels:semak` checks all 26 levels against their written par.
 - **Unit tests** run with Vitest; lint and typecheck run in the same local gate (`bash scripts/gerbang-ujian.sh`).
 - **End-to-end tests** run with Playwright in WebKit with the iPhone 13 profile and in desktop Chromium. They play every
-  level at par and check touch, pause, mute, language, layout at 320 px wide and a clean console.
+  level at par and check touch, pause, mute, language, layout at 320 px wide and a clean console. Before submission the
+  same tests also ran in Firefox and in desktop WebKit, the engine of Safari, against the deployed build.
 - **A separate review pass**, also run by an AI agent, read changes and the running game. Fixes it asked for are logged
   in `docs/02-DECISIONS.md` (for example D-22, D-31 and D-39).
 

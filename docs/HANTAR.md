@@ -7,8 +7,8 @@ Label medan borang jam dibaca dari halaman entri awam jam (24 Nov 2026).
 
 - Log masuk itch.io dengan akaun GitHub dan tekan **Join jam** di https://itch.io/jam/game-off-2026 jika belum.
 - Repo `aimanmalib/angkat-rumah` sudah AWAM (30 Nov 2026 UTC = 1 Dis MYT, D-48). Tutup hantar: **Rabu 2 Dis 2026 05:37 MYT** (1 Dis 13:37 PST).
-- Zip: `game-off-2026-angkat-rumah-web-v1.3.4.zip` di FILE DROP (dari tag `v1.3.4`, bahagian «Zip» di bawah; SUDAH dimuat naik ke draf itch,
-  upload 20987557). Sandaran: `…-v1.3.3.zip` (butang mula semula masih di bawah butang skrin penuh itch), `…-v1.3.2.zip` (papan kecil + pad sentiasa), `…-v1.3.1.zip` (tanpa pembaikan semakan ketiga), `…-v1.3.0.zip` (26 level tanpa bunyi suasana), `…-v1.2.1.zip` (10 level), `…-v1.2.0.zip` (amaran buntu tidak lengkap), `…-v1.1.0.zip` (kerbau tanpa
+- Zip: `game-off-2026-angkat-rumah-web-v1.3.5.zip` di FILE DROP (dari tag `v1.3.5`, bahagian «Zip» di bawah; SUDAH dimuat naik ke draf itch,
+  upload 20990675). Sandaran: `…-v1.3.4.zip` (klik adegan tajuk memunculkan pad dan papan kecil; ruang sudut dalam semua susun atur bingkai), `…-v1.3.3.zip` (butang mula semula masih di bawah butang skrin penuh itch), `…-v1.3.2.zip` (papan kecil + pad sentiasa), `…-v1.3.1.zip` (tanpa pembaikan semakan ketiga), `…-v1.3.0.zip` (26 level tanpa bunyi suasana), `…-v1.2.1.zip` (10 level), `…-v1.2.0.zip` (amaran buntu tidak lengkap), `…-v1.1.0.zip` (kerbau tanpa
   amaran buntu) dan `…-v1.0.1.zip` (tanpa kerbau).
 
 ## 1. Projek baharu di itch (Upload new project)
@@ -20,8 +20,8 @@ Label medan borang jam dibaca dari halaman entri awam jam (24 Nov 2026).
 | Short description or tagline (**EN**) | The whole village lifts a wooden stilt house. You steer it, one tile at a time. |
 | Classification | Games |
 | Kind of project | HTML |
-| Uploads | zip v1.3.4, tanda **This file will be played in the browser** (upload lama disorok) |
-| Viewport dimensions | **960 × 540**: butang Play kelihatan tanpa tatal pada laptop 1366 × 768. Papan 789 × 444 sejak v1.3.3 (pad tersembunyi sehingga papan ditekan; dengan pad 632 × 355, D-60); butang mula semula di atas butang skrin penuh itch sejak v1.3.4 (D-61, diuji dalam bingkai itch sebenar). 1152 × 648 memberi papan lebih besar (981 × 552 tanpa pad) tetapi butang Play jatuh di bawah lipatan pada skrin 768 px (D-52). Dengan zip v1.0.0: 1024 × 520. |
+| Uploads | zip v1.3.5, tanda **This file will be played in the browser** (upload lama disorok) |
+| Viewport dimensions | **960 × 540**: butang Play kelihatan tanpa tatal pada laptop 1366 × 768. Papan 789 × 444 sejak v1.3.3 (pad tersembunyi sehingga papan ditekan; dengan pad 632 × 355, D-60); butang mula semula di atas butang skrin penuh itch sejak v1.3.4 (D-61, diuji dalam bingkai itch sebenar); sejak v1.3.5 klik pada adegan tajuk tidak memunculkan pad, dan ruang sudut itu hanya dalam susun atur lebar (D-62, diuji dalam bingkai itch sebenar). 1152 × 648 memberi papan lebih besar (981 × 552 tanpa pad) tetapi butang Play jatuh di bawah lipatan pada skrin 768 px (D-52). Dengan zip v1.0.0: 1024 × 520. |
 | Frame options | Mobile friendly: ya (orientation **Landscape**) · Fullscreen button: ya · Automatically start: tidak · Enable scrollbars: tidak |
 | Banner (Edit theme) | Tiada: banner menolak bingkai game ke bawah dan menyembunyikan butang Play |
 | Genre | Puzzle |
@@ -72,7 +72,7 @@ Tiga baris pendek "Controls", "How it was made" dan "Credits" ialah tajuk kecil:
 > approved. The sound effects are CC0 recordings by Kenney. The music, the birds and crickets of the kampung, the rooster and the buffalo's snort are generated in code. No image,
 > voice or music generator was used, and the game uses no AI while it runs.
 >
-> The whole game is a 101,152 byte zip with no image files. Every level is checked by a solver. The source, the credits and
+> The whole game is a 101,172 byte zip with no image files. Every level is checked by a solver. The source, the credits and
 > the decision log are in the repository.
 >
 > Credits
@@ -115,9 +115,12 @@ manusia = idea, kelulusan rupa dari tangkapan skrin, dan kesan bunyi CC0 pihak k
 
 ## Zip
 
-- **v1.3.4 (untuk dihantar):** tag `v1.3.4` = komit `0b8f2c0` (1 Disember 2026 UTC, Release immutable). `pnpm zip v1.3.4`: 101,152 bait,
-  19 fail, sha256 `2a3c09aabc3bbf7ba487359f9e393b8a0719b5c4a89c48ea0edc65d0ab5c0da8`. FILE DROP: `game-off-2026-angkat-rumah-web-v1.3.4.zip`;
-  juga dilampirkan pada Release v1.3.4 di GitHub; Pages = binaan ini; draf itch upload 20987557.
+- **v1.3.5 (untuk dihantar):** tag `v1.3.5` = komit `8052a2a` (1 Disember 2026 UTC, Release immutable). `pnpm zip v1.3.5`: 101,172 bait,
+  19 fail, sha256 `b0927540b7b384e6a01ea6c9bed769ab566cc21ee80f6b9ed2f809d26067e393`. FILE DROP: `game-off-2026-angkat-rumah-web-v1.3.5.zip`;
+  juga dilampirkan pada Release v1.3.5 di GitHub; Pages = binaan ini; draf itch upload 20990675.
+- v1.3.4 (sandaran, klik adegan tajuk memunculkan pad): tag `v1.3.4` = komit `0b8f2c0` (1 Disember 2026 UTC, Release immutable). `pnpm zip v1.3.4`:
+  101,152 bait, 19 fail, sha256 `2a3c09aabc3bbf7ba487359f9e393b8a0719b5c4a89c48ea0edc65d0ab5c0da8`. FILE DROP:
+  `game-off-2026-angkat-rumah-web-v1.3.4.zip`; juga dilampirkan pada Release v1.3.4 di GitHub; draf itch upload 20987557 (disorok).
 - v1.3.3 (sandaran, butang mula semula di bawah butang skrin penuh itch): tag `v1.3.3` = komit `da5d369` (1 Disember 2026 UTC, Release
   immutable). `pnpm zip v1.3.3`: 101,071 bait, 19 fail, sha256 `bd21f46f10f3267d18dc1f9392365898416a7dfd9cd00b64eab507e697a21475`. FILE DROP:
   `game-off-2026-angkat-rumah-web-v1.3.3.zip`; juga dilampirkan pada Release v1.3.3 di GitHub.

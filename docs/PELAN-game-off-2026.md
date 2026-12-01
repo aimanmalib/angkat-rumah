@@ -26,13 +26,16 @@ semasa runtime, tiada imej AI, tiada lebih 10 level, tiada muat naik itch atau r
 (Pembina: GANTI blok ini setiap potongan; jangan tambah blok bertarikh.)
 
 - **P0 hingga P11 ✅, J1 hingga J9 ✅ (J3 dilangkau, J5 separa; D-48 hingga D-51), PJ1 ✅ (kerbau tidur, D-53), v1.2.x ✅ (D-54, D-55).**
-- **Pakej hantar = tag `v1.3.4` (`0b8f2c0`), Release v1.3.4 IMMUTABLE, zip 101,152 bait sha256 `2a3c09aa…`** (dua binaan sama, zip:semak
-  14/14) di FILE DROP (`game-off-2026-angkat-rumah-web-v1.3.4.zip`); Pages https://aimanmalib.github.io/angkat-rumah/ = v1.3.4; draf itch
-  memainkan v1.3.4 (upload 20987557; yang lebih lama disorok). v1.3.4 (D-61): butang mula semula tidak lagi di bawah butang skrin penuh
-  itch (diuji dalam bingkai itch sebenar). v1.3.3 (D-60, pemilik «go on semua»): papan desktop 789 × 444 dalam bingkai 960 × 540 (pad muncul
-  bila papan ditekan atau disentuh), bintang par, tangkapan + GIF baharu, tema halaman itch. v1.3.2 (D-59): pembaikan red team ketiga.
-  v1.3.0 (D-56, D-57): bahagian 2 L11–L26 + kenduri setiap bahagian. v1.3.1 (D-58): bunyi suasana kampung. Sandaran: v1.3.3, v1.3.2,
-  v1.3.0 (26 level tanpa suasana), v1.2.1 (10 level).
+- **Pakej hantar = tag `v1.3.5` (`8052a2a`), Release v1.3.5 IMMUTABLE, zip 101,172 bait sha256 `b0927540…`** (dua binaan sama, zip:semak
+  14/14) di FILE DROP (`game-off-2026-angkat-rumah-web-v1.3.5.zip`); Pages https://aimanmalib.github.io/angkat-rumah/ = v1.3.5; draf itch
+  memainkan v1.3.5 (upload 20990675; yang lebih lama disorok). v1.3.5 (D-62, red team keempat atas diff v1.3.2..v1.3.4, pemilik «double cek
+  n red team»): klik adegan tajuk tidak lagi memunculkan pad + papan kecil; ruang sudut itch hanya dalam susun atur lebar; had config;
+  ujian «tiada kawalan di atas papan» (diuji dalam bingkai itch sebenar). Red team yang sama: Firefox + WebKit desktop (enjin Safari)
+  atas Pages buat kali pertama (Firefox: ujian audio dalam bekas PulseAudio, hos tiada peranti bunyi; kit PL-123, PL-124). v1.3.4 (D-61):
+  butang mula semula tidak lagi di bawah butang skrin penuh itch. v1.3.3 (D-60, pemilik «go on semua»): papan desktop 789 × 444 dalam
+  bingkai 960 × 540, bintang par, tangkapan + GIF baharu, tema halaman itch. v1.3.2 (D-59): pembaikan red team ketiga. v1.3.0 (D-56,
+  D-57): bahagian 2 L11–L26 + kenduri setiap bahagian. v1.3.1 (D-58): bunyi suasana kampung. Sandaran: v1.3.4, v1.3.3, v1.3.2, v1.3.0
+  (26 level tanpa suasana), v1.2.1 (10 level).
 - **Beku kod 2 Dis 01:37 MYT (D-54).** FAQ jam: kemas kini dibenarkan dalam tempoh hantar (hingga 2 Dis 05:37 MYT); selepas undian bermula,
   pembaikan pepijat kritikal sahaja, dengan nota. Release repo ini immutable: versi baharu = tag + release baharu.
 - **Seterusnya P12 (pemilik «go» → sesi set Public + borang jam ikut `docs/HANTAR.md` §3 → pemilik tekan Submit)**, kemudian tertib J9
