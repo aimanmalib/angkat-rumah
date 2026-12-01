@@ -5,9 +5,23 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-01
+
+Part 2: a second house and sixteen new levels, 26 in all. Levels 1 to 10 are unchanged.
+
+### Added
+
+- Levels 11 to 26, the second house, with its own morning-to-dusk light and its own feast. Every new level is checked like
+  the first ten: the solver writes its par, and the tests hold its par range, the rules it must need, the number of
+  shortest solutions and, with buffaloes, how many positions lie within par. The dead-end warning is checked against the
+  rules on every position a nudge can lead to on every buffalo level.
+- The feast now follows the last level of each part, so a player who finishes the first house still sees it after
+  level 10.
+- The level select heads each part with its name and scrolls the current card into view.
+
 ## [1.2.1] - 2026-11-30
 
-The version submitted to Game Off 2026. It acts on an independent review of v1.2.0.
+It acts on an independent review of v1.2.0.
 
 ### Fixed
 

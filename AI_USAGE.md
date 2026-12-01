@@ -12,8 +12,11 @@ repository: the code, `CREDITS.md`, the commit history and the decision log in `
 ## What AI made
 
 - The TypeScript code: the rules engine, the renderer, input, audio playback and the menus.
-- The layouts of the ten levels. Levels 7 to 10 (v1.1.0) were found by a search over small edits to the earlier layouts,
-  scored with the game's own solver, and played to par by the end-to-end tests in two browser engines.
+- The layouts of the 26 levels. Levels 7 to 10 (v1.1.0) were found by a search over small edits to the earlier layouts,
+  scored with the game's own solver. Levels 11 to 26 (v1.3.0, the second house) were found the same way from rough
+  sketches drawn by the agent: a search over small edits, scored by a fast copy of the solver that was first checked to
+  give the same answers as the game's solver on the first ten levels, then each chosen layout re-checked by the game's own
+  solver and its tests. Every level is played to par by the end-to-end tests in two browser engines.
 - All the art. It is drawn in code with Canvas 2D at runtime; there are no image files in the game.
 - The English and Malay text in the game and in the documentation.
 - The tests: unit tests, the level solver and the end-to-end browser tests.
@@ -36,7 +39,7 @@ repository: the code, `CREDITS.md`, the commit history and the decision log in `
 ## How the work was checked
 
 - **Every level is solved by a program.** A breadth-first solver finds the shortest solution for each level and writes its
-  par (`pnpm levels:par`); `pnpm levels:semak` checks all ten levels against their written par.
+  par (`pnpm levels:par`); `pnpm levels:semak` checks all 26 levels against their written par.
 - **Unit tests** run with Vitest; lint and typecheck run in the same local gate (`bash scripts/gerbang-ujian.sh`).
 - **End-to-end tests** run with Playwright in WebKit with the iPhone 13 profile and in desktop Chromium. They play every
   level at par and check touch, pause, mute, language, layout at 320 px wide and a clean console.

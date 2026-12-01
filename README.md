@@ -16,8 +16,9 @@ sleeping water buffalo out of the way when one lies in their path.
 
 The jam theme is Shift, and the game takes it literally: you shift a house. The raised floor in the middle passes over low
 fences and streams, but the carriers at the two ends need firm ground or a footbridge under their feet. Turning the house
-swings those ends to new tiles, so every turn is a small question of where the carriers will stand. Ten levels run from
-morning to dusk, each with a shift count and a par, and the last one ends with a feast.
+swings those ends to new tiles, so every turn is a small question of where the carriers will stand. There are 26 levels in
+two parts, one house each: each part runs from morning to dusk and ends with a feast, and every level has a shift count
+and a par.
 
 Built for **Game Off 2026**, GitHub's annual game jam (November 2026), theme "Shift". This repository was created during the
 jam on 7 November 2026; its first commit is `61ffb43` and the history shows the order the work was done in.
@@ -27,12 +28,13 @@ jam on 7 November 2026; its first commit is `61ffb43` and the history shows the 
 | | |
 |---|---|
 | ![Title screen at dusk: twenty villagers carry the house towards a buffalo asleep on the track](docs/media/shot-1-title.png) | ![Level 6 halfway: the house beside a low fence](docs/media/shot-2-level-6.png) |
-| ![Level 7 won: lanterns rise and leaves fall](docs/media/shot-3-level-won.png) | ![The feast after the last level](docs/media/shot-5-feast.png) |
+| ![Level 7 won: lanterns rise and leaves fall](docs/media/shot-3-level-won.png) | ![The feast after level 10, at the end of the first house](docs/media/shot-5-feast.png) |
+| ![The level select: part 1 finished, part 2 (the second house) open at level 11](docs/media/shot-6-level-select.png) | ![Level 17, between two rivers: the house crosses on the planks and a nudged buffalo wakes](docs/media/shot-7-level-17.png) |
 
 ## Play it: judging quick start
 
 Play it now in the browser at **[aimanmalib.github.io/angkat-rumah](https://aimanmalib.github.io/angkat-rumah/)**: the v1.2.1 build, unpacked from the same zip that
-goes to itch.io. Press Play and pick a level (all ten are open; the sleeping buffalo arrives at level 7): arrow keys or WASD
+goes to itch.io. Press Play and pick a level (all 26 are open; the sleeping buffalo arrives at level 7 and the second house at level 11): arrow keys or WASD
 move the house and Q and E turn it; on a phone, swipe and tap the turn buttons. The itch page link is added here once the entry is submitted. You can also build it yourself in two
 commands (below). The release build is a 96,909 byte zip with 19 files
 that makes no network requests and runs from any subfolder of a web server; it is attached to the
@@ -73,9 +75,12 @@ yet finished.
   once; Z (Undo) takes the nudge back.
 - Win by setting the four corner posts on the four golden foundation stones.
 
-## The ten levels
+## The levels
 
 Par is the shortest solution, found by the solver and written into each level file by `pnpm levels:par`, never by hand.
+There are two parts, one house each. Each part runs from morning to dusk and ends with a feast.
+
+### Part 1: the first house
 
 | # | Level | Malay name | Par | What it teaches |
 |---|---|---|---|---|
@@ -90,7 +95,28 @@ Par is the shortest solution, found by the solver and written into each level fi
 | 9 | Fence maze | Labirin pagar | 28 | fences and two buffaloes, one shortest route |
 | 10 | The last plot | Tapak terakhir | 25 | everything at once, then the feast |
 
-Total par for the game is 134.
+### Part 2: the second house
+
+| # | Level | Malay name | Par | What it asks |
+|---|---|---|---|---|
+| 11 | Across the footbridge | Seberang titi | 18 | two buffaloes by a broad footbridge over a wide stream |
+| 12 | The chicken yard | Laman ayam | 20 | no buffalo: turn again and again to keep the carriers off the chickens |
+| 13 | Buffaloes on the plot | Kerbau di tapak | 19 | two buffaloes asleep beside the plot |
+| 14 | Rows of fences | Barisan pagar | 20 | the floor over the fences, the carriers between them, two buffaloes |
+| 15 | Two crossings | Dua lintasan | 15 | no buffalo: a wide stream crossed on two planks three tiles apart |
+| 16 | Turn and turn again | Pusing lagi | 20 | five turns in a tight yard with one buffalo |
+| 17 | Between two rivers | Antara dua sungai | 28 | two streams with planks, two buffaloes |
+| 18 | Three buffaloes | Tiga ekor kerbau | 24 | three buffaloes in one paddock |
+| 19 | The fence pens | Kandang pagar | 22 | fence pens and two buffaloes |
+| 20 | Paddy channels | Parit sawah | 18 | no buffalo: channels crossed on single planks |
+| 21 | Buffaloes at the bridge | Kerbau di titi | 22 | three buffaloes around a footbridge |
+| 22 | The orchard | Dusun | 28 | two buffaloes among bushes and palms |
+| 23 | Chickens and buffaloes | Ayam dan kerbau | 30 | chickens stop the carriers, buffaloes stop the floor |
+| 24 | River and fence | Sungai dan pagar | 25 | a river, fences and three buffaloes |
+| 25 | The thicket | Semak samun | 38 | three buffaloes in the bushes, the longest level |
+| 26 | The new plot | Tapak baharu | 31 | every rule and sixteen nudges, then the second feast |
+
+Total par is 134 for part 1 and 512 for the whole game.
 
 ## Run it from a clean clone
 
@@ -118,12 +144,12 @@ Game Off entries are rated by other participants. This is where each category ca
 
 | Category | Where to look |
 |---|---|
-| Gameplay | Ten levels, each checked by a breadth-first solver: par, number of shortest solutions and the mechanic it must teach. Levels 1 to 6 have no dead end further than three steps from a shortest path. Levels 7 to 10 add a sleeping buffalo the carriers can nudge, so the house and the buffaloes are searched together: up to 1,284 positions within par moves, one or two shortest solutions. A nudge cannot be walked back: when one blocks the plot, the game says so at once and Undo takes it back, and a Skip button is there for anyone stuck. |
-| Graphics | Every pixel is drawn in code with Canvas 2D (`src/render/seni/`): a top-down kampung from morning on level 1 to dusk on level 10, twenty villagers on the title screen, lanterns, a Malay roof with crossed gable ends, and a sleeping water buffalo that wakes with a start when nudged. No image files, no image generator. |
+| Gameplay | 26 levels in two parts, each checked by a breadth-first solver: par, number of shortest solutions and the rules it must need. Levels 1 to 6 have no dead end further than three steps from a shortest path. From level 7 a sleeping buffalo the carriers can nudge joins in, so the house and the buffaloes are searched together. The second house (levels 11 to 26) mixes every rule: thirteen levels with one to three buffaloes, up to 7,633 positions within par moves, one or two shortest solutions each, and three without buffaloes that keep the three-step rule. A nudge cannot be walked back: when one blocks the plot, the game says so at once and Undo takes it back, and a Skip button is there for anyone stuck. |
+| Graphics | Every pixel is drawn in code with Canvas 2D (`src/render/seni/`): a top-down kampung from morning to dusk in each part (levels 1 to 10, then 11 to 26), twenty villagers on the title screen, lanterns, a Malay roof with crossed gable ends, and a sleeping water buffalo that wakes with a start when nudged. No image files, no image generator. |
 | Audio | Human-made CC0 sound effects by Kenney for footsteps, wood creaks and a three-beat drum on a win. The rooster, the buffalo's snort and the music, a composed eight-bar pentatonic tune with a rebana (frame drum) pattern and a soft gong, are generated in code with Web Audio (`src/audio/`). Full list in `CREDITS.md`. |
 | Innovation | The house is the cursor. Its two kinds of tile (floor that passes over, ends that need ground) turn a plain grid into a puzzle about where twelve people put their feet. A sleeping buffalo that only the carriers can nudge adds pushing: the floor that passes over fences cannot pass over it. |
 | Theme interpretation | "Shift" read as a verb a whole village once did together: to shift house. The title screen says it: *shift (verb): to move house.* |
-| Overall | A short, finished game in two languages, playable on a phone or a desktop browser, with a tradition card that cites its sources. |
+| Overall | A finished game in two languages with 26 levels in two parts, playable on a phone or a desktop browser, with a tradition card that cites its sources. |
 
 ## Tests and what was measured
 
@@ -166,12 +192,13 @@ Node 22.23.1, pnpm 12.9.1, Vite 8.3.6, TypeScript 6.0.3, Vitest 5.1.0, Playwrigh
 - **No voice acting.** The planned "one, two, three, lift" call was not recorded, so the game has none.
 - **Deliberately out of scope:** a level editor, levels generated at runtime, real-time physics, animals that move by themselves, online
   leaderboards, accounts, analytics, multiplayer, story or dialogue, a mobile app, AI-generated images, any AI service at
-  runtime, and more than ten levels. `v1.0.1` holds fixes only. `v1.1.0` adds one mechanic, the sleeping buffalo, after an
+  runtime. `v1.0.1` holds fixes only. `v1.1.0` adds one mechanic, the sleeping buffalo, after an
   independent review of v1.0.0 named puzzle depth as the main gap; levels 7 to 10 were rebuilt for it (decision D-53).
   `v1.2.0` acts on a second independent review: the buffalo wakes and snorts when nudged, the game warns when a nudge has
   blocked the plot, every level is open from the level select, the lane comes before the fence maze, the music is a
   composed tune, and a replay glitch is fixed (decision D-54). `v1.2.1` fixes the dead-end warning after a third review:
-  it now proves every lost position, in a few milliseconds (decision D-55).
+  it now proves every lost position, in a few milliseconds (decision D-55). `v1.3.0` adds a second part, another house
+  with levels 11 to 26 and its own feast, on the author's go-ahead; levels 1 to 10 are unchanged (decision D-56).
 
 ## How the code is laid out
 

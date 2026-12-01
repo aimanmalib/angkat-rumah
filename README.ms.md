@@ -17,8 +17,8 @@ baharunya, sambil menolak kerbau yang sedang tidur bila ia berbaring di laluan.
 Tema jam ialah Shift, dan game ini mengambilnya secara harfiah: anda mengalihkan rumah. Lantai yang tinggi di tengah melepasi
 pagar rendah dan anak sungai, tetapi pengusung di kedua-dua hujung perlukan tanah keras atau titi di bawah kaki mereka.
 Memusingkan rumah mengalihkan hujung itu ke petak lain, jadi setiap pusingan ialah soalan kecil tentang di mana pengusung akan
-berpijak. Sepuluh level berjalan dari pagi hingga senja, setiap satu dengan kiraan langkah dan par, dan level terakhir
-berakhir dengan kenduri.
+berpijak. Ada 26 level dalam dua bahagian, satu rumah setiap bahagian: setiap bahagian berjalan dari pagi hingga senja dan
+berakhir dengan kenduri, dan setiap level ada kiraan langkah dan par.
 
 Dibina untuk **Game Off 2026**, jam game tahunan GitHub (November 2026), tema "Shift". Repo ini dicipta semasa jam pada
 7 November 2026; komit pertamanya `61ffb43` dan sejarah komit menunjukkan urutan kerja.
@@ -26,12 +26,13 @@ Dibina untuk **Game Off 2026**, jam game tahunan GitHub (November 2026), tema "S
 | | |
 |---|---|
 | ![Skrin tajuk waktu senja: dua puluh orang kampung mengusung rumah ke arah kerbau yang tidur di laluan](docs/media/shot-1-title.png) | ![Level 6 separuh jalan: rumah di sebelah pagar rendah](docs/media/shot-2-level-6.png) |
-| ![Level 7 menang: lampion naik dan daun gugur](docs/media/shot-3-level-won.png) | ![Kenduri selepas level terakhir](docs/media/shot-5-feast.png) |
+| ![Level 7 menang: lampion naik dan daun gugur](docs/media/shot-3-level-won.png) | ![Kenduri selepas level 10, di penghujung rumah pertama](docs/media/shot-5-feast.png) |
+| ![Pilih level: bahagian 1 selesai, bahagian 2 (rumah kedua) terbuka di level 11](docs/media/shot-6-level-select.png) | ![Level 17, antara dua sungai: rumah menyeberang di atas titi dan kerbau yang ditolak terjaga](docs/media/shot-7-level-17.png) |
 
 ## Main: laluan juri
 
 Main sekarang dalam pelayar di **[aimanmalib.github.io/angkat-rumah](https://aimanmalib.github.io/angkat-rumah/)**: binaan v1.2.1, dibuka daripada zip yang sama
-yang dihantar ke itch.io. Tekan Main dan pilih level (kesemua sepuluh terbuka; kerbau tidur muncul di level 7): kekunci
+yang dihantar ke itch.io. Tekan Main dan pilih level (kesemua 26 terbuka; kerbau tidur muncul di level 7 dan rumah kedua di level 11): kekunci
 anak panah atau WASD menggerakkan rumah dan Q serta E memusingkannya; di telefon, leret dan tekan butang pusing. Pautan halaman itch ditambah di sini selepas entri dihantar. Anda juga boleh membinanya sendiri
 dengan dua arahan (di bawah). Binaan keluaran ialah zip 96,909 bait dengan 19
 fail, tanpa sebarang permintaan rangkaian, dan berjalan dari mana-mana subfolder pelayan web; zip itu dilampirkan pada
@@ -71,10 +72,13 @@ pilih level sejak awal; Main meneruskan level pertama yang belum selesai.
   emas dan memberitahunya serta-merta; Z (Buat asal) mengambil balik tolakan itu.
 - Menang bila empat tiang bucu mendarat di atas empat batu alas emas.
 
-## Sepuluh level
+## Level
 
 Par ialah penyelesaian terpendek, dicari oleh penyelesai dan ditulis ke dalam fail level oleh `pnpm levels:par`, tidak
-pernah dengan tangan.
+pernah dengan tangan. Ada dua bahagian, satu rumah setiap satu. Setiap bahagian berjalan dari pagi hingga senja dan
+berakhir dengan kenduri.
+
+### Bahagian 1: rumah pertama
 
 | # | Level | Par | Apa yang diajar |
 |---|---|---|---|
@@ -89,7 +93,28 @@ pernah dengan tangan.
 | 9 | Labirin pagar | 28 | pagar dan dua ekor kerbau, satu laluan terpendek |
 | 10 | Tapak terakhir | 25 | semuanya sekali gus, kemudian kenduri |
 
-Jumlah par seluruh game ialah 134.
+### Bahagian 2: rumah kedua
+
+| # | Level | Par | Apa yang diminta |
+|---|---|---|---|
+| 11 | Seberang titi | 18 | dua kerbau di tepi titi lebar merentasi anak sungai yang luas |
+| 12 | Laman ayam | 20 | tanpa kerbau: pusing berkali-kali supaya pengusung tidak memijak ayam |
+| 13 | Kerbau di tapak | 19 | dua kerbau tidur di sebelah tapak |
+| 14 | Barisan pagar | 20 | lantai melintasi pagar, pengusung di celahnya, dua kerbau |
+| 15 | Dua lintasan | 15 | tanpa kerbau: anak sungai lebar diseberangi di atas dua titi berjarak tiga petak |
+| 16 | Pusing lagi | 20 | lima pusingan di laman sempit dengan seekor kerbau |
+| 17 | Antara dua sungai | 28 | dua anak sungai bertiti, dua kerbau |
+| 18 | Tiga ekor kerbau | 24 | tiga kerbau dalam satu kandang |
+| 19 | Kandang pagar | 22 | kandang pagar dan dua kerbau |
+| 20 | Parit sawah | 18 | tanpa kerbau: parit diseberangi di atas titi sekeping |
+| 21 | Kerbau di titi | 22 | tiga kerbau di sekitar titi |
+| 22 | Dusun | 28 | dua kerbau di celah semak dan pokok kelapa |
+| 23 | Ayam dan kerbau | 30 | ayam menghalang pengusung, kerbau menghalang lantai |
+| 24 | Sungai dan pagar | 25 | sungai, pagar dan tiga kerbau |
+| 25 | Semak samun | 38 | tiga kerbau dalam semak, level paling panjang |
+| 26 | Tapak baharu | 31 | semua peraturan dan enam belas tolakan, kemudian kenduri kedua |
+
+Jumlah par ialah 134 untuk bahagian 1 dan 512 untuk seluruh game.
 
 ## Jalankan dari klon bersih
 
@@ -117,12 +142,12 @@ Entri Game Off dinilai oleh peserta lain. Di sinilah setiap kategori boleh dinil
 
 | Kategori | Di mana melihatnya |
 |---|---|
-| Gameplay | Sepuluh level, setiap satu disemak penyelesai carian luas: par, bilangan penyelesaian terpendek dan mekanik yang mesti diajar. Level 1 hingga 6 tiada jalan mati lebih tiga langkah dari laluan terpendek. Level 7 hingga 10 menambah kerbau tidur yang boleh ditolak pengusung, jadi rumah dan kerbau dicari bersama: sehingga 1,284 kedudukan dalam langkah par, satu atau dua penyelesaian terpendek. Tolakan tidak boleh diundur dengan berjalan: bila satu tolakan menutup tapak, game memberitahunya serta-merta dan Buat asal mengambilnya balik, dan butang Langkau ada untuk sesiapa yang tersangkut. |
-| Grafik | Setiap piksel dilukis kod dengan Canvas 2D (`src/render/seni/`): kampung dilihat dari atas, dari pagi di level 1 hingga senja di level 10, dua puluh orang kampung di skrin tajuk, lampion, atap Melayu dengan silang gunting, dan kerbau tidur yang terjaga terkejut bila ditolak. Tiada fail imej, tiada penjana imej. |
+| Gameplay | 26 level dalam dua bahagian, setiap satu disemak penyelesai carian luas: par, bilangan penyelesaian terpendek dan peraturan yang mesti diperlukan. Level 1 hingga 6 tiada jalan mati lebih tiga langkah dari laluan terpendek. Dari level 7 kerbau tidur yang boleh ditolak pengusung turut serta, jadi rumah dan kerbau dicari bersama. Rumah kedua (level 11 hingga 26) mencampur semua peraturan: tiga belas level dengan satu hingga tiga ekor kerbau, sehingga 7,633 kedudukan dalam langkah par, satu atau dua penyelesaian terpendek setiap satu, dan tiga level tanpa kerbau yang kekal dengan peraturan tiga langkah. Tolakan tidak boleh diundur dengan berjalan: bila satu tolakan menutup tapak, game memberitahunya serta-merta dan Buat asal mengambilnya balik, dan butang Langkau ada untuk sesiapa yang tersangkut. |
+| Grafik | Setiap piksel dilukis kod dengan Canvas 2D (`src/render/seni/`): kampung dilihat dari atas, dari pagi hingga senja dalam setiap bahagian (level 1 hingga 10, kemudian 11 hingga 26), dua puluh orang kampung di skrin tajuk, lampion, atap Melayu dengan silang gunting, dan kerbau tidur yang terjaga terkejut bila ditolak. Tiada fail imej, tiada penjana imej. |
 | Audio | Kesan bunyi CC0 buatan manusia oleh Kenney untuk langkah kaki, keriut kayu dan tiga pukulan gendang bila menang. Kokok ayam, dengus kerbau dan muzik, lagu pentatonik lapan bar yang digubah dengan corak rebana dan gong lembut, dijana kod dengan Web Audio (`src/audio/`). Senarai penuh dalam `CREDITS.md`. |
 | Inovasi | Rumah itulah kursor. Dua jenis petaknya (lantai yang melepasi, hujung yang perlukan tanah) mengubah grid biasa menjadi teka-teki tentang di mana dua belas orang meletakkan kaki. Kerbau tidur yang hanya boleh ditolak pengusung menambah unsur tolak: lantai yang melepasi pagar tidak boleh melepasinya. |
 | Tafsiran tema | "Shift" dibaca sebagai kata kerja yang pernah dibuat sekampung bersama: mengalihkan rumah. Skrin tajuk menyebutnya: *shift (verb): to move house.* |
-| Keseluruhan | Game pendek yang siap, dalam dua bahasa, boleh dimainkan di telefon atau pelayar desktop, dengan kad tradisi yang memetik sumbernya. |
+| Keseluruhan | Game yang siap dalam dua bahasa dengan 26 level dalam dua bahagian, boleh dimainkan di telefon atau pelayar desktop, dengan kad tradisi yang memetik sumbernya. |
 
 ## Ujian dan apa yang diukur
 
@@ -154,13 +179,14 @@ Diukur pada 30 November 2026 (UTC) atas kod tag `v1.2.1`; sejak tag itu, hanya d
 - **Tiada suara.** Laungan "satu, dua, tiga, angkat" yang dirancang tidak dirakam.
 - **Sengaja di luar skop:** penyunting level, level dijana semasa main, fizik masa nyata, haiwan yang bergerak sendiri, papan pendahulu
   dalam talian, akaun, analitik, berbilang pemain, cerita atau dialog, aplikasi mudah alih, imej janaan AI, sebarang
-  perkhidmatan AI semasa main, dan lebih daripada sepuluh level. `v1.0.1` hanya membawa pembetulan. `v1.1.0`
+  perkhidmatan AI semasa main. `v1.0.1` hanya membawa pembetulan. `v1.1.0`
   menambah satu mekanik, kerbau tidur, selepas semakan bebas v1.0.0 menamakan kedalaman teka-teki sebagai jurang utama; level 7
   hingga 10 dibina semula untuknya (keputusan D-53). `v1.2.0` bertindak atas semakan bebas kedua: kerbau terjaga dan
   mendengus bila ditolak, game memberi amaran bila tolakan menutup tapak, setiap level terbuka dari menu pilih level,
   lorong datang sebelum labirin pagar, muzik kini lagu yang digubah, dan gangguan main semula dibaiki (keputusan D-54).
   `v1.2.1` membaiki amaran buntu selepas semakan bebas ketiga: kini ia membuktikan setiap kedudukan yang kalah, dalam
-  beberapa milisaat (keputusan D-55).
+  beberapa milisaat (keputusan D-55). `v1.3.0` menambah bahagian kedua, sebuah rumah lagi dengan level 11 hingga 26 dan
+  kendurinya sendiri, atas persetujuan pembuatnya; level 1 hingga 10 tidak berubah (keputusan D-56).
 
 ## Cara AI dipakai
 

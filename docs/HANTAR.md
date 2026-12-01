@@ -48,8 +48,9 @@ Tiga baris pendek "Controls", "How it was made" dan "Credits" ialah tajuk kecil:
 > From level 7 a sleeping water buffalo lies in the way. A carrier can nudge it one tile, but the floor cannot pass over it.
 > A nudge cannot be walked back; if one blocks the way, the game tells you at once, and undo takes it back.
 >
-> There are ten levels, from morning to dusk, all open from the start, so you can go straight to the buffalo at level 7.
-> Undo has no limit, and a Skip button appears if a level holds you up. The last level ends with a feast.
+> There are 26 levels in two parts. Each part is one house, carried from morning to dusk, and each ends with a feast. All
+> levels are open from the start, so you can go straight to the buffalo at level 7 or to the second house at level 11.
+> Undo has no limit, and a Skip button appears if a level holds you up.
 >
 > The jam theme is Shift. I took it literally: you shift a house.
 >
@@ -85,7 +86,7 @@ Jangan tambah "play-tested" atau bilangan pemain melainkan benar (D-46).
 | Medan | Isi |
 |---|---|
 | GitHub repository URL | `https://github.com/aimanmalib/angkat-rumah` |
-| Game description | A turn-based puzzle about a village tradition in Malaysia and Sulawesi: neighbours lift a whole wooden stilt house and carry it to a new plot. You steer the house one tile at a time. The floor passes over low fences and streams, but the carriers need ground under their feet. From level 7 a sleeping water buffalo lies in the way: the carriers can nudge it, the floor cannot pass over it. Ten levels, all open from the start, keyboard or touch, in English and Malay. Sources on the tradition: https://github.com/aimanmalib/angkat-rumah#the-tradition-and-sources |
+| Game description | A turn-based puzzle about a village tradition in Malaysia and Sulawesi: neighbours lift a whole wooden stilt house and carry it to a new plot. You steer the house one tile at a time. The floor passes over low fences and streams, but the carriers need ground under their feet. From level 7 a sleeping water buffalo lies in the way: the carriers can nudge it, the floor cannot pass over it. 26 levels in two parts, all open from the start, keyboard or touch, in English and Malay. Sources on the tradition: https://github.com/aimanmalib/angkat-rumah#the-tradition-and-sources |
 | Theme interpreation (ejaan hos) | Shift, taken literally: you shift a house. A whole village lifts it and you move it tile by tile, turning it to fit through the kampung. The title screen says it in one line: shift (verb): to move house. |
 | AI usage (kotak semak) | Code / programming · Art / graphics / animation · Music / sound effects / voice · Writing / dialogue / narrative · Game design / brainstorming · Testing / debugging |
 | Extent of AI usage | **Almost everything - predominantly AI-generated** |
