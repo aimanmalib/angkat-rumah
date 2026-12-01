@@ -6,7 +6,7 @@ import ms from '../../src/i18n/ms.json';
 import type { Level } from '../../src/rules';
 import { jalankan, mulaAliran } from '../../src/ui/aliran';
 import { isiLapisan } from '../../src/ui/kad';
-import { senaraiKad } from '../../src/ui/pilih';
+import { kadJiran, senaraiKad, type KotakKad } from '../../src/ui/pilih';
 
 const cfg = JSON.parse(readFileSync(new URL('../../public/config/game.json', import.meta.url), 'utf8')) as ConfigGame;
 const level = (id: number): Level => ({ id, nama_kunci: 'level.1.nama', baris: ['S.G...', '......', '..#...'], mula: { x: 0, y: 0, orientasi: 'mendatar' }, sasaran: { x: 2, y: 0, orientasi: 'mendatar' }, par: 2, konsep: 'gerak', masa_hari: 0 });
@@ -27,6 +27,20 @@ describe('overlay cards', () => {
   it('the win card reports steps and par', () => {
     const a = jalankan(jalankan(mulaAliran(LEVELS), { jenis: 'gerak', arah: 'kanan' }), { jenis: 'gerak', arah: 'kanan' });
     expect(isiLapisan(a, 'en', cfg.tradisi, 0)!.teks).toBe('2 shifts · par 2');
+  });
+
+  it('the win card says the feast comes next on the last level of a part, and "next level" elsewhere (v1.3.0)', () => {
+    const kanan = { jenis: 'gerak', arah: 'kanan' } as const;
+    const tiga = [level(1), level(2), level(3)];
+    const bahagian = [
+      { dari: 1, nama_kunci: 'bahagian.1' },
+      { dari: 3, nama_kunci: 'bahagian.2' },
+    ];
+    const butang = (indeks: number): string => {
+      const a = jalankan(jalankan(mulaAliran(tiga, indeks, 'main', { bahagian }), kanan), kanan);
+      return isiLapisan(a, 'en', cfg.tradisi, 0)!.butang[0]![0];
+    };
+    expect([0, 1, 2].map(butang)).toEqual(['menang.seterusnya', 'menang.kenduri', 'menang.kenduri']);
   });
 
   it('the win card is the low, undimmed kind so the win animation stays in view (P6)', () => {
@@ -95,6 +109,22 @@ describe('level select cards', () => {
     expect(kad.map((k) => k.bahagian)).toEqual([ms['bahagian.1'], ms['bahagian.2']]);
     const satu = senaraiKad(mulaAliran(LEVELS, 0, 'pilih', { bahagian: bahagian.slice(0, 1) }), 'en');
     expect(satu.every((k) => k.bahagian === null)).toBe(true);
+  });
+
+  it('arrow keys move between cards: left and right in order, up and down to the nearest card in the next row (v1.3.0)', () => {
+    // Two rows of four, then a heading gap, then a row of two (like part 1 ending and part 2 starting).
+    const kotak: KotakKad[] = [];
+    for (let i = 0; i < 4; i++) kotak.push({ x: i * 100, y: 0, lebar: 90, tinggi: 60 });
+    for (let i = 0; i < 4; i++) kotak.push({ x: i * 100, y: 70, lebar: 90, tinggi: 60 });
+    for (let i = 0; i < 2; i++) kotak.push({ x: i * 100, y: 170, lebar: 90, tinggi: 60 });
+    expect(kadJiran(kotak, 0, 'kiri')).toBe(0);
+    expect(kadJiran(kotak, 3, 'kanan')).toBe(4);
+    expect(kadJiran(kotak, 9, 'kanan')).toBe(9);
+    expect(kadJiran(kotak, 1, 'bawah')).toBe(5);
+    expect(kadJiran(kotak, 7, 'bawah')).toBe(9);
+    expect(kadJiran(kotak, 9, 'atas')).toBe(5);
+    expect(kadJiran(kotak, 2, 'atas')).toBe(2);
+    expect(kadJiran(kotak, 8, 'bawah')).toBe(8);
   });
 
   it('shows best steps and skipped state', () => {

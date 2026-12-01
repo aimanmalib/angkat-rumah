@@ -81,3 +81,32 @@ export function pasangKad(kotak: HTMLElement, senarai: KadLevel[], hantar: (p: P
   kotak.replaceChildren(...unsur);
   return semasa;
 }
+
+/** A card's box on screen (CSS px), for keyboard moves between cards. */
+export interface KotakKad {
+  x: number;
+  y: number;
+  lebar: number;
+  tinggi: number;
+}
+
+/**
+ * v1.3.0: the card an arrow key moves to in the level select, or the same index at an edge. Left and right step through the
+ * cards in order; up and down go to the nearest row above or below and pick the card whose centre is closest across.
+ */
+export function kadJiran(kotak: readonly KotakKad[], semasa: number, arah: 'atas' | 'bawah' | 'kiri' | 'kanan'): number {
+  if (arah === 'kiri') return Math.max(0, semasa - 1);
+  if (arah === 'kanan') return Math.min(kotak.length - 1, semasa + 1);
+  const k = kotak[semasa];
+  if (!k) return semasa;
+  const tengah = (b: KotakKad): number => b.x + b.lebar / 2;
+  const atas = arah === 'atas';
+  const calon = kotak
+    .map((b, i) => ({ b, i }))
+    .filter(({ b }) => (atas ? b.y + b.tinggi / 2 < k.y : b.y > k.y + k.tinggi / 2));
+  if (!calon.length) return semasa;
+  const barisY = atas ? Math.max(...calon.map(({ b }) => b.y)) : Math.min(...calon.map(({ b }) => b.y));
+  const sebaris = calon.filter(({ b }) => Math.abs(b.y - barisY) < k.tinggi / 2);
+  sebaris.sort((p, q) => Math.abs(tengah(p.b) - tengah(k)) - Math.abs(tengah(q.b) - tengah(k)));
+  return sebaris[0]!.i;
+}

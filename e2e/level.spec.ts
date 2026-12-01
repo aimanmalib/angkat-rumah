@@ -72,6 +72,11 @@ test('semua level selesai pada par, kemudian kenduri, kad tradisi dan pilih leve
       await expect(semasa).toHaveAttribute('data-perintah', `mainLevel:${id}`);
       await expect(semasa).toBeFocused();
       await expect(semasa).toBeInViewport();
+      // The arrow keys move between cards in the select (v1.3.0), and Enter still starts the focused one.
+      await page.keyboard.press('ArrowRight');
+      await expect(page.locator(`[data-perintah="mainLevel:${id + 1}"]`)).toBeFocused();
+      await page.keyboard.press('ArrowLeft');
+      await expect(semasa).toBeFocused();
       await page.keyboard.press('Enter');
       await expect(page.locator('#hud')).toBeVisible();
     }

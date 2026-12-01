@@ -1,6 +1,6 @@
 import type { ConfigTradisi } from '../config';
 import { t, tf, type Bahasa } from '../i18n';
-import { bolehLangkau, type Aliran } from './aliran';
+import { akhirBahagian, bolehLangkau, type Aliran } from './aliran';
 import type { Perintah } from './input';
 
 /**
@@ -63,7 +63,8 @@ export function isiLapisan(a: Aliran, bahasa: Bahasa, tradisi: ConfigTradisi, ki
         tajuk: t(bahasa, 'menang.tajuk'),
         teks: tf(bahasa, 'menang.teks', { langkah: keadaan.langkah, par: keadaan.level.par }),
         sumber: [],
-        butang: [['menang.seterusnya', SAHKAN], ['menang.ulang', MULA_SEMULA], ['menang.pilih', PILIH]],
+        // v1.3.0: the last level of a part leads to the feast, and the button says so.
+        butang: [[akhirBahagian(a, a.indeks) ? 'menang.kenduri' : 'menang.seterusnya', SAHKAN], ['menang.ulang', MULA_SEMULA], ['menang.pilih', PILIH]],
       };
     case 'kenduri':
       return { kelas: 'bawah', tajuk: t(bahasa, 'kenduri.tajuk'), teks: t(bahasa, 'kenduri.teks'), sumber: [], butang: [['kenduri.seterusnya', SAHKAN]] };

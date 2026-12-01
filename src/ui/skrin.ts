@@ -11,7 +11,7 @@ import type { Level } from '../rules';
 import { bolehLangkau, jalankan, mulaAliran, padamTolakan, type Aliran, type Skrin } from './aliran';
 import { kunciPetunjukMain, arahSwipe, perintahKekunci, perintahDariData, type Perintah } from './input';
 import { isiLapisan, type ButangKad, type Peranti } from './kad';
-import { pasangKad, senaraiKad } from './pilih';
+import { kadJiran, pasangKad, senaraiKad } from './pilih';
 import { bacaSimpanan, tulisSimpanan, type Stor } from './simpan';
 
 /** Screens drawn on the full-bleed canvas (cover mode) rather than the letterboxed board. */
@@ -291,6 +291,20 @@ export function mulaPermainan(cfg: ConfigGame, levels: readonly Level[], bahasaM
   window.addEventListener('keydown', (e) => {
     const p = perintahKekunci(e);
     if (!p) return;
+    // v1.3.0: in the level select the arrow keys move between the 26 cards instead of moving the house.
+    if (aliran.skrin === 'pilih' && p.jenis === 'gerak' && e.key.startsWith('Arrow')) {
+      e.preventDefault();
+      const kad = [...pilih.querySelectorAll<HTMLButtonElement>('.kad-level')];
+      const semasa = Math.max(0, kad.indexOf(document.activeElement as HTMLButtonElement));
+      const kotak = kad.map((b) => {
+        const r = b.getBoundingClientRect();
+        return { x: r.left, y: r.top, lebar: r.width, tinggi: r.height };
+      });
+      const sasaran = kad[kadJiran(kotak, semasa, p.arah)];
+      sasaran?.focus({ preventScroll: true });
+      sasaran?.scrollIntoView({ block: 'nearest' });
+      return;
+    }
     if (p.jenis === 'sahkan' && e.target instanceof HTMLButtonElement) return;
     e.preventDefault();
     if (e.repeat && p.jenis !== 'gerak') return;
