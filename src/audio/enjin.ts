@@ -270,8 +270,8 @@ export class EnjinAudio {
     ctx.addEventListener('statechange', () => this.onKeadaan?.(ctx.state));
     this.onKeadaan?.(ctx.state);
     void this.muatSemua(ctx);
-    void this.mulaMuzik(ctx);
-    void this.mulaSuasana(ctx);
+    // The ambience is built after the music (its nodes take 5 to 50 ms to create), so the first key press stays light.
+    void this.mulaMuzik(ctx).then(() => this.mulaSuasana(ctx));
   }
 
   private async mulaSuasana(ctx: AudioContext): Promise<void> {
