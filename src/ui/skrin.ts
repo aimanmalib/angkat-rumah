@@ -58,7 +58,14 @@ export function mulaPermainan(cfg: ConfigGame, levels: readonly Level[], bahasaM
   const simpanan = bacaSimpanan(stor);
   let bahasa = simpanan.bahasa ?? bahasaMula;
   let aliran: Aliran = {
-    ...mulaAliran(levels, 0, 'tajuk', { kemajuan: simpanan, kini: Date.now(), langkau: cfg.langkau, semuaDibuka: cfg.semua_level_dibuka, hadBuntu: cfg.penyelesai.had_buntu }),
+    ...mulaAliran(levels, 0, 'tajuk', {
+      kemajuan: simpanan,
+      kini: Date.now(),
+      langkau: cfg.langkau,
+      semuaDibuka: cfg.semua_level_dibuka,
+      hadBuntu: cfg.penyelesai.had_buntu,
+      bahagian: cfg.bahagian,
+    }),
     senyap: simpanan.senyap ?? false,
     kurangGerak: simpanan.kurangGerak ?? null,
   };
@@ -134,7 +141,12 @@ export function mulaPermainan(cfg: ConfigGame, levels: readonly Level[], bahasaM
     hud.hidden = kelas !== undefined;
     aksi.hidden = kelas !== undefined;
     pilih.hidden = aliran.skrin !== 'pilih';
-    if (aliran.skrin === 'pilih') pasangKad($('#pilih-kad'), senaraiKad(aliran, bahasa), hantar)?.focus({ preventScroll: true });
+    if (aliran.skrin === 'pilih') {
+      const semasa = pasangKad($('#pilih-kad'), senaraiKad(aliran, bahasa), hantar);
+      semasa?.focus({ preventScroll: true });
+      // v1.3.0: 26 cards scroll inside the select; bring the current one into view without moving the page.
+      semasa?.scrollIntoView({ block: 'nearest' });
+    }
   }
 
   function kemasLangkau(): void {

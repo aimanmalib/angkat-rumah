@@ -220,6 +220,15 @@ html, body {
   gap: var(--jarak);
   width: min(100%, 44rem);
 }
+/* v1.3.0: a heading over the first card of each part, across the whole grid. */
+#pilih-kad .bahagian {
+  grid-column: 1 / -1;
+  margin: 0.2rem 0 -0.15rem;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 1.1rem;
+  color: var(--emas);
+}
 .kad-level {
   display: grid;
   grid-template-columns: auto 1fr;

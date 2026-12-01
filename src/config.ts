@@ -102,6 +102,9 @@ export interface ConfigGame {
   /** true (v1.2.0): every level can be started from the level select; Play still goes to the first unfinished level.
    *  false: levels open one after another (PRD D7). */
   semua_level_dibuka: boolean;
+  /** v1.3.0: the levels come in parts, one house each (levels 1 to 10, then 11 to 26). `dari` = id of a part's first level;
+   *  the feast follows the last level of every part, and the level select heads each part with its name. */
+  bahagian: BahagianLevel[];
   masa_ms: { gerak: number; pusing: number; goyang_darjah: number; tolak: number };
   juice: ConfigJuice;
   lantai_alpha: number;
@@ -112,6 +115,24 @@ export interface ConfigGame {
   seni: ConfigSeni;
   tradisi: ConfigTradisi;
   audio: ConfigAudio;
+}
+
+/** One part of the game (v1.3.0): a house carried from its first level to its feast. */
+export interface BahagianLevel {
+  dari: number;
+  nama_kunci: string;
+}
+
+/** Parts start at level 1 and their first levels rise; names are i18n keys. */
+function semakBahagian(b: unknown): string[] {
+  if (!Array.isArray(b) || b.length === 0) return ['bahagian mesti senarai bukan kosong'];
+  const salah: string[] = [];
+  b.forEach((x: Partial<BahagianLevel> | null, i) => {
+    const ok = x && typeof x === 'object' && Number.isInteger(x.dari) && typeof x.nama_kunci === 'string' && x.nama_kunci.length > 0;
+    if (!ok) salah.push(`bahagian[${i}] perlu dari (integer) dan nama_kunci`);
+    else if (i === 0 ? x.dari !== 1 : x.dari! <= (b[i - 1] as BahagianLevel).dari) salah.push(`bahagian[${i}].dari mesti 1 dahulu, kemudian menaik`);
+  });
+  return salah;
 }
 
 /** Motion polish (PRD §4.4): dust at the feet, the win (house set down, bearers gather, lanterns rise, leaf confetti). */
@@ -246,6 +267,7 @@ export function semakConfig(d: unknown): string[] {
   if (!c.grid || !nomborPositif(c.grid.lajur_maks) || !nomborPositif(c.grid.baris_maks)) salah.push('grid tidak sah');
   if (!c.langkau || !nomborPositif(c.langkau.saat) || !nomborPositif(c.langkau.mula_semula)) salah.push('langkau tidak sah');
   if (typeof c.semua_level_dibuka !== 'boolean') salah.push('semua_level_dibuka mesti true atau false');
+  salah.push(...semakBahagian(c.bahagian));
   if (!c.penyelesai || !nomborPositif(c.penyelesai.had_keadaan) || !nomborPositif(c.penyelesai.had_buntu)) salah.push('penyelesai tidak sah');
   if (typeof c.lantai_alpha !== 'number' || c.lantai_alpha <= 0 || c.lantai_alpha > 1) salah.push('lantai_alpha 0..1');
   for (const k of ['gerak', 'pusing', 'goyang_darjah', 'tolak'] as const) {

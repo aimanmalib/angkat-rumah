@@ -20,6 +20,8 @@ export interface KadLevel {
   semasa: boolean;
   /** A small tag on the first buffalo level (v1.2.1), so a voter in a hurry finds the second mechanic; null elsewhere. */
   lencana: string | null;
+  /** v1.3.0: the name of the part this card opens (a heading above it), when the game has more than one part; else null. */
+  bahagian: string | null;
 }
 
 /** Pure description of every card, so the select is unit tested without a DOM. */
@@ -42,14 +44,23 @@ export function senaraiKad(a: Aliran, bahasa: Bahasa): KadLevel[] {
     }
     const lencana = indeks === kerbauPertama ? t(bahasa, 'pilih.lencana_kerbau') : null;
     const label = tf(bahasa, 'pilih.kad_label', { n: level.id, nama, status: teks });
-    return { indeks, id: level.id, nama, status, teks, label: lencana ? `${label}. ${lencana}` : label, semasa: indeks === semasa, lencana };
+    const awal = a.bahagian.length > 1 ? a.bahagian.find((b) => b.dari === level.id) : undefined;
+    const bahagian = awal ? t(bahasa, awal.nama_kunci) : null;
+    return { indeks, id: level.id, nama, status, teks, label: lencana ? `${label}. ${lencana}` : label, semasa: indeks === semasa, lencana, bahagian };
   });
 }
 
-/** Builds the card buttons into `kotak` and returns the current card so the caller can focus it. */
+/** Builds the card buttons into `kotak` (with a heading before the first card of each part) and returns the current card. */
 export function pasangKad(kotak: HTMLElement, senarai: KadLevel[], hantar: (p: Perintah) => void): HTMLButtonElement | null {
   let semasa: HTMLButtonElement | null = null;
-  const butang = senarai.map((kad) => {
+  const unsur: HTMLElement[] = [];
+  for (const kad of senarai) {
+    if (kad.bahagian !== null) {
+      const h = document.createElement('h3');
+      h.className = 'bahagian';
+      h.textContent = kad.bahagian;
+      unsur.push(h);
+    }
     const b = document.createElement('button');
     b.type = 'button';
     b.className = `butang kad-level ${kad.status}${kad.semasa ? ' semasa' : ''}`;
@@ -65,8 +76,8 @@ export function pasangKad(kotak: HTMLElement, senarai: KadLevel[], hantar: (p: P
     }
     b.addEventListener('click', () => hantar({ jenis: 'mainLevel', indeks: kad.indeks }));
     if (kad.semasa) semasa = b;
-    return b;
-  });
-  kotak.replaceChildren(...butang);
+    unsur.push(b);
+  }
+  kotak.replaceChildren(...unsur);
   return semasa;
 }

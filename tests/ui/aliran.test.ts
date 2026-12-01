@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { jalanPar, type Level } from '../../src/rules';
-import { bolehLangkau, jalankan, mulaAliran, padamTolakan, pratontonPusing, type Aliran } from '../../src/ui/aliran';
+import { akhirBahagian, bolehLangkau, jalankan, mulaAliran, padamTolakan, pratontonPusing, type Aliran } from '../../src/ui/aliran';
 import { KEMAJUAN_KOSONG } from '../../src/ui/kemajuan';
 import type { Perintah } from '../../src/ui/input';
 
@@ -78,6 +78,27 @@ describe('level flow', () => {
     expect(siri(tradisi, { jenis: 'sahkan' }).skrin).toBe('pilih');
   });
 
+  it('with parts (v1.3.0), the feast follows the last level of each part, then the select opens on the next part', () => {
+    const C = level(3, ['S.G...', '......'], { x: 0, y: 0, orientasi: 'mendatar' }, { x: 2, y: 0, orientasi: 'mendatar' });
+    const bahagian = [
+      { dari: 1, nama_kunci: 'bahagian.1' },
+      { dari: 2, nama_kunci: 'bahagian.2' },
+    ];
+    const a = mulaAliran([A, B, C], 0, 'main', { bahagian, semuaDibuka: true });
+    const kenduri1 = siri(a, kanan, kanan, { jenis: 'sahkan' });
+    expect(kenduri1.skrin).toBe('kenduri');
+    const pilih = siri(kenduri1, { jenis: 'sahkan' }, { jenis: 'sahkan' });
+    expect(pilih.skrin).toBe('pilih');
+    const l2 = siri(pilih, { jenis: 'sahkan' });
+    expect(l2.keadaan.level.id).toBe(2);
+    // Level 2 is not the end of part 2: the win leads on to level 3, and the last level leads to the feast again.
+    expect(siri({ ...l2, skrin: 'menang' }, { jenis: 'sahkan' }).keadaan.level.id).toBe(3);
+    const l3 = mulaAliran([A, B, C], 2, 'main', { bahagian });
+    expect(siri(l3, kanan, kanan, { jenis: 'sahkan' }).skrin).toBe('kenduri');
+    // A single part (or none configured) keeps the old flow: the feast only after the last level.
+    expect(siri(mulaAliran([A, B, C], 0, 'main'), kanan, kanan, { jenis: 'sahkan' }).keadaan.level.id).toBe(2);
+  });
+
   it('play again from the win card restarts the same level', () => {
     const a = siri(mulaAliran(LEVELS), kanan, kanan, { jenis: 'mulaSemula' });
     expect(a.skrin).toBe('main');
@@ -94,6 +115,18 @@ describe('level flow', () => {
   it('fullscreen and confirm do not change play state', () => {
     const a = mulaAliran(LEVELS);
     expect(siri(a, { jenis: 'skrinPenuh' }, { jenis: 'sahkan' })).toEqual(a);
+  });
+});
+
+describe('akhirBahagian (v1.3.0)', () => {
+  it('is true on the level before a part starts and on the last level only', () => {
+    const levels = [1, 2, 3, 4].map((id) => ({ ...A, id }));
+    const bahagian = [
+      { dari: 1, nama_kunci: 'bahagian.1' },
+      { dari: 3, nama_kunci: 'bahagian.2' },
+    ];
+    expect([0, 1, 2, 3].map((i) => akhirBahagian({ levels, bahagian }, i))).toEqual([false, true, false, true]);
+    expect([0, 1, 2, 3].map((i) => akhirBahagian({ levels, bahagian: [] }, i))).toEqual([false, false, false, true]);
   });
 });
 

@@ -86,6 +86,17 @@ describe('level select cards', () => {
     expect(senaraiKad(mulaAliran(LEVELS, 0, 'pilih'), 'ms').every((k) => k.lencana === null)).toBe(true);
   });
 
+  it('heads the first card of each part with its name when there is more than one part (v1.3.0)', () => {
+    const bahagian = [
+      { dari: 1, nama_kunci: 'bahagian.1' },
+      { dari: 2, nama_kunci: 'bahagian.2' },
+    ];
+    const kad = senaraiKad(mulaAliran(LEVELS, 0, 'pilih', { semuaDibuka: true, bahagian }), 'ms');
+    expect(kad.map((k) => k.bahagian)).toEqual([ms['bahagian.1'], ms['bahagian.2']]);
+    const satu = senaraiKad(mulaAliran(LEVELS, 0, 'pilih', { bahagian: bahagian.slice(0, 1) }), 'en');
+    expect(satu.every((k) => k.bahagian === null)).toBe(true);
+  });
+
   it('shows best steps and skipped state', () => {
     const kad = senaraiKad(mulaAliran(LEVELS, 0, 'pilih', { kemajuan: { selesai: { '1': 3 }, dilangkau: [2] } }), 'ms');
     expect(kad.map((k) => k.status)).toEqual(['selesai', 'dilangkau']);

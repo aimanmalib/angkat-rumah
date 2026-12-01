@@ -79,3 +79,16 @@ describe('semakConfig motion values (P6)', () => {
     expect(s).toMatch(/masa_ms\.pusing/);
   });
 });
+
+describe('semakConfig parts (v1.3.0)', () => {
+  it('needs parts that start at level 1, rise, and name an i18n key', () => {
+    const tanpa = { ...(configFail as object), bahagian: undefined };
+    expect(semakConfig(tanpa).join()).toMatch(/bahagian mesti senarai/);
+    const bukanSatu = { ...(configFail as object), bahagian: [{ dari: 2, nama_kunci: 'bahagian.1' }] };
+    expect(semakConfig(bukanSatu).join()).toMatch(/bahagian\[0\]\.dari/);
+    const turun = { ...(configFail as object), bahagian: [{ dari: 1, nama_kunci: 'a' }, { dari: 1, nama_kunci: 'b' }] };
+    expect(semakConfig(turun).join()).toMatch(/bahagian\[1\]\.dari/);
+    const tanpaNama = { ...(configFail as object), bahagian: [{ dari: 1, nama_kunci: '' }] };
+    expect(semakConfig(tanpaNama).join()).toMatch(/bahagian\[0\] perlu/);
+  });
+});

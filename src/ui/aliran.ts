@@ -13,6 +13,7 @@ import {
   type Level,
   type Tapak,
 } from '../rules';
+import type { BahagianLevel } from '../config';
 import type { Perintah } from './input';
 import { catatLangkau, catatSelesai, dibuka, indeksSemasa, KEMAJUAN_KOSONG, type Kemajuan } from './kemajuan';
 
@@ -51,6 +52,8 @@ export interface Aliran {
   buntu: boolean;
   /** Budget of that search (config `penyelesai.had_buntu`); 0 = no check. */
   hadBuntu: number;
+  /** Parts of the game (config `bahagian`, v1.3.0): the feast follows the last level of each. Empty = one part. */
+  bahagian: readonly BahagianLevel[];
 }
 
 export interface PilihanAliran {
@@ -59,6 +62,7 @@ export interface PilihanAliran {
   langkau?: HadLangkau;
   semuaDibuka?: boolean;
   hadBuntu?: number;
+  bahagian?: readonly BahagianLevel[];
 }
 
 /** Without thresholds from config the skip never appears. */
@@ -81,6 +85,7 @@ export function mulaAliran(levels: readonly Level[], indeks = 0, skrin: Skrin = 
     semuaDibuka: pilihan.semuaDibuka ?? false,
     buntu: false,
     hadBuntu: pilihan.hadBuntu ?? 0,
+    bahagian: pilihan.bahagian ?? [],
   };
 }
 
@@ -97,15 +102,28 @@ export function semakBuntu(k: Keadaan, had: number): boolean {
 
 function keLevel(a: Aliran, indeks: number, kini: number): Aliran {
   return {
-    ...mulaAliran(a.levels, indeks, 'main', { kemajuan: a.kemajuan, kini, langkau: a.langkau, semuaDibuka: a.semuaDibuka, hadBuntu: a.hadBuntu }),
+    ...mulaAliran(a.levels, indeks, 'main', {
+      kemajuan: a.kemajuan,
+      kini,
+      langkau: a.langkau,
+      semuaDibuka: a.semuaDibuka,
+      hadBuntu: a.hadBuntu,
+      bahagian: a.bahagian,
+    }),
     senyap: a.senyap,
     kurangGerak: a.kurangGerak,
   };
 }
 
-/** The level after this one, or the feast once the last level is left behind. */
+/** True when the level at `indeks` is the last of its part (v1.3.0): the next level starts a part, or there is none. */
+export function akhirBahagian(a: Pick<Aliran, 'levels' | 'bahagian'>, indeks: number): boolean {
+  const berikut = a.levels[indeks + 1];
+  return !berikut || a.bahagian.some((b) => b.dari === berikut.id);
+}
+
+/** The level after this one, or the feast once the last level of a part is left behind (the house is on its plot). */
 function seterusnya(a: Aliran, kini: number): Aliran {
-  return a.indeks + 1 < a.levels.length ? keLevel(a, a.indeks + 1, kini) : { ...a, skrin: 'kenduri', tolakan: null };
+  return akhirBahagian(a, a.indeks) ? { ...a, skrin: 'kenduri', tolakan: null } : keLevel(a, a.indeks + 1, kini);
 }
 
 /** PRD D7: the skip is offered after `saat` seconds on the same level, or `mula_semula` restarts of it. */
