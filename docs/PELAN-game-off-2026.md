@@ -26,9 +26,9 @@ semasa runtime, tiada imej AI, tiada lebih 10 level, tiada muat naik itch atau r
 (Pembina: GANTI blok ini setiap potongan; jangan tambah blok bertarikh.)
 
 - **P0 hingga P11 ✅, J1 hingga J9 ✅ (J3 dilangkau, J5 separa; D-48 hingga D-51), PJ1 ✅ (kerbau tidur, D-53), v1.2.x ✅ (D-54, D-55).**
-- **Pakej hantar = tag `v1.3.1` (`8a1c366`), Release v1.3.1 IMMUTABLE, zip 100,818 bait sha256 `e0ceced8…`** (dua binaan sama, zip:semak
-  14/14) di FILE DROP (`game-off-2026-angkat-rumah-web-v1.3.1.zip`); Pages https://aimanmalib.github.io/angkat-rumah/ = v1.3.1; draf itch
-  memainkan v1.3.1 (upload 20984805; v1.3.0 dan yang lebih lama disorok). v1.3.0 (D-56, D-57, matlamat pemilik 1 Dis 11:36 MYT):
+- **Pakej hantar = tag `v1.3.2` (`f8a5bb7`), Release v1.3.2 IMMUTABLE, zip 100,909 bait sha256 `5e66cc4a…`** (dua binaan sama, zip:semak
+  14/14) di FILE DROP (`game-off-2026-angkat-rumah-web-v1.3.2.zip`); Pages https://aimanmalib.github.io/angkat-rumah/ = v1.3.2; draf itch
+  memainkan v1.3.2 (upload 20986430; v1.3.1 dan yang lebih lama disorok). v1.3.2 (D-59): pembaikan red team ketiga atas binaan dideploy. v1.3.0 (D-56, D-57, matlamat pemilik 1 Dis 11:36 MYT):
   bahagian 2 «rumah kedua» L11–L26, kenduri selepas L10 dan L26, tajuk bahagian + anak panah di pilih level, pembaikan red team v1.3.0.
   v1.3.1 (D-58): bunyi suasana kampung dijana kod, pembaikan semakan bebas. Sandaran: v1.3.0 (26 level tanpa suasana), v1.2.1 (10 level).
 - **Beku kod 2 Dis 01:37 MYT (D-54).** FAQ jam: kemas kini dibenarkan dalam tempoh hantar (hingga 2 Dis 05:37 MYT); selepas undian bermula,
