@@ -7,7 +7,8 @@ All notable changes to this project are documented here. The format follows
 
 ## [1.3.0] - 2026-12-01
 
-Part 2: a second house and sixteen new levels, 26 in all. Levels 1 to 10 are unchanged.
+Part 2: a second house and sixteen new levels, 26 in all. Levels 1 to 10 keep their layouts and par; an independent review
+of this version found no blocker, and its findings are fixed below.
 
 ### Added
 
@@ -17,7 +18,15 @@ Part 2: a second house and sixteen new levels, 26 in all. Levels 1 to 10 are unc
   rules on every position a nudge can lead to on every buffalo level.
 - The feast now follows the last level of each part, so a player who finishes the first house still sees it after
   level 10.
-- The level select heads each part with its name and scrolls the current card into view.
+- The level select heads each part with its name and scrolls the current card into view. The arrow keys now move between
+  the cards there.
+- A hint on level 11: a buffalo can only be nudged onto open ground, never onto a footbridge.
+
+### Changed
+
+- Level 10 is now called "The first plot" and level 26 "The second plot". On the last level of a part the win card's
+  button says "On to the feast" instead of "Next level".
+- The early config download asks the server to revalidate, so a cached older config is never paired with a newer build.
 
 ## [1.2.1] - 2026-11-30
 
@@ -135,7 +144,10 @@ The first frozen build, made from 7 to 20 November 2026.
 - `pnpm zip`: the itch.io zip built from a git tag in a clean export, with the same sha256 every time; `pnpm zip:semak`
   serves it from a nested subfolder and plays it in WebKit and Chromium.
 
-[Unreleased]: https://github.com/aimanmalib/angkat-rumah/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/aimanmalib/angkat-rumah/compare/v1.3.0...HEAD
+[1.3.0]: https://github.com/aimanmalib/angkat-rumah/compare/v1.2.1...v1.3.0
+[1.2.1]: https://github.com/aimanmalib/angkat-rumah/compare/v1.2.0...v1.2.1
+[1.2.0]: https://github.com/aimanmalib/angkat-rumah/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/aimanmalib/angkat-rumah/compare/v1.0.1...v1.1.0
 [1.0.1]: https://github.com/aimanmalib/angkat-rumah/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/aimanmalib/angkat-rumah/releases/tag/v1.0.0
